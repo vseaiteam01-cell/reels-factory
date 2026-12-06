@@ -1695,6 +1695,56 @@ var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562f
   }
 })();
 </script>
+<script>
+/* Счётчик Microsoft Clarity (Сэр 06.12): заходы, откуда пришли, до какого блока
+   долистали, записи сессий. Пустой ID = счётчик не грузится, страница как была.
+   События воронки: seen_<блок> (верх блока дошёл до 60% высоты экрана), nav_<якорь> (клик по меню
+   и кнопкам внутри страницы), buy_click и buy_click_hero/price/bar (клик в кассу
+   LavaTop, с какой кнопки), free_download (скачали бесплатные наборы). */
+var CLARITY_ID = "zopwuh0aka";
+
+(function () {
+  if (!CLARITY_ID) { return; }
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", CLARITY_ID);
+
+  function событие(имя) { window.clarity("event", имя); }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (!a) { return; }
+    if (a.hasAttribute("data-buy")) {
+      var где = a.id === "launch" ? "price" : (a.closest(".hero") ? "hero" : "bar");
+      событие("buy_click");
+      событие("buy_click_" + где);
+      window.clarity("set", "buy_button", где);
+      window.clarity("upgrade", "buy_click");
+    } else if (a.hasAttribute("download")) {
+      событие("free_download");
+      window.clarity("upgrade", "free_download");
+    } else {
+      var h = a.getAttribute("href") || "";
+      if (h.charAt(0) === "#" && h.length > 1) { событие("nav_" + h.slice(1)); }
+    }
+  }, true);
+
+  if ("IntersectionObserver" in window) {
+    var глаз = new IntersectionObserver(function (записи) {
+      for (var i = 0; i < записи.length; i++) {
+        if (записи[i].isIntersecting) {
+          событие("seen_" + записи[i].target.id);
+          глаз.unobserve(записи[i].target);
+        }
+      }
+    }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
+    var блоки = document.querySelectorAll("section[id]");
+    for (var j = 0; j < блоки.length; j++) { глаз.observe(блоки[j]); }
+  }
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
