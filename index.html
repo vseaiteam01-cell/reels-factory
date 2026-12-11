@@ -60,6 +60,10 @@
 .textlink{color:var(--c-text);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
 .needs-list{margin-top:12px;max-width:52ch}
+.paysteps{margin:16px 0 0;padding-left:20px;max-width:52ch;font-size:14px;line-height:1.6;
+  color:var(--c-muted)}
+.paysteps li{margin:0 0 4px;padding-left:4px}
+.paysteps li::marker{color:var(--c-lime);font-weight:700}
 </style>
 <style>
 :root{
@@ -601,9 +605,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, $79</a>
       </div>
-      <p class="meta" style="margin-top:14px;max-width:46ch">Launch price, down from $119.
-        Not sure yet? <a class="textlink" href="#free">Try two free sets first</a>, no payment
-        and no account.</p>
+      <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
+        Enter your email there, pay, and the box arrives in your inbox.
+        Not sure yet? <a class="textlink" href="#free">Try two free sets first</a>.</p>
     </div>
     <div class="panel">
       <video preload="none" poster="media/posters/studio-gta6.jpg" data-src="media/studio-gta6.mp4" autoplay muted loop playsinline
@@ -1225,8 +1229,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </ul>
         </details>
         <a class="btn buy" id="launch" data-buy href="#price">Get the box, $79</a>
-        <p class="meta buy-note" style="margin-top:14px">Card checkout, the file arrives the
-          moment the payment clears.</p>
+        <ol class="paysteps">
+          <li>The button opens the payment page of lava.top, our payment provider.</li>
+          <li>Enter your email and pay by card or PayPal.</li>
+          <li>The download link arrives at that email as soon as the payment clears.</li>
+        </ol>
         <p class="meta needs-list"><b>You need:</b> a computer with macOS, Windows or Linux, a paid
           Claude or Codex plan (from $20 a month) and about half an hour for the first setup.
           Try the free sets first if you are not sure it runs on yours.</p>
