@@ -40,6 +40,26 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-700.woff2) format("woff2");
   font-weight:700;font-style:normal;font-display:swap;
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+/* 11.12: длинные блоки свёрнуты, по кнопке раскрываются */
+.fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:12px;
+  font-weight:700;font-size:16px;color:var(--c-text);padding:14px 22px;border-radius:var(--r-button);
+  box-shadow:inset 0 0 0 1px var(--c-hairline);transition:background var(--dur) var(--ease)}
+.fold>summary:hover{background:var(--c-glass)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:20px;line-height:1;color:var(--c-lime)}
+.fold[open]>summary::after{content:"\2212"}
+.fold[open]>summary{margin-bottom:32px}
+.fold-sm{margin:6px 0 24px}
+.fold-sm>summary{padding:10px 16px;font-size:14px}
+.fold-sm[open]>summary{margin-bottom:12px}
+.proof{border-top:1px solid var(--c-hairline);border-bottom:1px solid var(--c-hairline);
+  margin-top:72px;padding:24px 0}
+.proof p{margin:0;max-width:62ch;font-size:17px;text-wrap:pretty}
+.proof b{color:var(--c-lime)}
+.textlink{color:var(--c-text);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:from-font}
+.needs-list{margin-top:12px;max-width:52ch}
 </style>
 <style>
 :root{
@@ -562,14 +582,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="brand">Reels Factory</div>
     <nav>
       <a href="#types">Ten types</a>
-      <a href="#titles">Titles</a>
-      <a href="#box">In the box</a>
-      <a href="#does">What it does</a>
-      <a href="#inside">What is inside</a>
       <a href="#install">Three steps</a>
-      <a href="#paths">Two paths</a>
-      <a href="#free">Free</a>
       <a href="#price">Price</a>
+      <a href="#free">Free</a>
     </nav>
   </div>
 </header>
@@ -585,10 +600,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         Claude or Codex plan, from $20&nbsp;a&nbsp;month.</p>
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, $79</a>
-        <a class="btn btn-ghost" href="#free">Start free</a>
       </div>
       <p class="meta" style="margin-top:14px;max-width:46ch">Launch price, down from $119.
-        Two free sets work on their own, with no payment and no account.</p>
+        Not sure yet? <a class="textlink" href="#free">Try two free sets first</a>, no payment
+        and no account.</p>
     </div>
     <div class="panel">
       <video preload="none" poster="media/posters/studio-gta6.jpg" data-src="media/studio-gta6.mp4" autoplay muted loop playsinline
@@ -602,17 +617,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
-<div class="figures">
+<div class="proof">
   <div class="wrap">
-    <div class="fig rise"><b>126</b><span>effects in the library</span></div>
-    <div class="fig rise"><b>215</b><span>rules written from real mistakes</span></div>
-    <div class="fig rise"><b>17</b><span>gates that enforce them</span></div>
-    <div class="fig rise"><b>178</b><span>skills on the shelf</span></div>
+    <p class="rise">The promo reels for this page are cut around the editor screen from the free set.
+      On Instagram they have collected <b>52,000+ views</b> since November&nbsp;25.</p>
   </div>
-</div>
-
-<div class="ticker" aria-hidden="true">
-  <div class="track"><span>Punch zoom</span><span>Money rain</span><span>Shatter</span><span>Mosaic</span><span>Pixel dissolve</span><span>Slit scan</span><span>Echo trail</span><span>Text behind</span><span>Velocity cut</span><span>Flip 3D</span><span>Color pop</span><span>Bloom</span><span>Whip pan</span><span>Cube spin</span><span>Beat sync</span><span>Punch zoom</span><span>Money rain</span><span>Shatter</span><span>Mosaic</span><span>Pixel dissolve</span><span>Slit scan</span><span>Echo trail</span><span>Text behind</span><span>Velocity cut</span><span>Flip 3D</span><span>Color pop</span><span>Bloom</span><span>Whip pan</span><span>Cube spin</span><span>Beat sync</span></div>
 </div>
 
 <section id="types">
@@ -647,6 +656,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         shadows, a word lighting up under the voice. Ten designs come with the box, and the
         whole batch changes design with one word in the scenario.</p>
     </div>
+
+    <details class="fold" data-fold="titles">
+      <summary>See the ten caption designs</summary>
 
     <div class="panel still rise">
       <video preload="none" poster="media/posters/captions.jpg" data-src="media/captions.mp4"
@@ -700,6 +712,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         scenario lays a bed under the batch. The track steps back where the voice speaks and
         comes back where it stops.</p></div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -739,11 +752,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
           <a class="btn" href="#price">See the price</a>
-          <a class="btn btn-ghost" href="#free">Try the free sets</a>
         </div>
       </div>
     </div>
 
+    <details class="fold" data-fold="parts">
+      <summary>See all sixteen parts</summary>
     <div class="parts">
       <div class="part"><b>01</b><h3>The pipeline</h3><p>Four steps, one command: read, plan, build, accept.</p></div>
       <div class="part"><b>02</b><h3>Ten types</h3><p>Beat cut, talking head, voiceover, breakdown, hook loop and five more.</p></div>
@@ -762,6 +776,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="part"><b>15</b><h3>Subtitles, cover, frames</h3><p>An .srt file, a cover and the 16:9 or 1:1 cut, built beside every reel.</p></div>
       <div class="part"><b>16</b><h3>Two guards</h3><p>One reads your machine before the first build, one reads your text before the voice.</p></div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -773,6 +788,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         subject stays the same and only the technique changes, so you see a system instead of a
         pile of filters.</p>
     </div>
+
+    <details class="fold" data-fold="does">
+      <summary>See all 126 effects</summary>
 
     <div class="showcase">
       <div class="panel rise">
@@ -1034,6 +1052,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1052,6 +1071,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Effects can be copied. A year of mistakes turned into code cannot. That is the part
         you are actually buying.</p>
     </div>
+
+    <details class="fold" data-fold="inside">
+      <summary>See the ten layers inside</summary>
 
 
     <div class="panel rise" style="margin-bottom:28px">
@@ -1088,6 +1110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p>One call unrolls into a chain of thirty-eight steps, and what the session learned lands
           in notes. Tomorrow does not start from zero.</p></div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1135,6 +1158,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         switch it in a setting.</p>
     </div>
 
+    <details class="fold" data-fold="paths">
+      <summary>See the two paths: GPU or not</summary>
+
     <div class="switch" role="tablist" aria-label="Choose a path">
       <button role="tab" aria-selected="true" data-path="gpu">I have a GPU</button>
       <button role="tab" aria-selected="false" data-path="api">No GPU</button>
@@ -1149,6 +1175,136 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p style="margin-top:24px">Straight answer on hardware: the local path is built for an
       NVIDIA card. On an Apple silicon Mac some of it runs slowly through MPS and some of it
       does not run at all. The guide says which is which and what to do instead.</p>
+    </details>
+  </div>
+</section>
+
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span>Price</span></h2>
+      <p>Two free sets work on their own, without payment and without an account.
+        The box is the whole workspace.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan rise">
+        <span class="meta">Free sets</span>
+        <div class="now">$0</div>
+        <p>Two tools that run on their own and need nothing else.</p>
+        <ul>
+          <li>beat edit: your clip cut by the recipe of our first edit</li>
+          <li>editor screen: your video inside a program window, with a breakdown</li>
+          <li>no account, no key, no cap on how often you run them</li>
+        </ul>
+        <a class="btn btn-ghost" href="#free">Take the free sets</a>
+      </div>
+
+      <div class="plan plan-main rise">
+        <span class="meta">Launch price</span>
+        <div class="now">$79 <s>$119</s></div>
+        <p>The whole workspace: sixteen parts in one folder.
+          <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
+        <ul>
+          <li>the pipeline: ten types of reel from one clip</li>
+          <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
+          <li>the effects library behind all 126 tiles</li>
+          <li>54 voices that speak on your machine, without a subscription</li>
+          <li>both free sets, included</li>
+        </ul>
+        <details class="fold fold-sm" data-fold="plan">
+          <summary>Everything in the box</summary>
+          <ul>
+            <li>the storyboard and the scenario path, where you pick the moments yourself</li>
+            <li>nine checks that measure the finished file, not the plan</li>
+            <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
+            <li>seven recipes you pick by name, each one command</li>
+            <li>a sandbox that adds your own technique to the library</li>
+            <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
+          </ul>
+        </details>
+        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $79</a>
+        <p class="meta buy-note" style="margin-top:14px">Card checkout, the file arrives the
+          moment the payment clears.</p>
+        <p class="meta needs-list"><b>You need:</b> a computer with macOS, Windows or Linux, a paid
+          Claude or Codex plan (from $20 a month) and about half an hour for the first setup.
+          Try the free sets first if you are not sure it runs on yours.</p>
+      </div>
+    </div>
+
+    <div class="promise">
+      <div class="rise"><b>Offline</b><span>The pipeline needs no account and no key: it runs
+        on your own machine, set up by Claude or Codex. A key is optional, for the paid voice
+        path only.</span></div>
+    </div>
+
+    <div class="faq rise">
+      <h3 class="panel-title">Questions</h3>
+
+      <details>
+        <summary>What machine does it need?</summary>
+        <p>Python 3, ffmpeg and Claude Code. That runs on macOS, Linux and Windows alike;
+          everything renders on the processor, so no graphics card is required. One thirty
+          second clip became all ten types in eighteen minutes on a laptop. Our own runs are
+          on macOS, so that is the path we can vouch for line by line.</p>
+      </details>
+
+      <details>
+        <summary>Do I have to pay for anything else?</summary>
+        <p>Only the Claude or Codex plan the agent runs in, from $20 a month. The pipeline,
+          the effects, the titles and the gates run offline, and the voice
+          is 54 local ones, no key. Paid services are for
+          growing the thing, not for starting it: HeyGen for avatars when your machine has no
+          graphics card, ElevenLabs for a cloned voice, Higgsfield for generated footage. The
+          box explains how to wire each one, and the table above lists the free counterpart
+          for every tool.</p>
+      </details>
+
+      <details>
+        <summary>What if my clip has no speech in it?</summary>
+        <p>Six of the ten types build anyway. The four that need speech are refused with the
+          reason printed in the report, so you can see what was missing instead of getting a
+          broken file.</p>
+      </details>
+
+      <details>
+        <summary>Can I put my own face and voice in it?</summary>
+        <p>Yes, within what the box can do. Replace the turning head with your own five
+          second turn and the talking types use it. The voice is one of 54 that speak on your
+          machine; a cloned voice needs a paid service.</p>
+      </details>
+
+      <details>
+        <summary>Is there a presenter avatar that talks?</summary>
+        <p>No, and we would rather say so here than in the folder. The box has a turning head
+          cut to the length of the speech, not a mouth moving to the words. Lip sync needs a
+          paid service, so the box tells you how to wire HeyGen if you want one. Everything
+          else in here runs without an account.</p>
+      </details>
+
+      <details>
+        <summary>Who writes the headlines and the voice lines?</summary>
+        <p>You and Claude Code, from what the storyboard shows. The box carries the rules for
+          it on one page and a linter that reads the scenario before the build: dead
+          headlines, empty praise and a voice line that only retells the plate are refused
+          with the count, so slop does not reach the render.</p>
+      </details>
+
+      <details>
+        <summary>What is not in the box?</summary>
+        <p>Anyone else's footage, and anything that needs a subscription to work at all.
+          There is no cloud account, no licence server and no call home: the folder sits next
+          to your project and runs there.</p>
+      </details>
+
+      <details>
+        <summary>What if it does not fit my work?</summary>
+        <p>Try the two free sets first on your own clips: the beat edit and the editor screen are
+          built on the same effects library the box runs on, so you see what it does with
+          your footage before you pay.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -1227,129 +1383,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="meta free-note">2.2&nbsp;MB, no payment and no account. Inside is a visual
         guide, 00&nbsp;START&nbsp;HERE: hand the folder to Claude or Codex with one phrase, and it
         builds an edit and the editor screen from your video.</p>
-    </div>
-  </div>
-</section>
-
-<section id="price">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>Price</span></h2>
-      <p>Two free sets work on their own, without payment and without an account.
-        The box is the whole workspace.</p>
-    </div>
-
-    <div class="plans">
-      <div class="plan rise">
-        <span class="meta">Free sets</span>
-        <div class="now">$0</div>
-        <p>Two tools that run on their own and need nothing else.</p>
-        <ul>
-          <li>beat edit: your clip cut by the recipe of our first edit</li>
-          <li>editor screen: your video inside a program window, with a breakdown</li>
-          <li>no account, no key, no cap on how often you run them</li>
-        </ul>
-        <a class="btn btn-ghost" href="#free">Take the free sets</a>
-      </div>
-
-      <div class="plan plan-main rise">
-        <span class="meta">Launch price</span>
-        <div class="now">$79 <s>$119</s></div>
-        <p>The whole workspace: sixteen parts in one folder.
-          <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
-        <ul>
-          <li>the pipeline: four steps, ten types of reel from one clip</li>
-          <li>the storyboard and the scenario path, where you pick the moments yourself</li>
-          <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
-          <li>nine checks that measure the finished file, not the plan</li>
-          <li>the effects library and the generators that build all 126 tiles</li>
-          <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
-          <li>seven recipes you pick by name, each one command</li>
-          <li>a sandbox that adds your own technique to the library</li>
-          <li>54 voices that speak on your machine, without a subscription</li>
-          <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
-          <li>both free sets, included</li>
-        </ul>
-        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $79</a>
-        <p class="meta buy-note" style="margin-top:14px">Card checkout, the file arrives the
-          moment the payment clears.</p>
-      </div>
-    </div>
-
-    <div class="promise">
-      <div class="rise"><b>Offline</b><span>The pipeline needs no account and no key: it runs
-        on your own machine, set up by Claude or Codex. A key is optional, for the paid voice
-        path only.</span></div>
-      <div class="rise"><b>Nothing borrowed</b><span>No one else's footage. A scan of a real
-        banknote and fifteen tiles with a borrowed frame inside were taken out of this
-        product.</span></div>
-    </div>
-
-    <div class="faq rise">
-      <h3 class="panel-title">Questions</h3>
-
-      <details>
-        <summary>What machine does it need?</summary>
-        <p>Python 3, ffmpeg and Claude Code. That runs on macOS, Linux and Windows alike;
-          everything renders on the processor, so no graphics card is required. One thirty
-          second clip became all ten types in eighteen minutes on a laptop. Our own runs are
-          on macOS, so that is the path we can vouch for line by line.</p>
-      </details>
-
-      <details>
-        <summary>Do I have to pay for anything else?</summary>
-        <p>Only the Claude or Codex plan the agent runs in, from $20 a month. The pipeline,
-          the effects, the titles and the gates run offline, and the voice
-          is 54 local ones, no key. Paid services are for
-          growing the thing, not for starting it: HeyGen for avatars when your machine has no
-          graphics card, ElevenLabs for a cloned voice, Higgsfield for generated footage. The
-          box explains how to wire each one, and the table above lists the free counterpart
-          for every tool.</p>
-      </details>
-
-      <details>
-        <summary>What if my clip has no speech in it?</summary>
-        <p>Six of the ten types build anyway. The four that need speech are refused with the
-          reason printed in the report, so you can see what was missing instead of getting a
-          broken file.</p>
-      </details>
-
-      <details>
-        <summary>Can I put my own face and voice in it?</summary>
-        <p>Yes, within what the box can do. Replace the turning head with your own five
-          second turn and the talking types use it. The voice is one of 54 that speak on your
-          machine; a cloned voice needs a paid service.</p>
-      </details>
-
-      <details>
-        <summary>Is there a presenter avatar that talks?</summary>
-        <p>No, and we would rather say so here than in the folder. The box has a turning head
-          cut to the length of the speech, not a mouth moving to the words. Lip sync needs a
-          paid service, so the box tells you how to wire HeyGen if you want one. Everything
-          else in here runs without an account.</p>
-      </details>
-
-      <details>
-        <summary>Who writes the headlines and the voice lines?</summary>
-        <p>You and Claude Code, from what the storyboard shows. The box carries the rules for
-          it on one page and a linter that reads the scenario before the build: dead
-          headlines, empty praise and a voice line that only retells the plate are refused
-          with the count, so slop does not reach the render.</p>
-      </details>
-
-      <details>
-        <summary>What is not in the box?</summary>
-        <p>Anyone else's footage, and anything that needs a subscription to work at all.
-          There is no cloud account, no licence server and no call home: the folder sits next
-          to your project and runs there.</p>
-      </details>
-
-      <details>
-        <summary>What if it does not fit my work?</summary>
-        <p>Try the two free sets first on your own clips: the beat edit and the editor screen are
-          built on the same effects library the box runs on, so you see what it does with
-          your footage before you pay.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -1826,6 +1859,12 @@ var CLARITY_ID = "zopwuh0aka";
       var h = a.getAttribute("href") || "";
       if (h.charAt(0) === "#" && h.length > 1) { событие("nav_" + h.slice(1)); }
     }
+  }, true);
+
+  /* 11.12: раскрыли свёрнутый блок — fold_<блок>; видно, что читают сверх короткой страницы */
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d.open && d.hasAttribute && d.hasAttribute("data-fold")) { событие("fold_" + d.getAttribute("data-fold")); }
   }, true);
 
   if ("IntersectionObserver" in window) {
