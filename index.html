@@ -230,7 +230,7 @@ td:first-child{color:var(--c-text);font-weight:700}
 .plan .now{font-family:Anton,Oswald,sans-serif;font-size:68px;line-height:1;
   letter-spacing:-2px;margin:6px 0 20px;font-variant-numeric:tabular-nums}
 
-.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.plans{display:grid;grid-template-columns:minmax(0,720px);gap:20px;align-items:start} /* 13.12: бесплатного тарифа нет, один платный */
 .plan{background:var(--c-panel);border-radius:var(--r-panel);
   box-shadow:0 0 0 1px var(--c-hairline);padding:32px}
 .plan-main{box-shadow:0 0 0 1px rgba(182,255,60,.42)}
@@ -242,30 +242,6 @@ td:first-child{color:var(--c-text);font-weight:700}
 /* Кнопка покупки в блоке цены: крупнее обычной, с запиской под ней. */
 .plan .btn.buy{display:inline-block;font-size:17px;padding:15px 26px}
 .buy-note{font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
-.free-get{margin-top:32px;max-width:62ch}
-.free-get [hidden]{display:none} /* .btn задаёт display и перебивает атрибут hidden */
-/* Своя подпись, не .buy-note: ту переписывает скрипт кассы, и записка
-   про кассу села бы под кнопку бесплатных наборов. */
-.free-note{font-size:14px;line-height:1.6;color:var(--c-muted);
-  text-wrap:pretty;margin:14px 0 0}
-/* Почта вместо скачивания на телефоне (Сэр 07.12): архив работает только на компьютере,
-   на телефоне он бесполезен, поэтому там просим почту и шлём ссылку письмом.
-   Форма видна только при непустом BREVO_FORM и сенсорном экране, см. скрипт внизу. */
-.free-mail label{display:block;font-weight:700;font-size:17px;line-height:1.4;margin:0 0 12px;
-  text-wrap:pretty}
-.free-mail-row{display:flex;flex-wrap:wrap;gap:10px}
-.free-mail-row input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;line-height:1.2;
-  padding:14px 16px;color:var(--c-text);background:var(--c-panel);border:0;
-  border-radius:var(--r-button);box-shadow:inset 0 0 0 1px var(--c-hairline)}
-.free-mail-row input::placeholder{color:var(--c-meta)}
-.free-mail-row input:focus{outline:2px solid var(--c-lime);outline-offset:1px}
-.free-mail-row .btn{flex:0 0 auto;font-family:inherit;border:0}
-.free-mail-row .btn[disabled]{filter:saturate(.4) brightness(.8);cursor:wait}
-.free-mail-msg{font-size:14px;line-height:1.6;color:var(--c-muted);margin:12px 0 0;
-  min-height:1.6em;text-wrap:pretty}
-.free-mail-msg.ok{color:var(--c-lime)}
-.free-mail-skip{display:inline-block;font-size:14px;line-height:1.6;color:var(--c-muted);
-  margin-top:4px;text-decoration:underline;text-underline-offset:3px}
 
 .promise{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
 .promise div{background:var(--c-panel);border-radius:var(--r-card);
@@ -612,7 +588,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#types">Ten types</a>
       <a href="#install">Three steps</a>
       <a href="#price">Price</a>
-      <a href="#free">Free</a>
     </nav>
   </div>
 </header>
@@ -630,8 +605,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn" data-buy href="#price">Get the box, $35</a>
       </div>
       <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
-        Enter your email there, pay, and the box arrives in your inbox.
-        Not sure yet? <a class="textlink" href="#free">Try two free sets first</a>.</p>
+        Enter your email there, pay, and the box arrives in your inbox.</p>
     </div>
     <!-- Режимы (Сэр 12.12): продукт подаётся как монтажный инструмент с режимами, не только GTA.
          Четыре подписи лежат в одной ячейке сетки: высота панели не прыгает при переключении. -->
@@ -654,7 +628,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="cap" role="tabpanel" id="mp-game" aria-labelledby="mt-game" aria-hidden="true">
           <h2 class="panel-title">Game edit mode</h2>
           <p>Six cursors on one timeline, cutting the GTA&nbsp;6 trailer into our first edit.</p>
-          <p class="meta">In the box. The free set below makes the same screen from your clip.</p>
+          <p class="meta">In the box.</p>
         </div>
         <div class="cap" role="tabpanel" id="mp-ten" aria-labelledby="mt-ten" aria-hidden="true">
           <h2 class="panel-title">Ten from one mode</h2>
@@ -1233,23 +1207,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title"><span>Price</span></h2>
-      <p>Two free sets work on their own, without payment and without an account.
-        The box is the whole workspace.</p>
+      <p>One payment, and the whole workspace is yours.</p>
     </div>
 
     <div class="plans">
-      <div class="plan rise">
-        <span class="meta">Free sets</span>
-        <div class="now">$0</div>
-        <p>Two tools that run on their own and need nothing else.</p>
-        <ul>
-          <li>beat edit: your clip cut by the recipe of our first edit</li>
-          <li>editor screen: your video inside a program window, with a breakdown</li>
-          <li>no account, no key, no cap on how often you run them</li>
-        </ul>
-        <a class="btn btn-ghost" href="#free">Take the free sets</a>
-      </div>
-
       <div class="plan plan-main rise">
         <span class="meta">New price</span>
         <div class="now">$35 <s>$79</s></div>
@@ -1260,7 +1221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
           <li>the effects library behind all 126 tiles</li>
           <li>54 voices that speak on your machine, without a subscription</li>
-          <li>both free sets, included</li>
+          <li>the beat edit and the editor screen, one command each</li>
         </ul>
         <details class="fold fold-sm" data-fold="plan">
           <summary>Everything in the box</summary>
@@ -1280,8 +1241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li>The download link arrives at that email as soon as the payment clears.</li>
         </ol>
         <p class="meta needs-list"><b>You need:</b> a computer with macOS, Windows or Linux, a paid
-          Claude or Codex plan (from $20 a month) and about half an hour for the first setup.
-          Try the free sets first if you are not sure it runs on yours.</p>
+          Claude or Codex plan (from $20 a month) and about half an hour for the first setup.</p>
         <p class="meta needs-list help-line"><b>Never used an AI agent?</b> You do not have to know
           how it works. If setup stops anywhere,
           <a href="https://ig.me/m/mihail_artificial" target="_blank" rel="noopener" data-help="price">message us on Instagram</a>
@@ -1365,92 +1325,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           There is no cloud account, no licence server and no call home: the folder sits next
           to your project and runs there.</p>
       </details>
-
-      <details>
-        <summary>What if it does not fit my work?</summary>
-        <p>Try the two free sets first on your own clips: the beat edit and the editor screen are
-          built on the same effects library the box runs on, so you see what it does with
-          your footage before you pay.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="free">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>Two sets, free</span></h2>
-      <p>Not cut down versions of the paid one. Each does one thing and does it fully:
-        drop in your video, run one command, take the file.</p>
-    </div>
-
-    <div class="row2">
-      <div class="panel rise">
-        <div class="ministage">
-          <div class="minicube">
-            <div class="f fr" style="background-image:url(media/free-movik-face.jpg?v=2)"></div>
-            <div class="f rt" style="background-image:url(media/free-movik-side.jpg?v=2)"></div>
-            <div class="f tp" style="background-image:url(media/free-movik-top.jpg?v=2)"></div>
-            <div class="sh" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div style="padding:0 var(--pad-panel)">
-          <h3 class="panel-title">Build your own edit</h3>
-          <p>Cuts on the beat, a punch-in and a flash on the drop, money rain, mosaic with a
-            rewind, a freeze-frame sticker, 3D cards and titles in Anton. Below is the first
-            edit we cut, from the GTA&nbsp;6 trailer.</p>
-        </div>
-        <details class="runbox">
-          <summary>Watch the run</summary>
-          <video preload="none" poster="media/posters/movik-first.jpg" data-src="media/movik-first.mp4"
-                 autoplay muted loop playsinline
-                 aria-label="The first edit, cut from the GTA 6 trailer"></video>
-        </details>
-      </div>
-
-      <div class="panel rise">
-        <div class="ministage">
-          <div class="minicube">
-            <div class="f fr" style="background-image:url(media/free-screen-face.jpg?v=2)"></div>
-            <div class="f rt" style="background-image:url(media/free-screen-side.jpg)"></div>
-            <div class="f tp" style="background-image:url(media/free-screen-top.jpg)"></div>
-            <div class="sh" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div style="padding:0 var(--pad-panel)">
-          <h3 class="panel-title">Editor screen</h3>
-          <p>The screen this product is promoted with, built from your own clip: six agent
-            cursors working one timeline, a media pool, scopes and meters. Same
-            command, same folder, no editor installed.</p>
-        </div>
-        <details class="runbox">
-          <summary>Watch the run</summary>
-          <video class="wide" preload="none" poster="media/posters/free-montazh.jpg" data-src="media/free-montazh.mp4"
-                 autoplay muted loop playsinline
-                 aria-label="The editor screen this product is promoted with"></video>
-        </details>
-      </div>
-    </div>
-
-    <div class="free-get">
-      <a class="btn free-dl" href="reels-factory-free.zip" download>Download both sets</a>
-      <form class="free-mail" hidden novalidate data-clarity-mask="true">
-        <label for="free-email">On a phone? The sets run on a computer, so we email you
-          the link to open there.</label>
-        <div class="free-mail-row">
-          <input id="free-email" name="EMAIL" type="email" autocomplete="email"
-                 inputmode="email" autocapitalize="off" spellcheck="false"
-                 placeholder="you@example.com" required>
-          <button class="btn" type="submit">Email me the link</button>
-        </div>
-        <p class="free-mail-msg" role="status" aria-live="polite"></p>
-        <p class="meta free-note">One email with the link now, then two short ones about
-          the full box. Unsubscribe in one click.</p>
-        <a class="free-mail-skip" href="reels-factory-free.zip" download>Download to this phone anyway</a>
-      </form>
-      <p class="meta free-note">2.2&nbsp;MB, no payment and no account. Inside is a visual
-        guide, 00&nbsp;START&nbsp;HERE: hand the folder to Claude or Codex with one phrase, and it
-        builds an edit and the editor screen from your video.</p>
     </div>
   </div>
 </section>
@@ -1462,7 +1336,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="hideable" style="margin-left:12px">new price</span>
     </div>
     <div class="right">
-      <a class="btn btn-ghost hideable" href="#free">Free sets</a>
       <a class="btn" data-buy href="#price">Get the box</a>
     </div>
   </div>
@@ -1870,8 +1743,7 @@ var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562f
   var записка = document.querySelector(".buy-note");
   if (!ОПЛАТА) {
     if (записка) {
-      записка.textContent = "Checkout opens in a few days. The two free sets below "
-        + "run today, with no payment and no account.";
+      записка.textContent = "Checkout opens in a few days.";
     }
     return;
   }
@@ -1879,64 +1751,6 @@ var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562f
     кнопки[i].setAttribute("href", ОПЛАТА);
     кнопки[i].setAttribute("rel", "noopener");
   }
-})();
-</script>
-<script>
-/* Почта вместо скачивания на телефоне (Сэр 07.12). Пустой BREVO_FORM = формы нет,
-   блок бесплатных наборов как был. Адрес формы Brevo вида
-   https://<код>.sibforms.com/serve/<код> — из кабинета Brevo, секретом не является.
-   Форма показывается только на сенсорном экране без мыши; компьютер качает напрямую.
-   Событие Clarity: free_email (почту отправили). */
-var BREVO_FORM = "https://947c06ff.sibforms.com/serve/MUIFAFFfj8benGhFiKjbfpHXAwC-9hJiMtEq_7_gV45crofZcRpbNjZ4hB9JxptL28qqzs0VNtaPR-eRNsL2Up-22FaFG8soZiflno1GSeUWzVm2iB6h17ll1p0abJ-ZSw2uF4BKiQWagoLeJMj4FYUqMyNE2EVhlrttcvdoWwrdhT2rVrPxKDhn3v5v7VJugrVXnYQh9vayE6dk4g==";
-
-(function () {
-  if (!BREVO_FORM || !window.matchMedia) { return; }
-  if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) { return; }
-  var форма = document.querySelector(".free-mail");
-  var кнопкаАрхива = document.querySelector(".free-dl");
-  if (!форма || !кнопкаАрхива) { return; }
-  кнопкаАрхива.hidden = true;
-  форма.hidden = false;
-
-  var поле = форма.querySelector("input");
-  var кнопка = форма.querySelector("button");
-  var ответ = форма.querySelector(".free-mail-msg");
-
-  function сказать(текст, хорошо) {
-    ответ.textContent = текст;
-    ответ.classList.toggle("ok", !!хорошо);
-  }
-
-  форма.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var почта = поле.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(почта)) {
-      сказать("That address looks incomplete. Check it and try again.");
-      поле.focus();
-      return;
-    }
-    var данные = new FormData();
-    данные.append("EMAIL", почта);
-    данные.append("email_address_check", "");
-    данные.append("locale", "en");
-    данные.append("html_type", "simple");
-    кнопка.disabled = true;
-    сказать("Sending…");
-    /* no-cors: ответ Brevo не читается, но запрос доходит; ошибкой считается только обрыв сети */
-    fetch(BREVO_FORM, { method: "POST", body: данные, mode: "no-cors" })
-      .then(function () {
-        сказать("Sent. Open the email on your computer. Not there in a minute? Check spam or Promotions.", true);
-        поле.value = "";
-        if (window.clarity) {
-          window.clarity("event", "free_email");
-          window.clarity("upgrade", "free_email");
-        }
-      })
-      .catch(function () {
-        сказать("Could not send. Check your connection and try again, or download to this phone below.");
-      })
-      .then(function () { кнопка.disabled = false; });
-  });
 })();
 </script>
 <script>
