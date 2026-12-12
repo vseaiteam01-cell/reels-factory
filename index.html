@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reels Factory: ten reels from one clip</title>
-<meta name="description" content="Drop in one clip, get ten finished vertical reels. Effects, rules, agents and commands wired into a single workspace for Claude Code.">
+<title>Reels Factory: pick a mode, agents edit the reel</title>
+<meta name="description" content="An editing tool for Claude Code and Codex. Pick a mode: a story, a game edit, ten reels from one clip, or your own scenario. The agents do the editing.">
 <!-- Карточка ссылки. При выкладке на домен пути в og:image и twitter:image
      заменяются на абсолютные: соцсети относительных не понимают. -->
 <meta property="og:type" content="product">
-<meta property="og:title" content="Reels Factory: ten reels from one clip">
+<meta property="og:title" content="Reels Factory: pick a mode, agents edit the reel">
 <meta property="og:description" content="A workspace for Claude Code, not a plugin. Ten reel types, 126 effects, ten caption designs, nine checks on every render.">
 <meta property="og:image" content="media/cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -273,6 +273,27 @@ td:first-child{color:var(--c-text);font-weight:700}
 .promise b{display:block;font-family:Anton,Oswald,sans-serif;font-size:26px;line-height:1;
   color:var(--c-lime);margin-bottom:10px}
 .promise span{font-size:15px;line-height:1.6;color:var(--c-muted)}
+/* Режимы на первом экране (Сэр 12.12). Подпись стоит под роликом, а не поверх:
+   на экране студии низ кадра занят шкалой, её нельзя закрывать. */
+.modetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;
+  border-bottom:1px solid var(--c-hairline)}
+.modetabs button{border:0;background:transparent;color:var(--c-muted);
+  font-family:Manrope,sans-serif;font-weight:700;font-size:14px;line-height:1.2;
+  min-height:44px;padding:0 6px;border-radius:9999px;cursor:pointer;white-space:nowrap;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.modetabs button:hover{color:var(--c-text);background:var(--c-glass)}
+.modetabs button[aria-selected="true"]{background:var(--c-lime);color:#07060D}
+.modebox video{aspect-ratio:16/10;object-fit:contain;background:var(--c-void);transform:none}
+.modecaps{display:grid}
+.modebox .cap{position:static;grid-area:1/1;background:none;text-shadow:none;
+  pointer-events:auto;visibility:hidden;opacity:0;transition:opacity var(--dur) var(--ease)}
+.modebox .cap[data-on]{visibility:visible;opacity:1}
+.modebox .cap .meta{margin:10px 0 0;color:var(--c-lime)}
+@media (max-width:400px){ .modetabs button{font-size:13px;padding:0 2px} }
+/* На телефоне вкладки режимов должны попасть в первый экран: поджимаем отступы над ними */
+@media (max-width:760px){ .hero{padding-top:40px} .hero .wrap{gap:32px} }
+@media (prefers-reduced-motion:reduce){ .modebox .cap,.modetabs button{transition:none} }
+
 /* Помощь с установкой (Сэр 11.12): ссылки в директ Инстаграма, событие help_click */
 .promise a,.faq p a,.help-line a{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px}
 .help-line b{color:var(--c-text)}
@@ -599,8 +620,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="meta" style="display:block;margin-bottom:14px">Built on footage we made ourselves</span>
-      <h1 class="display"><span class="ln"><i>One clip in.</i></span><span class="ln"><i>Ten reels out.</i></span></h1>
+      <span class="meta" style="display:block;margin-bottom:14px">An editing tool for Claude and Codex</span>
+      <h1 class="display"><span class="ln"><i>Pick a mode.</i></span><span class="ln"><i>Agents edit.</i></span></h1>
       <p class="lead"><b style="color:var(--c-text)">You do three things.</b> Get Claude or Codex,
         drop in a clip, paste one sentence. The agent does the rest.</p>
       <p class="needs"><b>Runs on a computer</b> (macOS, Windows or Linux) with a paid
@@ -612,13 +633,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         Enter your email there, pay, and the box arrives in your inbox.
         Not sure yet? <a class="textlink" href="#free">Try two free sets first</a>.</p>
     </div>
-    <div class="panel">
-      <video preload="none" poster="media/posters/studio-gta6.jpg" data-src="media/studio-gta6.mp4" autoplay muted loop playsinline
-             aria-label="Six agent cursors working one timeline inside the editor screen"></video>
-      <div class="cap">
-        <h2 class="panel-title">Six cursors, one timeline</h2>
-        <p>The editor screen this page is promoted with, cutting the GTA&nbsp;6 trailer into
-          our first edit. The free set below makes the same screen from your clip.</p>
+    <!-- Режимы (Сэр 12.12): продукт подаётся как монтажный инструмент с режимами, не только GTA.
+         Четыре подписи лежат в одной ячейке сетки: высота панели не прыгает при переключении. -->
+    <div class="panel modebox" id="modes">
+      <div class="modetabs" role="tablist" aria-label="Modes">
+        <button role="tab" id="mt-story" aria-controls="mp-story" aria-selected="true" data-mode="story">Story</button>
+        <button role="tab" id="mt-game" aria-controls="mp-game" aria-selected="false" tabindex="-1" data-mode="game">Game edit</button>
+        <button role="tab" id="mt-ten" aria-controls="mp-ten" aria-selected="false" tabindex="-1" data-mode="ten">10 from 1</button>
+        <button role="tab" id="mt-own" aria-controls="mp-own" aria-selected="false" tabindex="-1" data-mode="own">Your own</button>
+      </div>
+      <video preload="none" poster="media/posters/studio-story.jpg" data-src="media/studio-story.mp4" autoplay muted loop playsinline
+             aria-label="Twelve agent cursors assembling a story reel inside the editor screen"></video>
+      <div class="modecaps">
+        <div class="cap" role="tabpanel" id="mp-story" aria-labelledby="mt-story" data-on>
+          <h2 class="panel-title">Story mode</h2>
+          <p>The reel that brought you here: one script, three characters, voice and sound,
+            put together on this screen.</p>
+          <p class="meta">Joins the box in the next update, free for everyone who already has it.</p>
+        </div>
+        <div class="cap" role="tabpanel" id="mp-game" aria-labelledby="mt-game" aria-hidden="true">
+          <h2 class="panel-title">Game edit mode</h2>
+          <p>Six cursors on one timeline, cutting the GTA&nbsp;6 trailer into our first edit.</p>
+          <p class="meta">In the box. The free set below makes the same screen from your clip.</p>
+        </div>
+        <div class="cap" role="tabpanel" id="mp-ten" aria-labelledby="mt-ten" aria-hidden="true">
+          <h2 class="panel-title">Ten from one mode</h2>
+          <p>One thirty second clip in, ten finished reels out: a beat cut, a talking head,
+            a voiceover, a breakdown and six more.</p>
+          <p class="meta">In the box. One command, eighteen minutes.</p>
+        </div>
+        <div class="cap" role="tabpanel" id="mp-own" aria-labelledby="mt-own" aria-hidden="true">
+          <h2 class="panel-title">Your own mode</h2>
+          <p>You pick the moments on a storyboard and say what the reel should be. The agent
+            builds it from 126 effects, ten caption designs and 54 voices.</p>
+          <p class="meta">In the box.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1725,6 +1774,52 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     к.addEventListener("pointerleave", function () {
       к.style.setProperty("--dx", "0px");
       к.style.setProperty("--dy", "0px");
+    });
+  });
+})();
+
+(function () {
+  /* Режимы первого экрана: ролик один, меняется его источник; подписи уже лежат в разметке. */
+  var РЕЖИМЫ = {
+    story: ["media/studio-story.mp4", "media/posters/studio-story.jpg",
+            "Twelve agent cursors assembling a story reel inside the editor screen"],
+    game:  ["media/studio-gta6.mp4", "media/posters/studio-gta6.jpg",
+            "Six agent cursors cutting the GTA 6 trailer inside the editor screen"],
+    ten:   ["media/types.mp4", "media/posters/types.jpg",
+            "Ten reel types built from one clip, playing side by side"],
+    own:   ["media/captions.mp4", "media/posters/captions.jpg",
+            "Ten caption designs on the same clip"]
+  };
+  var бокс = document.getElementById("modes");
+  if (!бокс) { return; }
+  var кнопки = [].slice.call(бокс.querySelectorAll(".modetabs button"));
+  var ролик = бокс.querySelector("video");
+  function выбрать(кн, фокус) {
+    var имя = кн.dataset.mode, р = РЕЖИМЫ[имя];
+    if (!р || кн.getAttribute("aria-selected") === "true") { return; }
+    кнопки.forEach(function (x) {
+      var мой = x === кн;
+      x.setAttribute("aria-selected", String(мой));
+      x.tabIndex = мой ? 0 : -1;
+      var п = document.getElementById(x.getAttribute("aria-controls"));
+      if (мой) { п.setAttribute("data-on", ""); п.removeAttribute("aria-hidden"); }
+      else { п.removeAttribute("data-on"); п.setAttribute("aria-hidden", "true"); }
+    });
+    ролик.poster = р[1];
+    ролик.dataset.src = р[0];
+    ролик.setAttribute("aria-label", р[2]);
+    ролик.src = р[0];
+    var p = ролик.play(); if (p && p.catch) { p.catch(function () {}); }
+    if (фокус) { кн.focus(); }
+    if (window.clarity) { window.clarity("event", "mode_" + имя); }
+  }
+  кнопки.forEach(function (кн, i) {
+    кн.addEventListener("click", function () { выбрать(кн); });
+    кн.addEventListener("keydown", function (e) {
+      var шаг = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!шаг) { return; }
+      e.preventDefault();
+      выбрать(кнопки[(i + шаг + кнопки.length) % кнопки.length], true);
     });
   });
 })();
