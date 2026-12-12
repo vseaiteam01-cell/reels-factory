@@ -237,6 +237,41 @@ td:first-child{color:var(--c-text);font-weight:700}
 .plan p{font-size:15px;margin:0 0 16px}
 .plan ul{margin:0 0 24px;padding-left:20px;color:var(--c-muted);font-size:15px;
   line-height:1.7}
+/* Стаканчик кофе над кнопкой покупки (13.12): нажал на стаканчик, он наливается, надевается крышка, идёт пар. */
+.coffee{display:flex;align-items:center;gap:18px;margin:22px 0 14px}
+.coffee-cup{flex:0 0 auto;width:96px;height:112px;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;border-radius:16px;position:relative}
+.coffee-cup:focus-visible{outline:2px solid var(--c-lime);outline-offset:4px}
+.coffee-cup svg{width:100%;height:100%;overflow:visible;display:block}
+.coffee-cup .liquid{transform:translateY(78px);transition:transform 1.6s cubic-bezier(.3,.7,.3,1)}
+.coffee.pouring .liquid{transform:translateY(0)}
+.coffee-cup .stream{opacity:0;transform-origin:60px 0;transform:scaleY(0)}
+.coffee.pouring:not(.lidded) .stream{opacity:1;transform:scaleY(1);transition:transform .25s ease-out,opacity .1s}
+.coffee-cup .lid{opacity:0;transform:translateY(-34px)}
+.coffee.lidded .lid{opacity:1;transform:translateY(0);
+  transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .12s}
+.coffee-cup .steam path{opacity:0}
+.coffee.poured .steam path{animation:coffee-steam 2.4s ease-out infinite}
+.coffee.poured .steam path:nth-child(2){animation-delay:.8s}
+.coffee.poured .steam path:nth-child(3){animation-delay:1.6s}
+@keyframes coffee-steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.75}100%{opacity:0;transform:translateY(-16px)}}
+.coffee:not(.pouring) .coffee-cup{animation:coffee-nudge 2.8s ease-in-out infinite}
+@keyframes coffee-nudge{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
+.coffee-text b{display:block;font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:26px;line-height:1.1;
+  letter-spacing:.01em;color:var(--c-text);text-wrap:balance}
+.coffee-hint{margin:6px 0 0;font-size:14px;color:var(--c-lime);font-weight:700}
+.coffee-done{margin:6px 0 0;font-size:14px;color:var(--c-muted)}
+.coffee .coffee-done,.coffee.poured .coffee-hint{display:none}
+.coffee.poured .coffee-done{display:block;animation:coffee-in .4s ease-out}
+@keyframes coffee-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.btn.buy.coffee-ready{animation:coffee-pulse 1.2s ease-out 2}
+@keyframes coffee-pulse{0%{box-shadow:0 0 0 0 rgba(182,255,60,.55)}100%{box-shadow:0 0 0 18px rgba(182,255,60,0)}}
+@media (max-width:520px){.coffee-cup{width:84px;height:98px}.coffee-text b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){
+  .coffee-cup .liquid,.coffee.lidded .lid,.coffee.pouring:not(.lidded) .stream{transition:none}
+  .coffee.poured .steam path,.coffee:not(.pouring) .coffee-cup,.btn.buy.coffee-ready,.coffee.poured .coffee-done{animation:none}
+  .coffee.poured .steam path{opacity:.6}
+}
 .plan .now s{opacity:.42;font-size:.5em}
 
 /* Кнопка покупки в блоке цены: крупнее обычной, с запиской под ней. */
@@ -619,7 +654,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         drop in a clip, paste one sentence. The agent does the rest.</p>
       <p class="needs"><b>Runs on your computer:</b> macOS, Windows or Linux.</p>
       <div class="cta">
-        <a class="btn" data-buy href="#price">Get the box, $35</a>
+        <a class="btn" data-buy href="#price">Get the box, $9</a>
       </div>
       <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
         Enter your email there, pay, and the box arrives in your inbox.
@@ -1230,8 +1265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="plans">
       <div class="plan plan-main rise">
-        <span class="meta">New price</span>
-        <div class="now">$35 <s>$79</s></div>
+        <span class="meta">The price of a coffee</span>
+        <div class="now">$9 <s>$79</s></div>
         <p>The whole workspace: sixteen parts in one folder.
           <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
         <ul>
@@ -1252,7 +1287,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
           </ul>
         </details>
-        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $35</a>
+        <div class="coffee" id="coffee">
+          <button class="coffee-cup" id="coffee-cup" type="button" aria-label="Pour the coffee" aria-describedby="coffee-say">
+            <svg viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+              <defs><clipPath id="cup-in"><path d="M27 44h66l-8 82a6 6 0 0 1-6 5H41a6 6 0 0 1-6-5z"/></clipPath></defs>
+              <g class="steam" fill="none" stroke="#EDE9FF" stroke-width="3" stroke-linecap="round">
+                <path d="M46 20c-5-6 5-10 0-16"/><path d="M60 22c-5-7 5-11 0-18"/><path d="M74 20c-5-6 5-10 0-16"/>
+              </g>
+              <rect class="stream" x="57" y="0" width="6" height="96" rx="3" fill="#7A4A2C"/>
+              <path d="M27 44h66l-8 82a6 6 0 0 1-6 5H41a6 6 0 0 1-6-5z" fill="#1B1730"/>
+              <g clip-path="url(#cup-in)"><g class="liquid">
+                <rect x="20" y="52" width="80" height="90" fill="#6B3E26"/>
+                <rect x="20" y="52" width="80" height="6" fill="#C08A5B"/>
+              </g></g>
+              <path d="M27 44h66l-8 82a6 6 0 0 1-6 5H41a6 6 0 0 1-6-5z" fill="none" stroke="#EDE9FF" stroke-width="3"/>
+              <path d="M31 78h58l-3 30H34z" fill="#B6FF3C"/>
+              <g class="lid">
+                <rect x="21" y="34" width="78" height="12" rx="6" fill="#EDE9FF"/>
+                <rect x="33" y="27" width="54" height="9" rx="4" fill="#CFC9EA"/>
+              </g>
+            </svg>
+          </button>
+          <div class="coffee-text" id="coffee-say">
+            <b>Just buy me a coffee for this.</b>
+            <p class="coffee-hint">Tap the cup</p>
+            <p class="coffee-done" role="status" aria-live="polite">Coffee's ready. Just pay for it.</p>
+          </div>
+        </div>
+        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $9</a>
         <ol class="paysteps">
           <li>The button opens the payment page of lava.top, our payment provider.</li>
           <li>Enter your email and pay by card or PayPal.</li>
@@ -1362,7 +1424,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="buybar" id="buybar">
   <div class="wrap">
     <div>
-      <b>$35 <s>$79</s></b>
+      <b>$9 <s>$79</s></b>
       <span class="hideable" style="margin-left:12px">new price</span>
     </div>
     <div class="right">
@@ -1885,6 +1947,28 @@ var CLARITY_ID = "zopwuh0aka";
     var блоки = document.querySelectorAll("section[id]");
     for (var j = 0; j < блоки.length; j++) { глаз.observe(блоки[j]); }
   }
+})();
+</script>
+<script>
+/* Стаканчик над кнопкой покупки: налив, крышка, пар, звук. Звук играет только после нажатия: так браузер разрешает. */
+(function () {
+  var box = document.getElementById("coffee"), cup = document.getElementById("coffee-cup");
+  if (!box || !cup) return;
+  var soft = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pour = new Audio("media/coffee-pour.mp3"), lid = new Audio("media/coffee-lid.mp3");
+  pour.preload = "auto"; lid.preload = "auto"; pour.volume = .8; lid.volume = .7;
+  function play(a) { try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  cup.addEventListener("click", function () {
+    if (box.classList.contains("pouring")) return;
+    box.classList.add("pouring"); play(pour);
+    var t1 = soft ? 1700 : 0, t2 = soft ? 2050 : 0;
+    setTimeout(function () { box.classList.add("lidded"); play(lid); }, t1);
+    setTimeout(function () {
+      box.classList.add("poured");
+      var b = document.getElementById("launch"); if (b) b.classList.add("coffee-ready");
+      if (window.clarity) window.clarity("event", "coffee_poured");
+    }, t2);
+  });
 })();
 </script>
 <script type="application/ld+json">
