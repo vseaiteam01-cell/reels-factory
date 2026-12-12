@@ -273,6 +273,9 @@ td:first-child{color:var(--c-text);font-weight:700}
 .promise b{display:block;font-family:Anton,Oswald,sans-serif;font-size:26px;line-height:1;
   color:var(--c-lime);margin-bottom:10px}
 .promise span{font-size:15px;line-height:1.6;color:var(--c-muted)}
+/* Помощь с установкой (Сэр 11.12): ссылки в директ Инстаграма, событие help_click */
+.promise a,.faq p a,.help-line a{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px}
+.help-line b{color:var(--c-text)}
 
 .faq{margin-top:20px;background:var(--c-panel);border-radius:var(--r-panel);
   box-shadow:0 0 0 1px var(--c-hairline);padding:32px}
@@ -1230,6 +1233,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p class="meta needs-list"><b>You need:</b> a computer with macOS, Windows or Linux, a paid
           Claude or Codex plan (from $20 a month) and about half an hour for the first setup.
           Try the free sets first if you are not sure it runs on yours.</p>
+        <p class="meta needs-list help-line"><b>Never used an AI agent?</b> You do not have to know
+          how it works. If setup stops anywhere,
+          <a href="https://ig.me/m/mihail_artificial" target="_blank" rel="noopener" data-help="price">message us on Instagram</a>
+          and we get you to your first reel.</p>
       </div>
     </div>
 
@@ -1237,10 +1244,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="rise"><b>Offline</b><span>The pipeline needs no account and no key: it runs
         on your own machine, set up by Claude or Codex. A key is optional, for the paid voice
         path only.</span></div>
+      <div class="rise"><b>Help until the first reel</b><span>Stuck between the unzip and the
+        first render? Message <a href="https://ig.me/m/mihail_artificial" target="_blank" rel="noopener" data-help="card">@mihail_artificial</a>
+        on Instagram and say where it stopped. We answer within a day and stay with you until
+        your first reel is built.</span></div>
     </div>
 
     <div class="faq rise">
       <h3 class="panel-title">Questions</h3>
+
+      <details>
+        <summary>I have never used AI tools. Will I manage?</summary>
+        <p>Yes. You do three things: get Claude or Codex, unzip the folder, paste one sentence.
+          The agent installs the rest and asks you to click &ldquo;Allow&rdquo;. If it stops
+          anywhere, message <a href="https://ig.me/m/mihail_artificial" target="_blank" rel="noopener" data-help="faq">@mihail_artificial</a>
+          on Instagram, and we walk you through it until your first reel is built.</p>
+      </details>
 
       <details>
         <summary>What machine does it need?</summary>
@@ -1855,6 +1874,11 @@ var CLARITY_ID = "zopwuh0aka";
     } else if (a.hasAttribute("download")) {
       событие("free_download");
       window.clarity("upgrade", "free_download");
+    } else if (a.hasAttribute("data-help")) {
+      /* 11.12: ушли в директ за помощью с установкой; откуда — price, card или faq */
+      событие("help_click");
+      событие("help_click_" + a.getAttribute("data-help"));
+      window.clarity("upgrade", "help_click");
     } else {
       var h = a.getAttribute("href") || "";
       if (h.charAt(0) === "#" && h.length > 1) { событие("nav_" + h.slice(1)); }
