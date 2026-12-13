@@ -276,6 +276,11 @@ td:first-child{color:var(--c-text);font-weight:700}
 
 /* Кнопка покупки в блоке цены: крупнее обычной, с запиской под ней. */
 .plan .btn.buy{display:inline-block;font-size:17px;padding:15px 26px}
+/* 13.12, Сэр: спрашивали «это разово или в месяц?». Ответ стоит у каждой цены и кнопки. */
+.once{display:block;margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:700;color:var(--c-text);text-wrap:pretty}
+.once em{font-style:normal;color:var(--c-lime)}
+.plan .once{margin:-8px 0 18px;font-size:16px}
+.buybar .once-tag{font-size:13px;font-weight:700;color:var(--c-lime);margin-left:10px;white-space:nowrap}
 .buy-note{font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 /* Почта для телефона (Сэр 13.12): бесплатного больше нет, форма шлёт ссылку на коробку,
    чтобы открыть её за компьютером; дальше цепочка Brevo из трёх писем. Видна только на сенсорном экране. */
@@ -689,6 +694,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, $9</a>
       </div>
+      <p class="once"><em>One-time payment.</em> Not a subscription: you pay once and never again.</p>
       <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
         Enter your email there, pay, and the box arrives in your inbox.
         <b>On a phone?</b> Buy here, then open that email on your computer: the box installs there.<span class="mail-hint" hidden> Or <a href="#mail">email yourself the link</a>.</span></p>
@@ -1300,6 +1306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="plan plan-main rise">
         <span class="meta">The price of a coffee</span>
         <div class="now">$9 <s>$79</s></div>
+        <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews, nothing more to pay.</p>
         <p>The whole workspace: sixteen parts in one folder.
           <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
         <ul>
@@ -1350,7 +1357,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn buy" id="launch" data-buy href="#price">Get the box, $9</a>
         <ol class="paysteps">
           <li>The button opens the payment page of lava.top, our payment provider.</li>
-          <li>Enter your email and pay by card or PayPal.</li>
+          <li>Enter your email and pay $9 once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
           <li>The download link arrives at that email as soon as the payment clears.</li>
           <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
         </ol>
@@ -1405,7 +1412,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <details>
         <summary>Do I have to pay for anything else?</summary>
-        <p>The agent works inside Claude or Codex; the guide in the box covers that part. The pipeline,
+        <p>Not for the box: $9 is a one-time payment, not a subscription, and nothing is charged again.
+          The agent works inside Claude or Codex; the guide in the box covers that part. The pipeline,
           the effects, the titles and the gates run offline, and the voice
           is 54 local ones, no key. Paid services are for
           growing the thing, not for starting it: HeyGen for avatars when your machine has no
@@ -1457,8 +1465,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="buybar" id="buybar">
   <div class="wrap">
     <div>
-      <b>$9 <s>$79</s></b>
-      <span class="hideable" style="margin-left:12px">new price</span>
+      <b>$9 <s>$79</s></b><span class="once-tag">one-time</span>
+      <span class="hideable" style="margin-left:12px">no subscription</span>
     </div>
     <div class="right">
       <a class="btn" data-buy href="#price">Get the box</a>
