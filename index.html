@@ -1889,33 +1889,41 @@ var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562f
   }
 
   /* Выход из встроенного браузера Инстаграма и Фейсбука перед кассой (Сэр 13.12: «да, оба»).
-     Там нет Apple Pay и Google Pay, вход в PayPal и 3-D Secure открываются плохо: из нажавших «купить»
-     платили 2-4 %. Пробуем открыть кассу в настоящем браузере; если за 1,5 с страница всё ещё на экране
-     (переход не сработал), ведём в кассу как раньше, так что тупика нет.
-     События Clarity: buy_escape_ios, buy_escape_android, buy_escape_failed. */
+     Пробуем открыть кассу в настоящем браузере. Инстаграм на айфоне с весны 2026 глушит x-safari-https
+     (проверено скриншотом Сэра 13.12 в 18:23), поэтому там идёт его собственный адрес instagram://extbrowser,
+     и только по нажатию: без нажатия он молча отбрасывается. В Фейсбуке на айфоне остаётся x-safari-https.
+     Уход со страницы ловим по трём событиям и по отставанию таймера: свёрнутое приложение таймеры замораживает.
+     Если за 1,5 с страница всё ещё на экране, ведём в кассу здесь же; второе нажатие уже не уводит наружу,
+     так что тупика нет. События Clarity: buy_escape_ios, buy_escape_android, buy_escape_failed. */
   var ua = navigator.userAgent || "";
   if (!/Instagram|FBAN|FBAV|FB_IAB/.test(ua)) { return; }
   var айос = /iPhone|iPad|iPod/.test(ua), андроид = /Android/.test(ua);
   if (!айос && !андроид) { return; }
   var метка = function (имя) { if (window.clarity) { window.clarity("event", имя); } };
   var наружу = айос
-    ? "x-safari-" + ОПЛАТА
+    ? (/Instagram/.test(ua) ? "instagram://extbrowser/?url=" + encodeURIComponent(ОПЛАТА) : "x-safari-" + ОПЛАТА)
     : "intent://" + ОПЛАТА.replace(/^https:\/\//, "") + "#Intent;scheme=https;action=android.intent.action.VIEW;" +
       "S.browser_fallback_url=" + encodeURIComponent(ОПЛАТА) + ";end";
-  var идёт = false;
+  var ЖДАТЬ = 1500, попыток = 0, ушёл = false;
+  var уход = function () { ушёл = true; };
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { уход(); } });
+  window.addEventListener("pagehide", уход);
+  window.addEventListener("blur", уход);
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-buy]") : null;
-    if (!a || идёт) { return; }
+    if (!a) { return; }
+    попыток += 1;
+    if (попыток > 1) { return; }
     e.preventDefault();
-    идёт = true;
+    ушёл = false;
+    var старт = Date.now();
     метка(айос ? "buy_escape_ios" : "buy_escape_android");
     window.location.href = наружу;
     setTimeout(function () {
-      идёт = false;
-      if (document.hidden) { return; }
+      if (ушёл || document.hidden || Date.now() - старт > ЖДАТЬ + 900) { return; }
       метка("buy_escape_failed");
       window.location.href = ОПЛАТА;
-    }, 1500);
+    }, ЖДАТЬ);
   });
 })();
 </script>
