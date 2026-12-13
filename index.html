@@ -280,6 +280,8 @@ td:first-child{color:var(--c-text);font-weight:700}
 .once{display:block;margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:700;color:var(--c-text);text-wrap:pretty}
 .once em{font-style:normal;color:var(--c-lime)}
 .plan .once{margin:-8px 0 18px;font-size:16px}
+.plan .xmas{margin:-8px 0 14px;font-size:15px;line-height:1.4;font-weight:500;color:var(--c-muted);text-wrap:pretty}
+.plan .xmas + .once{margin-top:0}
 .buybar .once-tag{font-size:13px;font-weight:700;color:var(--c-lime);margin-left:10px;white-space:nowrap}
 .buy-note{font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 /* Почта для телефона (Сэр 13.12): бесплатного больше нет, форма шлёт ссылку на коробку,
@@ -694,7 +696,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, $9</a>
       </div>
-      <p class="once"><em>One-time payment.</em> Not a subscription: you pay once and never again.</p>
+      <p class="once"><em>Christmas discount: $9 for now.</em> One-time payment, not a subscription: you pay once and never again.</p>
       <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
         Enter your email there, pay, and the box arrives in your inbox.
         <b>On a phone?</b> Buy here, then open that email on your computer: the box installs there.<span class="mail-hint" hidden> Or <a href="#mail">email yourself the link</a>.</span></p>
@@ -1304,8 +1306,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="plans">
       <div class="plan plan-main rise">
-        <span class="meta">The price of a coffee</span>
+        <span class="meta">Christmas discount</span>
         <div class="now">$9 <s>$79</s></div>
+        <p class="xmas">$9 for now, in honor of Christmas. The regular price is $79.</p>
         <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews, nothing more to pay.</p>
         <p>The whole workspace: sixteen parts in one folder.
           <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
@@ -1884,6 +1887,36 @@ var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562f
     кнопки[i].setAttribute("href", ОПЛАТА);
     кнопки[i].setAttribute("rel", "noopener");
   }
+
+  /* Выход из встроенного браузера Инстаграма и Фейсбука перед кассой (Сэр 13.12: «да, оба»).
+     Там нет Apple Pay и Google Pay, вход в PayPal и 3-D Secure открываются плохо: из нажавших «купить»
+     платили 2-4 %. Пробуем открыть кассу в настоящем браузере; если за 1,5 с страница всё ещё на экране
+     (переход не сработал), ведём в кассу как раньше, так что тупика нет.
+     События Clarity: buy_escape_ios, buy_escape_android, buy_escape_failed. */
+  var ua = navigator.userAgent || "";
+  if (!/Instagram|FBAN|FBAV|FB_IAB/.test(ua)) { return; }
+  var айос = /iPhone|iPad|iPod/.test(ua), андроид = /Android/.test(ua);
+  if (!айос && !андроид) { return; }
+  var метка = function (имя) { if (window.clarity) { window.clarity("event", имя); } };
+  var наружу = айос
+    ? "x-safari-" + ОПЛАТА
+    : "intent://" + ОПЛАТА.replace(/^https:\/\//, "") + "#Intent;scheme=https;action=android.intent.action.VIEW;" +
+      "S.browser_fallback_url=" + encodeURIComponent(ОПЛАТА) + ";end";
+  var идёт = false;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-buy]") : null;
+    if (!a || идёт) { return; }
+    e.preventDefault();
+    идёт = true;
+    метка(айос ? "buy_escape_ios" : "buy_escape_android");
+    window.location.href = наружу;
+    setTimeout(function () {
+      идёт = false;
+      if (document.hidden) { return; }
+      метка("buy_escape_failed");
+      window.location.href = ОПЛАТА;
+    }, 1500);
+  });
 })();
 </script>
 <script>
