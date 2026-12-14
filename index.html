@@ -283,6 +283,17 @@ td:first-child{color:var(--c-text);font-weight:700}
 .plan .xmas{margin:-8px 0 14px;font-size:15px;line-height:1.4;font-weight:500;color:var(--c-muted);text-wrap:pretty}
 .plan .xmas + .once{margin-top:0}
 .buybar .once-tag{font-size:13px;font-weight:700;color:var(--c-lime);margin-left:10px;white-space:nowrap}
+/* 15.12, Сэр: «таймер, что до конца скидки осталось сутки… после этого цена пусть будет $29».
+   Обе цены стоят в разметке; класс deal-over на <html> (ставит скрипт в <head>) прячет $9 и показывает $29,
+   поэтому после срока $9 не мелькает даже до загрузки остальных скриптов. */
+.after-only{display:none!important}
+.deal-over .after-only{display:revert!important}
+.deal-over .deal-only{display:none!important}
+.deal-timer{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .deal{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:15px;font-weight:700;color:var(--c-text)}
+.plan .deal .deal-timer{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:.5px;color:var(--c-lime)}
+.buybar .bar-deal{margin-left:12px;font-weight:700;color:var(--c-text);white-space:nowrap}
+.buybar .bar-deal .deal-timer{color:var(--c-lime);font-size:13px}
 .buy-note{font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 /* Почта для телефона (Сэр 13.12): бесплатного больше нет, форма шлёт ссылку на коробку,
    чтобы открыть её за компьютером; дальше цепочка Brevo из трёх писем. Видна только на сенсорном экране. */
@@ -475,6 +486,7 @@ td:first-child{color:var(--c-text);font-weight:700}
 @media (max-width:760px){
   .buybar .wrap{padding:10px 16px;gap:10px}
   .buybar .hideable{display:none}
+  .buybar .bar-deal{display:block;margin:4px 0 0}
   .buybar b{font-size:22px}
 }
 /* 13.12: на телефоне нижняя панель Safari (iOS 26) плавает поверх всего, что прижато к низу экрана,
@@ -639,6 +651,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .progress,.grain{display:none}
 }
 </style>
+<script>
+/* Конец цены $9 (15.12, Сэр: «осталось сутки»): 15.12.2026 18:00 UTC, 16.12 01:00 по Хошимину. После него $29. */
+var КОНЕЦ_СКИДКИ = Date.UTC(2026, 11, 15, 18, 0, 0);
+if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.add("deal-over"); }
+</script>
 </head>
 <body data-clarity-unmask="true">
 <!-- Clarity в записях закрывала цифры квадратиками («1/2/3», «3D», «GTA 6»); полей ввода и личных данных на странице нет (Сэр 06.12) -->
@@ -694,9 +711,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
         </div>
       <div class="cta">
-        <a class="btn" data-buy href="#price">Get the box, $9</a>
+        <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
       </div>
-      <p class="once"><em>Christmas discount: $9 for now.</em> One-time payment, not a subscription: you pay once and never again.</p>
+      <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription: you pay once and never again.</p>
       <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
         Enter your email there, pay, and the box arrives in your inbox.
         <b>On a phone?</b> Buy here, then open that email on your computer: the box installs there.<span class="mail-hint" hidden> Or <a href="#mail">email yourself the link</a>.</span></p>
@@ -1306,9 +1323,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="plans">
       <div class="plan plan-main rise">
-        <span class="meta">Christmas discount</span>
-        <div class="now">$9 <s>$79</s></div>
-        <p class="xmas">$9 for now, in honor of Christmas. The regular price is $79.</p>
+        <span class="meta deal-only">Christmas discount</span>
+        <p class="deal deal-only">Ends in <span class="deal-timer" role="timer">24:00:00</span></p>
+        <div class="now"><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></div>
+        <p class="xmas deal-only">$9 until the timer runs out, in honor of Christmas. Then the price goes up to $29. The regular price is $79.</p>
+        <p class="xmas after-only">The regular price is $79.</p>
         <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews, nothing more to pay.</p>
         <p>The whole workspace: sixteen parts in one folder.
           <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
@@ -1357,10 +1376,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <p class="coffee-done" role="status" aria-live="polite">Coffee's ready. Just pay for it.</p>
           </div>
         </div>
-        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $9</a>
+        <a class="btn buy" id="launch" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
         <ol class="paysteps">
           <li>The button opens the payment page of lava.top, our payment provider.</li>
-          <li>Enter your email and pay $9 once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
+          <li>Enter your email and pay <span class="deal-only">$9</span><span class="after-only">$29</span> once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
           <li>The download link arrives at that email as soon as the payment clears.</li>
           <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
         </ol>
@@ -1415,7 +1434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <details>
         <summary>Do I have to pay for anything else?</summary>
-        <p>Not for the box: $9 is a one-time payment, not a subscription, and nothing is charged again.
+        <p>Not for the box: <span class="deal-only">$9</span><span class="after-only">$29</span> is a one-time payment, not a subscription, and nothing is charged again.
           The agent works inside Claude or Codex; the guide in the box covers that part. The pipeline,
           the effects, the titles and the gates run offline, and the voice
           is 54 local ones, no key. Paid services are for
@@ -1468,7 +1487,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="buybar" id="buybar">
   <div class="wrap">
     <div>
-      <b>$9 <s>$79</s></b><span class="once-tag">one-time</span>
+      <b><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></b><span class="once-tag">one-time</span><span class="bar-deal deal-only">ends in <span class="deal-timer" role="timer">24:00:00</span></span>
       <span class="hideable" style="margin-left:12px">no subscription</span>
     </div>
     <div class="right">
@@ -1872,6 +1891,32 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
    браузеру показывает рубли (проверено 25.11 в чистом браузере: без приписки ₽,
    с ней $79.00). Язык интерфейса lava.top берёт из браузера, ссылкой не меняется. */
 var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562fda1a35/570b2a25-3d27-4202-8d48-3382ba81f398?currency=USD";
+/* Касса с ценой $29 после КОНЕЦ_СКИДКИ. Пусто — кнопки ведут в ту же кассу (тогда цену меняют в самой lava.top). */
+var ОПЛАТА_ПОСЛЕ = "";
+if (Date.now() >= КОНЕЦ_СКИДКИ && ОПЛАТА_ПОСЛЕ) { ОПЛАТА = ОПЛАТА_ПОСЛЕ; }
+
+/* Таймер: часы:минуты:секунды до КОНЕЦ_СКИДКИ, раз в секунду. На нуле страница переходит на $29 без перезагрузки. */
+(function () {
+  var таймеры = document.querySelectorAll(".deal-timer");
+  var две = function (n) { return (n < 10 ? "0" : "") + n; };
+  var тик = function () {
+    var ост = КОНЕЦ_СКИДКИ - Date.now();
+    if (ост <= 0) {
+      document.documentElement.classList.add("deal-over");
+      if (ОПЛАТА_ПОСЛЕ && ОПЛАТА !== ОПЛАТА_ПОСЛЕ) {
+        ОПЛАТА = ОПЛАТА_ПОСЛЕ;
+        var к = document.querySelectorAll("[data-buy]");
+        for (var j = 0; j < к.length; j++) { к[j].setAttribute("href", ОПЛАТА); }
+      }
+      return false;
+    }
+    var с = Math.floor(ост / 1000);
+    var текст = две(Math.floor(с / 3600)) + ":" + две(Math.floor(с % 3600 / 60)) + ":" + две(с % 60);
+    for (var i = 0; i < таймеры.length; i++) { таймеры[i].textContent = текст; }
+    return true;
+  };
+  if (тик()) { var ход = setInterval(function () { if (!тик()) { clearInterval(ход); } }, 1000); }
+})();
 
 (function () {
   var кнопки = document.querySelectorAll("[data-buy]");
