@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reels Factory: pick a mode, agents edit the reel</title>
-<meta name="description" content="An editing tool for Claude Code and Codex. Pick a mode: a story, a game edit, ten reels from one clip, or your own scenario. The agents do the editing.">
+<title>Reels Factory: pick a style, agents edit the reel</title>
+<meta name="description" content="An editing tool for Claude Code and Codex. Pick a style: paper collage, story, game edit, or ten reels from one clip. The agents do the editing.">
 <!-- Карточка ссылки. При выкладке на домен пути в og:image и twitter:image
      заменяются на абсолютные: соцсети относительных не понимают. -->
 <meta property="og:type" content="product">
-<meta property="og:title" content="Reels Factory: pick a mode, agents edit the reel">
+<meta property="og:title" content="Reels Factory: pick a style, agents edit the reel">
 <meta property="og:description" content="A workspace for Claude Code, not a plugin. Ten reel types, 126 effects, ten caption designs, nine checks on every render.">
 <meta property="og:image" content="media/cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -287,24 +287,26 @@ td:first-child{color:var(--c-text);font-weight:700}
 .promise span{font-size:15px;line-height:1.6;color:var(--c-muted)}
 /* Режимы на первом экране (Сэр 12.12). Подпись стоит под роликом, а не поверх:
    на экране студии низ кадра занят шкалой, её нельзя закрывать. */
-.modetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;
-  border-bottom:1px solid var(--c-hairline)}
-.modetabs button{border:0;background:transparent;color:var(--c-muted);
-  font-family:Manrope,sans-serif;font-weight:700;font-size:14px;line-height:1.2;
-  min-height:44px;padding:0 6px;border-radius:9999px;cursor:pointer;white-space:nowrap;
-  transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
-.modetabs button:hover{color:var(--c-text);background:var(--c-glass)}
-.modetabs button[aria-selected="true"]{background:var(--c-lime);color:#07060D}
-.modebox video{aspect-ratio:16/10;object-fit:contain;background:var(--c-void);transform:none}
-.modecaps{display:grid}
-.modebox .cap{position:static;grid-area:1/1;background:none;text-shadow:none;
-  pointer-events:auto;visibility:hidden;opacity:0;transition:opacity var(--dur) var(--ease)}
-.modebox .cap[data-on]{visibility:visible;opacity:1}
-.modebox .cap .meta{margin:10px 0 0;color:var(--c-lime)}
-@media (max-width:400px){ .modetabs button{font-size:13px;padding:0 2px} }
-/* На телефоне вкладки режимов должны попасть в первый экран: поджимаем отступы над ними */
-@media (max-width:760px){ .hero{padding-top:40px} .hero .wrap{gap:32px} }
-@media (prefers-reduced-motion:reduce){ .modebox .cap,.modetabs button{transition:none} }
+.hero .wrap{grid-template-rows:auto 1fr}
+.styles{min-width:0;grid-column:2;grid-row:1/3}
+.hero .wrap > div:first-child{grid-column:1;grid-row:1}
+.paynote{grid-column:1;grid-row:2;align-self:start;margin:0;max-width:46ch}
+.styles .panel-title{margin:0 0 14px}
+.styles-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/2.4);gap:12px;
+  overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none;
+  border-radius:var(--r-card);outline-offset:4px}
+.styles-row::-webkit-scrollbar{display:none}
+.style{margin:0;scroll-snap-align:start;min-width:0}
+.style video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--c-tile);
+  border:1px solid var(--c-hairline);border-radius:var(--r-card)}
+.style figcaption{padding:12px 2px 0}
+.style b{display:block;font-family:Anton,Oswald,Impact,system-ui,sans-serif;font-weight:400;
+  font-size:20px;line-height:1.1;letter-spacing:-.2px;color:var(--c-text);white-space:nowrap}
+.style b em{font:700 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;
+  color:#07060D;background:var(--c-lime);border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:3px}
+.style span{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--c-muted);text-wrap:pretty}
+.styles > .meta{margin:14px 0 0}
+@media (max-width:760px){ .styles-row{grid-auto-columns:calc((100% - 24px)/2.25)} }
 
 /* Помощь с установкой (Сэр 11.12): ссылки в директ Инстаграма, событие help_click */
 .promise a,.faq p a,.help-line a{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px}
@@ -497,6 +499,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:1100px){
   .three{grid-template-columns:1fr}
   .hero .wrap{grid-template-columns:1fr}
+  .styles,.paynote,.hero .wrap > div:first-child{grid-column:auto;grid-row:auto}
   .display{font-size:62px;letter-spacing:-1.8px}
   .bento{grid-template-columns:repeat(4,1fr)}
   .cell,.cell.wide{grid-column:span 2}
@@ -615,6 +618,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .display .ln i{transform:none}
   .progress,.grain{display:none}
 }
+
+/* ===== Облик 20.12 по образцу etheronclub.com: Manrope 800 вместо узких прописных, кнопки-пилюли,
+   мягкие карточки, лента стилей едет сама. Лайм остаётся единственным акцентом. ===== */
+@font-face{font-family:ManropeX;src:url(fonts/manrope-latin-var.woff2) format("woff2");
+  font-weight:200 800;font-style:normal;font-display:swap}
+:root{--r-panel:22px;--r-card:18px;--r-button:999px;--c-void:#070709;--c-panel:#111116;--c-tile:#17171d}
+.display,.sec-title,.panel-title,.brand,.fig b,.cell b,.step b,.buybar b,.style b{
+  font-family:ManropeX,Manrope,system-ui,sans-serif;font-weight:800;text-transform:none}
+.display{font-size:68px;line-height:1.04;letter-spacing:-2.4px;max-width:15ch}
+.display em{font-style:normal;color:var(--c-lime)}
+.sec-title{font-size:40px;line-height:1.15;letter-spacing:-1.2px}
+.sec-title span{padding-bottom:.16em}
+.panel-title{font-size:24px;line-height:1.2;letter-spacing:-.5px}
+.brand{font-size:20px;letter-spacing:-.6px}
+.pill{display:inline-block;margin:0 0 20px;padding:8px 14px;border-radius:999px;font-size:13px;line-height:1;
+  color:var(--c-muted);background:var(--c-glass);box-shadow:inset 0 0 0 1px var(--c-hairline)}
+.btn{font-size:17px;padding:18px 30px}
+.hero{padding-top:56px}
+.hero .wrap{display:block}
+.hero .wrap > div:first-child{max-width:760px}
+.lead{max-width:44ch}
+.counts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;
+  font-size:14px;color:var(--c-meta)}
+.counts b{color:var(--c-text);font-weight:800;font-variant-numeric:tabular-nums;margin-right:2px}
+.styles{margin-top:44px}
+.styles .panel-title{margin:0 0 16px}
+.styles-row{display:block;overflow:hidden;border-radius:0;margin:0 calc(var(--gutter) * -1);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.styles-track{display:flex;gap:14px;width:max-content;padding:0 var(--gutter);
+  animation:styles-run 46s linear infinite}
+.styles-row:hover .styles-track{animation-play-state:paused}
+@keyframes styles-run{to{transform:translate3d(calc(-50% - 7px),0,0)}}
+.style{flex:0 0 232px;width:232px}
+.style b{font-size:18px;letter-spacing:-.3px}
+.style b em{vertical-align:2px}
+.styles > .meta{margin:18px 0 0}
+.paynote{margin:14px 0 0;max-width:60ch}
+.paynote b{color:var(--c-muted)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .pill,.hero .display,.hero .lead,.hero .cta,.hero .once,.hero .counts,.styles{
+    animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+  .hero .display{animation-delay:.06s}.hero .lead{animation-delay:.14s}.hero .cta{animation-delay:.22s}
+  .hero .once,.hero .counts{animation-delay:.28s}.styles{animation-delay:.36s}
+}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}}
+@media (prefers-reduced-motion:reduce){
+  .styles-track{animation:none;width:auto;overflow-x:auto}
+  .style[aria-hidden]{display:none}
+}
+@media (max-width:1100px){ .display{font-size:52px;letter-spacing:-1.8px} .sec-title{font-size:32px} }
+@media (max-width:760px){
+  .display{font-size:38px;line-height:1.08;letter-spacing:-1.3px}
+  .sec-title{font-size:28px;letter-spacing:-.8px}
+  .lead{font-size:18px}
+  .hero{padding-top:28px}
+  .hero .cta .btn{display:block;width:100%;text-align:center}
+  .hero .cta{margin-top:22px}
+  .styles{margin-top:32px}
+  .style{flex-basis:168px;width:168px}
+  .styles-track{gap:12px}
+}
 </style>
 <script>
 /* Конец цены $9 (15.12, Сэр: «осталось сутки»): 15.12.2026 18:00 UTC, 16.12 01:00 по Хошимину. После него $29. */
@@ -643,56 +708,69 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="meta" style="display:block;margin-bottom:14px">An editing tool for Claude and Codex</span>
-      <h1 class="display"><span class="ln"><i>Pick a mode.</i></span><span class="ln"><i>Agents edit.</i></span></h1>
+      <span class="pill">An editing tool for Claude and Codex</span>
+      <h1 class="display">Pick a style. <em>Agents edit the reel.</em></h1>
       <p class="lead"><b style="color:var(--c-text)">You do three things.</b> Get Claude or Codex,
         drop in a clip, paste one sentence. The agent does the rest.</p>
-      <p class="needs"><b>Runs on your computer:</b> macOS, Windows or Linux.</p>
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
       </div>
       <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription: you pay once and never again.</p>
-      <p class="meta" style="margin-top:14px;max-width:46ch">The button opens the payment page.
-        Enter your email there, pay, and the box arrives in your inbox.
-        <b>On a phone?</b> Buy here, then open that email on your computer: the box installs there.<span class="mail-hint" hidden> Or <a href="#mail">email yourself the link</a>.</span></p>
+      <ul class="counts" aria-label="In the box"><li><b>4</b> styles</li><li><b>9</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
     </div>
-    <!-- Режимы (Сэр 12.12): продукт подаётся как монтажный инструмент с режимами, не только GTA.
-         Четыре подписи лежат в одной ячейке сетки: высота панели не прыгает при переключении. -->
-    <div class="panel modebox" id="modes">
-      <div class="modetabs" role="tablist" aria-label="Modes">
-        <button role="tab" id="mt-story" aria-controls="mp-story" aria-selected="true" data-mode="story">Story</button>
-        <button role="tab" id="mt-game" aria-controls="mp-game" aria-selected="false" tabindex="-1" data-mode="game">Game edit</button>
-        <button role="tab" id="mt-ten" aria-controls="mp-ten" aria-selected="false" tabindex="-1" data-mode="ten">10 from 1</button>
-        <button role="tab" id="mt-own" aria-controls="mp-own" aria-selected="false" tabindex="-1" data-mode="own">Your own</button>
+    <!-- Стили (Сэр 19.12): вместо вкладок режимов лента вертикальных роликов, как на etheronclub.com.
+         Каждый ролик собран только из того, что лежит в коробке. Новый стиль = новая карточка (/equip). -->
+    <div class="styles" id="styles">
+      <h2 class="panel-title">Styles in the box</h2>
+      <div class="styles-row">
+        <div class="styles-track">
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-paper.jpg" data-src="media/style-paper.mp4" autoplay muted loop playsinline
+                 aria-label="Paper style: a huge green italic word above a black and white object on a green shape"></video>
+          <figcaption><b>Paper <em>new</em></b><span>A key word, a cut-out object, one green.</span></figcaption>
+        </figure>
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-story.jpg" data-src="media/style-story.mp4" autoplay muted loop playsinline
+                 aria-label="Story style: bold words landing as a voice says them, a small character beside the type"></video>
+          <figcaption><b>Story</b><span>A voice tells it, the words land as it speaks.</span></figcaption>
+        </figure>
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-game.jpg" data-src="media/style-game.mp4" autoplay muted loop playsinline
+                 aria-label="Game edit style: game trailer shots cut to the beat"></video>
+          <figcaption><b>Game edit</b><span>A trailer or gameplay, cut to the beat.</span></figcaption>
+        </figure>
+        <figure class="style">
+          <video preload="none" poster="media/posters/free-movik.jpg" data-src="media/free-movik.mp4" autoplay muted loop playsinline
+                 aria-label="Ten from one: a beat cut with a caption plate, one of ten reels made from one clip"></video>
+          <figcaption><b>10 from 1</b><span>One clip in, ten finished reels out.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-paper.jpg" data-src="media/style-paper.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Paper style: a huge green italic word above a black and white object on a green shape"></video>
+          <figcaption><b>Paper <em>new</em></b><span>A key word, a cut-out object, one green.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-story.jpg" data-src="media/style-story.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Story style: bold words landing as a voice says them, a small character beside the type"></video>
+          <figcaption><b>Story</b><span>A voice tells it, the words land as it speaks.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-game.jpg" data-src="media/style-game.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Game edit style: game trailer shots cut to the beat"></video>
+          <figcaption><b>Game edit</b><span>A trailer or gameplay, cut to the beat.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/free-movik.jpg" data-src="media/free-movik.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Ten from one: a beat cut with a caption plate, one of ten reels made from one clip"></video>
+          <figcaption><b>10 from 1</b><span>One clip in, ten finished reels out.</span></figcaption>
+        </figure>
+        </div>
       </div>
-      <video preload="none" poster="media/posters/studio-story.jpg" data-src="media/studio-story.mp4" autoplay muted loop playsinline
-             aria-label="Twelve agent cursors assembling a story reel inside the editor screen"></video>
-      <div class="modecaps">
-        <div class="cap" role="tabpanel" id="mp-story" aria-labelledby="mt-story" data-on>
-          <h2 class="panel-title">Story mode</h2>
-          <p>The reel that brought you here: one script, three characters, voice and sound,
-            put together on this screen.</p>
-          <p class="meta">In the box. Seven characters, six colour worlds, a built-in voice.</p>
-        </div>
-        <div class="cap" role="tabpanel" id="mp-game" aria-labelledby="mt-game" aria-hidden="true">
-          <h2 class="panel-title">Game edit mode</h2>
-          <p>Six cursors on one timeline, cutting the GTA&nbsp;6 trailer into our first edit.</p>
-          <p class="meta">In the box.</p>
-        </div>
-        <div class="cap" role="tabpanel" id="mp-ten" aria-labelledby="mt-ten" aria-hidden="true">
-          <h2 class="panel-title">Ten from one mode</h2>
-          <p>One thirty second clip in, ten finished reels out: a beat cut, a talking head,
-            a voiceover, a breakdown and six more.</p>
-          <p class="meta">In the box. One command, eighteen minutes.</p>
-        </div>
-        <div class="cap" role="tabpanel" id="mp-own" aria-labelledby="mt-own" aria-hidden="true">
-          <h2 class="panel-title">Your own mode</h2>
-          <p>You pick the moments on a storyboard and say what the reel should be. The agent
-            builds it from 126 effects, ten caption designs and 54 voices.</p>
-          <p class="meta">In the box.</p>
-        </div>
-      </div>
+      <p class="meta">You name the style in one sentence, the agent builds the reel.</p>
     </div>
+    <p class="meta paynote"><b>Runs on your computer:</b> macOS, Windows or Linux. The button opens the payment page.
+      Enter your email there, pay, and the box arrives in your inbox.
+      <b>On a phone?</b> Buy here, then open that email on your computer: the box installs there.<span class="mail-hint" hidden> Or <a href="#mail">email yourself the link</a>.</span></p>
   </div>
 </div>
 
@@ -1720,49 +1798,12 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 })();
 
 (function () {
-  /* Режимы первого экрана: ролик один, меняется его источник; подписи уже лежат в разметке. */
-  var РЕЖИМЫ = {
-    story: ["media/studio-story.mp4", "media/posters/studio-story.jpg",
-            "Twelve agent cursors assembling a story reel inside the editor screen"],
-    game:  ["media/studio-gta6.mp4", "media/posters/studio-gta6.jpg",
-            "Six agent cursors cutting the GTA 6 trailer inside the editor screen"],
-    ten:   ["media/types.mp4", "media/posters/types.jpg",
-            "Ten reel types built from one clip, playing side by side"],
-    own:   ["media/captions.mp4", "media/posters/captions.jpg",
-            "Ten caption designs on the same clip"]
-  };
-  var бокс = document.getElementById("modes");
-  if (!бокс) { return; }
-  var кнопки = [].slice.call(бокс.querySelectorAll(".modetabs button"));
-  var ролик = бокс.querySelector("video");
-  function выбрать(кн, фокус) {
-    var имя = кн.dataset.mode, р = РЕЖИМЫ[имя];
-    if (!р || кн.getAttribute("aria-selected") === "true") { return; }
-    кнопки.forEach(function (x) {
-      var мой = x === кн;
-      x.setAttribute("aria-selected", String(мой));
-      x.tabIndex = мой ? 0 : -1;
-      var п = document.getElementById(x.getAttribute("aria-controls"));
-      if (мой) { п.setAttribute("data-on", ""); п.removeAttribute("aria-hidden"); }
-      else { п.removeAttribute("data-on"); п.setAttribute("aria-hidden", "true"); }
-    });
-    ролик.poster = р[1];
-    ролик.dataset.src = р[0];
-    ролик.setAttribute("aria-label", р[2]);
-    ролик.src = р[0];
-    var p = ролик.play(); if (p && p.catch) { p.catch(function () {}); }
-    if (фокус) { кн.focus(); }
-    if (window.clarity) { window.clarity("event", "mode_" + имя); }
-  }
-  кнопки.forEach(function (кн, i) {
-    кн.addEventListener("click", function () { выбрать(кн); });
-    кн.addEventListener("keydown", function (e) {
-      var шаг = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!шаг) { return; }
-      e.preventDefault();
-      выбрать(кнопки[(i + шаг + кнопки.length) % кнопки.length], true);
-    });
-  });
+  /* Лента стилей: один раз отмечаем, что её листали. */
+  var лента = document.querySelector(".styles-row");
+  if (!лента) { return; }
+  лента.addEventListener("scroll", function () {
+    if (window.clarity) { window.clarity("event", "styles_swipe"); }
+  }, { once: true, passive: true });
 })();
 
 (function () {
