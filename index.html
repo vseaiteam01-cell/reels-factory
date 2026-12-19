@@ -681,6 +681,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .style{flex-basis:168px;width:168px}
   .styles-track{gap:12px}
 }
+
+/* ===== Сокращение 20.12: шаги листаются вбок на телефоне, длинные пояснения под раскрывашками ===== */
+.three .phrase{border-radius:14px}
+.agentfold{margin-top:16px}
+.agentfold .agentdoes{margin-top:12px}
+ul.paysteps{list-style:disc}
+@media (max-width:1100px){
+  .three{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;
+    scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:2px var(--gutter)}
+  .three::-webkit-scrollbar{display:none}
+  .three>li{scroll-snap-align:center}
+  .promise{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;
+    scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);
+    padding:2px var(--gutter)}
+  .promise::-webkit-scrollbar{display:none}
+  .promise>div{scroll-snap-align:center}
+  /* карточки в ленте не прячем до появления: за краем экрана наблюдатель их не видит */
+  .three>li.rise,.promise>.rise{opacity:1;transform:none}
+  #does,#inside,#paths{padding-top:calc(var(--gap-sec) / 2)}
+}
 </style>
 <script>
 /* Конец цены $9 (15.12, Сэр: «осталось сутки»): 15.12.2026 18:00 UTC, 16.12 01:00 по Хошимину. После него $29. */
@@ -779,9 +799,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title"><span>Ten types from one clip</span></h2>
-      <p>One thirty second clip went in. These ten came out, built by the same command,
-        and all ten passed the gates. A type that does not have the material is refused
-        with a reason you can check in the report.</p>
+      <p>One thirty second clip went in, these ten came out of one command. A type without the material is refused, with the reason in the report.</p>
     </div>
 
     <div class="panel rise">
@@ -789,10 +807,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
              aria-label="Ten reel types side by side: beat cut, talking head, head with effects, voiceover, breakdown, before and after, top five, reaction, editor screen, hook loop"></video>
       <div class="cap">
         <h3 class="panel-title">The run, not a mock-up</h3>
-        <p>Beat cut, talking head, head with effects, voiceover with word captions, a
-          breakdown, a before and after wipe, a countdown, a reaction, the editor screen,
-          and a hook loop. Ten files, one command, eighteen minutes. Each tile below is the
-          finished file, playing at its own speed.</p>
+        <p>Beat cut, talking head, head with effects, voiceover, breakdown, before and after, countdown, reaction, editor screen, hook loop. Eighteen minutes on a laptop.</p>
       </div>
     </div>
   </div>
@@ -892,14 +907,12 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       </div>
       <div>
         <h3 class="panel-title">What arrives</h3>
-        <p>One folder you drop next to your project. The pipeline runs offline on your own
-          machine: Python, ffmpeg and Claude Code, no account and no key. A key is needed only
-          if you take the paid path for voice and lip sync, and the free path covers both.</p>
+        <p>One folder next to your project. It runs offline on your own machine, with no account and no key.</p>
         <ul>
           <li>the pipeline, the effects library and the generators behind all 126 tiles</li>
           <li>the title layer with ten designs, subtitles, covers and the 16:9 and 1:1 cuts</li>
           <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
-          <li>a twelve step course, seven recipes and a sandbox for your own technique</li>
+          <li>a twelve step course, nine recipes and a sandbox for your own technique</li>
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
           <a class="btn" href="#price">See the price</a>
@@ -919,7 +932,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <div class="part"><b>07</b><h3>Three commands</h3><p>Build, review, check, wired to the pipeline.</p></div>
       <div class="part"><b>08</b><h3>Memory</h3><p>An index, two worked examples and the rule for writing more.</p></div>
       <div class="part"><b>09</b><h3>The course</h3><p>Twelve steps from an empty machine to the first reel.</p></div>
-      <div class="part"><b>10</b><h3>Seven recipes</h3><p>Ready chains: to the beat, house voice, talking head, quiet cut, ten by scenario.</p></div>
+      <div class="part"><b>10</b><h3>Nine recipes</h3><p>Ready chains: to the beat, house voice, talking head, quiet cut, ten by scenario.</p></div>
       <div class="part"><b>11</b><h3>The sandbox</h3><p>Describe an effect, get a checked stub and a contact sheet.</p></div>
       <div class="part"><b>12</b><h3>Voice, 54 of them</h3><p>Speech on your own machine, no key and no subscription. A turning head for the talking types. No lip sync and no presenter avatar: that needs a paid service and is not in here.</p></div>
       <div class="part"><b>13</b><h3>Storyboard</h3><p>The clip on sheets: four frames per moment, what is said in it, and what makes it strong.</p></div>
@@ -1269,9 +1282,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title"><span>You do three things</span></h2>
-      <p>The rest is the agent's job. It installs the tools, sets up the workflow, builds
-        the reels, checks every file and tells you in plain words what came out. You never
-        open a terminal.</p>
+      <p>The agent does the rest: installs the tools, builds the reels, checks every file. You never open a terminal.</p>
     </div>
 
     <ol class="three">
@@ -1285,8 +1296,9 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <div class="phrase">Get Reels Factory ready on this computer, then make my first ten reels from the video in the in folder.</div></li>
     </ol>
 
-    <div class="agentdoes rise">
-      <h3>Then the agent, on its own</h3>
+    <details class="fold agentfold" data-fold="agent">
+      <summary>Then the agent, on its own</summary>
+      <div class="agentdoes">
       <ul>
         <li>installs Python, ffmpeg, the voices and the models inside the folder. The first
           time takes 10 to 30 minutes, once</li>
@@ -1297,7 +1309,8 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <p class="meta">The only button you press is &ldquo;Allow&rdquo; when it asks.
         No administrator password, nothing installed outside the folder except the agent
         itself.</p>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1354,6 +1367,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <li>the effects library behind all 126 tiles</li>
           <li>54 voices that speak on your machine, without a subscription</li>
           <li>the beat edit and the editor screen, one command each</li>
+          <li>two styles that need no footage at all: Story and Paper, from a script</li>
         </ul>
         <details class="fold fold-sm" data-fold="plan">
           <summary>Everything in the box</summary>
@@ -1361,7 +1375,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
             <li>the storyboard and the scenario path, where you pick the moments yourself</li>
             <li>nine checks that measure the finished file, not the plan</li>
             <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
-            <li>seven recipes you pick by name, each one command</li>
+            <li>nine recipes you pick by name, each one command</li>
             <li>a sandbox that adds your own technique to the library</li>
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
           </ul>
@@ -1371,10 +1385,15 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <li>The button opens the payment page of lava.top, our payment provider.</li>
           <li>Enter your email and pay <span class="deal-only">$9</span><span class="after-only">$29</span> once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
           <li>The download link arrives at that email as soon as the payment clears.</li>
+        </ol>
+        <details class="fold fold-sm" data-fold="payhelp">
+          <summary>Payment did not go through?</summary>
+          <ul class="paysteps">
           <li><b>Card declined, or the bank check never opened?</b> Open this page in Safari or Chrome, not inside Instagram, and pay there.</li>
           <li><b>Paying from India?</b> Turn on international online payments in your bank app first, or pay with PayPal.</li>
           <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
-        </ol>
+          </ul>
+        </details>
         <form class="free-mail mail-get" id="mail" hidden novalidate data-clarity-mask="true">
           <label for="mail-email">Not buying on the phone? We email you the link to open on your computer.</label>
           <div class="free-mail-row">
