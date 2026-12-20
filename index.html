@@ -2126,14 +2126,44 @@ var CLARITY_ID = "zopwuh0aka";
 <script>
 /* 20.12: строка «Paying from India? … UPI in Telegram» под кнопкой цены. Видна только при часовом
    поясе Индии (или с ?pay=in для проверки): европейцу Телеграм вместо кассы не показываем.
-   В блоке «Payment did not go through?» та же ссылка есть для всех, с пометкой India. */
+   В блоке «Payment did not go through?» та же ссылка есть для всех, с пометкой India.
+   20.12, Сэр: второй вариант показывать и тем, у кого оплата не прошла. Признак — человек уже жал
+   «Get the box» (метка rf_buy_try, 7 дней) и вернулся на страницу: в ту же вкладку или новым заходом.
+   Не из Индии он видит строку без UPI: «Payment did not go through? Pay with Telegram Stars».
+   Проверка — ?pay=retry. Событие Clarity: метка pay_retry. */
 (function () {
   var пояс = "";
   try { пояс = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  if (!/^Asia\/(Kolkata|Calcutta)$/.test(пояс) && !/[?&]pay=in(&|$)/.test(location.search)) { return; }
+  var индия = /^Asia\/(Kolkata|Calcutta)$/.test(пояс) || /[?&]pay=in(&|$)/.test(location.search);
   var строка = document.getElementById("pay-in");
-  if (строка) { строка.hidden = false; }
-  if (window.clarity) { window.clarity("set", "tz_india", "1"); }
+  if (!строка) { return; }
+  var КЛЮЧ = "rf_buy_try", НЕДЕЛЯ = 7 * 24 * 3600 * 1000;
+
+  function пробовал() {
+    if (/[?&]pay=retry(&|$)/.test(location.search)) { return true; }
+    try { var t = +localStorage.getItem(КЛЮЧ); return t > 0 && Date.now() - t < НЕДЕЛЯ; } catch (e) { return false; }
+  }
+  function показать() {
+    if (!строка.hidden) { return; }
+    if (!индия) {
+      строка.innerHTML = '<b>Payment did not go through?</b> ' +
+        '<a href="https://t.me/ReelsFactoryBoxBot?start=retry" target="_blank" rel="noopener" data-tg-pay="retry">Pay with Telegram Stars instead</a>: ' +
+        '1,500 Stars, bought right in the Telegram app, and the box arrives in the chat.';
+    }
+    строка.hidden = false;
+    if (window.clarity) { window.clarity("set", индия ? "tz_india" : "pay_retry", "1"); }
+  }
+
+  if (индия || пробовал()) { показать(); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-buy]") : null;
+    if (a) { try { localStorage.setItem(КЛЮЧ, String(Date.now())); } catch (er) {} }
+  }, true);
+  /* вернулся из кассы в ту же вкладку или переключился обратно — показываем сразу */
+  window.addEventListener("pageshow", function () { if (пробовал()) { показать(); } });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && пробовал()) { показать(); }
+  });
 })();
 </script>
 <script type="application/ld+json">
