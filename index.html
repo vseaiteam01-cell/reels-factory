@@ -81,6 +81,14 @@
 @media (max-width:640px){.plan #tg-pay-btn,.plan #launch,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
 .pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
+
+/* подвал как у etheronclub (Сэр 20.12): иконка Инстаграма, контакт, три страницы */
+footer .wrap.foot{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;line-height:1.6;color:var(--c-meta)}
+footer .foot p{margin:0}
+footer .foot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:from-font}
+footer .foot a:hover{color:var(--c-text)}
+footer .foot-ig{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px var(--c-hairline);text-decoration:none!important;margin-bottom:6px}
+footer .foot-note{max-width:46ch;font-size:13px}
 </style>
 <style>
 :root{
@@ -749,7 +757,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
   <div class="wrap">
     <div class="brand">Reels Factory</div>
     <nav>
-      <a href="#types">Ten types</a>
+      <a href="#box">In the box</a>
       <a href="#install">Three steps</a>
       <a href="#price">Price</a>
     </nav>
@@ -835,93 +843,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
   </div>
 </div>
 
-<section id="types">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>Ten types from one clip</span></h2>
-      <p>One thirty second clip went in, these ten came out of one command. A type without the material is refused, with the reason in the report.</p>
-    </div>
-
-    <div class="panel rise">
-      <video preload="none" poster="media/posters/types.jpg" data-src="media/types.mp4" autoplay muted loop playsinline
-             aria-label="Ten reel types side by side: beat cut, talking head, head with effects, voiceover, breakdown, before and after, top five, reaction, editor screen, hook loop"></video>
-      <div class="cap">
-        <h3 class="panel-title">The run, not a mock-up</h3>
-        <p>Beat cut, talking head, head with effects, voiceover, breakdown, before and after, countdown, reaction, editor screen, hook loop. Eighteen minutes on a laptop.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="titles">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>Titles, and what ships beside them</span></h2>
-      <p>The headline plate and the subtitles are not drawn with pixels. They are a layer of
-        HTML the browser renders over the cut, so the type is real type: proper fonts, glass,
-        shadows, a word lighting up under the voice. Ten designs come with the box, and the
-        whole batch changes design with one word in the scenario.</p>
-    </div>
-
-    <details class="fold" data-fold="titles">
-      <summary>See the ten caption designs</summary>
-
-    <div class="panel still rise">
-      <video preload="none" poster="media/posters/captions.jpg" data-src="media/captions.mp4"
-             autoplay muted loop playsinline
-             aria-label="The same moment and the same words in ten caption designs: glass,
-                         news, kicker, bild, cleanbar, colorblock, pill, editorial, slam, neon"></video>
-      <div class="cap">
-        <h3 class="panel-title">Ten designs, one clip</h3>
-        <p>Same second of footage, same six words, ten looks. The plate carries the headline
-          for the whole reel; the subtitles follow the voice word by word, so the reel reads
-          with the sound off. Your own look is a theme in one stylesheet.</p>
-      </div>
-    </div>
-
-    <div class="showcase" style="margin-top:20px">
-      <div class="panel still rise">
-        <img src="media/delivery.jpg" loading="lazy" width="1280" height="720"
-             alt="One reel and the three files built with it: the vertical video, the cover,
-                  the same reel in 16:9 and the subtitle file">
-        <div class="cap">
-          <h3 class="panel-title">What lands beside the reel</h3>
-          <p>The vertical cut, a subtitle file platforms can read, a cover taken from a bright
-            sharp frame with the plate and no subtitles, and the same reel reframed to 16:9 or
-            1:1. One command, no second pass.</p>
-        </div>
-      </div>
-
-      <div class="panel still rise">
-        <img src="media/covers.jpg" loading="lazy" width="1280" height="720"
-             alt="Ten covers from one batch, each with its own headline plate">
-        <div class="cap">
-          <h3 class="panel-title">A cover for every reel</h3>
-          <p>Ten covers from the batch above. The frame is chosen by brightness, contrast and
-            sharpness, and the plate is rendered over it clean, so the thumbnail is not a
-            random still with a caption frozen mid-word.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="parts" style="margin-top:20px">
-      <div class="part"><b>01</b><h3>You see the moments</h3><p>The clip is read once and laid
-        out on sheets: four frames per moment, what is said inside it, and why it is strong,
-        a cut of the plan, a hit of sound, a face, a pause before the landing.</p></div>
-      <div class="part"><b>02</b><h3>You pick them</h3><p>Ten moments become a scenario file:
-        a headline, a line of voice and a format per reel. No moment, no reel. Nothing is
-        invented about the footage.</p></div>
-      <div class="part"><b>03</b><h3>The text is checked</h3><p>A linter reads the scenario
-        before the build and refuses dead headlines, empty praise and a line that only
-        retells the plate. The rules are one page, written out.</p></div>
-      <div class="part"><b>04</b><h3>Music ducks under the voice</h3><p>One line in the
-        scenario lays a bed under the batch. The track steps back where the voice speaks and
-        comes back where it stops.</p></div>
-    </div>
-    </details>
-  </div>
-</section>
-
+<!-- 20.12, Сэр: сетку из GTA и блок титров сняли, сайт короче -->
 <section id="box">
   <div class="wrap">
     <div class="sec-head">
@@ -957,362 +879,6 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       </div>
     </div>
 
-    <details class="fold" data-fold="parts">
-      <summary>See all seventeen parts</summary>
-    <div class="parts">
-      <div class="part"><b>01</b><h3>The pipeline</h3><p>Four steps, one command: read, plan, build, accept.</p></div>
-      <div class="part"><b>02</b><h3>Ten types</h3><p>Beat cut, talking head, voiceover, breakdown, hook loop and five more.</p></div>
-      <div class="part"><b>03</b><h3>126 effects</h3><p>Twenty families. Every tile on this page is a real render.</p></div>
-      <div class="part"><b>04</b><h3>Nine file checks</h3><p>Length, loudness, black frames, freeze, decode, quality, seams, repeats, titles on screen. They read the finished file, not the plan.</p></div>
-      <div class="part"><b>05</b><h3>Project rules</h3><p>Eight rules you drop into your own CLAUDE.md.</p></div>
-      <div class="part"><b>06</b><h3>Five agents</h3><p>Planner, writer, visual, analyst, reviewer. Five roles ship as templates; our own studio has grown to ten on top of these.</p></div>
-      <div class="part"><b>07</b><h3>Five commands</h3><p>Build, review, check, paper, and /niche: find what took off in a niche and write hooks for your topic.</p></div>
-      <div class="part"><b>08</b><h3>Memory</h3><p>An index, two worked examples and the rule for writing more.</p></div>
-      <div class="part"><b>09</b><h3>The course</h3><p>Twelve steps from an empty machine to the first reel.</p></div>
-      <div class="part"><b>10</b><h3>Nine recipes</h3><p>Ready chains: to the beat, house voice, talking head, quiet cut, ten by scenario.</p></div>
-      <div class="part"><b>11</b><h3>The sandbox</h3><p>Describe an effect, get a checked stub and a contact sheet.</p></div>
-      <div class="part"><b>12</b><h3>Voice, 54 of them</h3><p>Speech on your own machine, no key and no subscription. A turning head for the talking types. No lip sync and no presenter avatar: that needs a paid service and is not in here.</p></div>
-      <div class="part"><b>13</b><h3>Storyboard</h3><p>The clip on sheets: four frames per moment, what is said in it, and what makes it strong.</p></div>
-      <div class="part"><b>14</b><h3>Ten caption designs</h3><p>Real HTML titles over the cut. One word in the scenario redresses the batch.</p></div>
-      <div class="part"><b>15</b><h3>Subtitles, cover, frames</h3><p>An .srt file, a cover and the 16:9 or 1:1 cut, built beside every reel.</p></div>
-      <div class="part"><b>16</b><h3>Two guards</h3><p>One reads your machine before the first build, one reads your text before the voice.</p></div>
-      <div class="part"><b>17</b><h3>150 skills</h3><p>The set the box was built with, from 56 public repositories: niche and trend research, scripts, hooks, captions, text that does not read as AI, design, motion. One command installs them. The niche research reads social networks through ScrapeCreators: your own key, paid per request.</p></div>
-    </div>
-    </details>
-  </div>
-</section>
-
-<section id="does">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>What it does</span></h2>
-      <p>Twenty families of technique, 126 tiles, every one a real render. Inside a family the
-        subject stays the same and only the technique changes, so you see a system instead of a
-        pile of filters.</p>
-    </div>
-
-    <details class="fold" data-fold="does">
-      <summary>See all 126 effects</summary>
-
-    <div class="showcase">
-      <div class="panel rise">
-        <video preload="none" poster="media/posters/persona.jpg" data-src="media/persona.mp4" autoplay muted loop playsinline
-               aria-label="Ten techniques applied to one character"></video>
-        <div class="cap">
-          <h3 class="panel-title">Break and rebuild</h3>
-          <p>One subject, ten techniques, ten angles. Every tile is a real render, not a mock-up.</p>
-        </div>
-      </div>
-
-      <div class="panel rise">
-        <video preload="none" poster="media/posters/impact.jpg" data-src="media/impact.mp4" autoplay muted loop playsinline
-               aria-label="Eight ways to move the frame on one character"></video>
-        <div class="cap">
-          <h3 class="panel-title">Impact and camera</h3>
-          <p>Punch-in, whip pan, spin, stretch, velocity blur, slit scan, grade, bloom.
-            Eight ways to move the frame, all on the same subject.</p>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/objects.jpg" data-src="media/objects.mp4" autoplay muted loop playsinline
-                 aria-label="Objects in 3D: notes, a deck of clip cards, a card flip, a cube turn"></video>
-          <div class="cap">
-            <h3 class="panel-title">Objects</h3>
-            <p>Notes and clip cards falling through real perspective, lit by the angle of their
-              own surface, focus falling off with distance. Every object is drawn by code.</p>
-          </div>
-        </div>
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/geometry.jpg" data-src="media/geometry.mp4" autoplay muted loop playsinline
-                 aria-label="Geometry: sphere, cube, wave field, torus, helix, tunnel"></video>
-          <div class="cap">
-            <h3 class="panel-title">Geometry</h3>
-            <p>A sphere of 2,200 particles, a cube in wireframe, a wave field, a torus, a helix,
-              a tunnel. Forms that sit under any shot.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/interface.jpg" data-src="media/interface.mp4" autoplay muted loop playsinline
-               aria-label="Interface in motion: timeline, beat cuts, tools, parameters, gates, builds"></video>
-        <div class="cap">
-          <h3 class="panel-title">Interface in motion</h3>
-          <p>The timeline, cuts landing on the beat, the tool a skill picked, parameters the
-            presets drive, gates reporting pass or fix, ten builds filling up. This is the work
-            happening while you wait.</p>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/charts.jpg" data-src="media/charts.mp4" autoplay muted loop playsinline
-                 aria-label="Charts and counters: bars, curve, ring, counter, sparklines, stack"></video>
-          <div class="cap">
-            <h3 class="panel-title">Charts and counters</h3>
-            <p>Bars, a watch-time curve, a ring, a number counting up, sparklines, a stack.
-              Your own run fills in the numbers.</p>
-          </div>
-        </div>
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/type.jpg" data-src="media/type.mp4" autoplay muted loop playsinline
-                 aria-label="Type: text behind the subject, typewriter, word slam, line stack, text mask, ticker"></video>
-          <div class="cap">
-            <h3 class="panel-title">Type</h3>
-            <p>A word drives in behind the subject, text types itself, a line slams, titles stack,
-              the subject shows through the letters, a ticker runs.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise">
-          <video preload="none" poster="media/posters/break.jpg" data-src="media/break.mp4" autoplay muted loop playsinline
-                 aria-label="Break and noise: shatter, mosaic, RGB glitch, tape rewind, background dissolve, echo trail"></video>
-          <div class="cap">
-            <h3 class="panel-title">Break and noise</h3>
-            <p>A frame splits into shards, drops to blocks, tears into colour channels, rewinds
-              like tape, dissolves away from its background, and trails behind itself.</p>
-          </div>
-        </div>
-        <div class="panel rise">
-          <video preload="none" poster="media/posters/volume.jpg" data-src="media/volume.mp4" autoplay muted loop playsinline
-                 aria-label="Volume and turns: sphere, sphere mosaic, 3D flip, cube spin, clip cards, falling notes"></video>
-          <div class="cap">
-            <h3 class="panel-title">Volume and turns</h3>
-            <p>The same footage becomes a surface in space: it wraps a sphere, breaks into
-              floating blocks, flips, rides the face of a cube, stacks into cards, and falls
-              through the shot as notes.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise">
-          <video preload="none" poster="media/posters/face.jpg" data-src="media/face.mp4" autoplay muted loop playsinline
-                 aria-label="Shatter, mosaic, glitch, money, echo and slit scan run on a person"></video>
-          <div class="cap">
-            <h3 class="panel-title">The face inside</h3>
-            <p>Every technique run on a person rather than a still. The subject stays readable
-              while the frame around them is taken apart.</p>
-          </div>
-        </div>
-        <div class="panel rise">
-          <video preload="none" poster="media/posters/control.jpg" data-src="media/control.mp4" autoplay muted loop playsinline
-                 aria-label="A title behind the subject, a word slamming in, and the live control panel"></video>
-          <div class="cap">
-            <h3 class="panel-title">Titles and control</h3>
-            <p>A title sits behind the subject, a word slams into frame, and the panel on the
-              right is the one that drives every number you have just watched move.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/color.jpg" data-src="media/color.mp4" autoplay muted loop playsinline
-               aria-label="Color and film: grade, color held on the subject, bloom, grain, duotone, split wipe"></video>
-        <div class="cap">
-          <h3 class="panel-title">Color and film</h3>
-          <p>A graded look, color held on the subject while the world goes graphite, bloom,
-            film grain with halation, duotone, and a wipe that puts graded and raw side by side.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/blast.jpg" data-src="media/blast.mp4" autoplay muted loop playsinline
-               aria-label="Blast: impact wave, explosion, shards, heat haze, flash cut, debris in 3D"></video>
-        <div class="cap">
-          <h3 class="panel-title">Blast</h3>
-          <p>A shock ring crosses the frame, the shot blows apart and reassembles, the air above
-            it shakes, and the cut lands on a white flash. Six ways to hit a frame hard.</p>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/camera.jpg" data-src="media/camera.mp4" autoplay muted loop playsinline
-                 aria-label="Camera: push in, pan, dolly, orbit, shake, handheld"></video>
-          <div class="cap">
-            <h3 class="panel-title">Camera</h3>
-            <p>Push in, pan, dolly, orbit, a shake that decays, and the uneven drift of a hand.
-              The corner of each tile draws the path the camera is taking.</p>
-          </div>
-        </div>
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/time.jpg" data-src="media/time.mp4" autoplay muted loop playsinline
-                 aria-label="Time: ramp, freeze, reverse, stutter, slow motion, speed up"></video>
-          <div class="cap">
-            <h3 class="panel-title">Time</h3>
-            <p>The same take ramped, frozen, reversed, stuttered three frames at a step, slowed
-              to a quarter and run at four times. The bar under each tile reads the speed.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/masks.jpg" data-src="media/masks.mp4" autoplay muted loop playsinline
-                 aria-label="Masks: cutout, rim, luma key, colour key, shape mask, tracked box"></video>
-          <div class="cap">
-            <h3 class="panel-title">Masks</h3>
-            <p>The subject lifted off the background, outlined, keyed by brightness, keyed by
-              colour, framed by a moving window, and followed by a box that holds the face.</p>
-          </div>
-        </div>
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/speech.jpg" data-src="media/speech.mp4" autoplay muted loop playsinline
-                 aria-label="Speech: karaoke, word pop, caption bar, speech track, pauses, accent"></video>
-          <div class="cap">
-            <h3 class="panel-title">Speech</h3>
-            <p>Words light up on the beat they are spoken, captions sit where they do not fight
-              the face, and the silent parts are found and taken out of the cut.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="row2">
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/sound.jpg" data-src="media/sound.mp4" autoplay muted loop playsinline
-                 aria-label="Sound: waveform, beats, levels, voice choice, music, silence"></video>
-          <div class="cap">
-            <h3 class="panel-title">Sound</h3>
-            <p>The waveform, the beat grid the cuts land on, music ducking under the voice, eight
-              voices to pick from, and every stretch below the floor marked for removal.</p>
-          </div>
-        </div>
-        <div class="panel rise fam">
-          <video preload="none" poster="media/posters/light.jpg" data-src="media/light.mp4" autoplay muted loop playsinline
-                 aria-label="Light: rim light, lens flare, god rays, glow, vignette, shadow"></video>
-          <div class="cap">
-            <h3 class="panel-title">Light</h3>
-            <p>A rim along the shoulder, a flare crossing the lens, rays through the frame, a
-              glow on the highlights, a closing vignette and a shadow thrown on the wall.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/output.jpg" data-src="media/output.mp4" autoplay muted loop playsinline
-               aria-label="Output: vertical, square, wide, cover, export, queue of ten"></video>
-        <div class="cap">
-          <h3 class="panel-title">Output</h3>
-          <p>The same shot framed vertical, square and wide, a cover built from the strongest
-            frame, the export with its real numbers, and ten finished reels leaving the queue.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/transitions.jpg" data-src="media/transitions.mp4" autoplay muted loop playsinline
-               aria-label="Transitions: whip pan, zoom blur, glitch cut, dissolve, cube turn, light leak"></video>
-        <div class="cap">
-          <h3 class="panel-title">Transitions</h3>
-          <p>The only place where one shot meets another: a whip that drags the next frame in,
-            a blur that falls into a point, a cut torn by noise, blocks, a cube, a strip of light.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/depth.jpg" data-src="media/depth.mp4" autoplay muted loop playsinline
-               aria-label="Depth: bokeh, parallax, fog, focus pull, cast shadow, extrude"></video>
-        <div class="cap">
-          <h3 class="panel-title">Depth</h3>
-          <p>The far plane put behind the near one: bokeh, two planes moving at different
-            speeds, haze, focus crossing from the wall to the face, a shadow, a silhouette
-            pushed into the frame.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/frame.jpg" data-src="media/frame.mp4" autoplay muted loop playsinline
-               aria-label="Frame: split, picture in picture, mirror, triptych, matte box, dutch tilt"></video>
-        <div class="cap">
-          <h3 class="panel-title">Frame</h3>
-          <p>One frame divided and repeated: a split of two moments, an inset close-up, a
-            mirror, three strips of one turn, a window that leaves the rest dark, a tilt.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/texture.jpg" data-src="media/texture.mp4" autoplay muted loop playsinline
-               aria-label="Texture: film grain, VHS, dust, paper, glass, halation"></video>
-        <div class="cap">
-          <h3 class="panel-title">Texture</h3>
-          <p>What the picture is made of, not what is in it: emulsion grain, tape, dust and
-            hairs, paper fibre, uneven glass, and light bleeding around the bright parts.</p>
-        </div>
-      </div>
-
-      <div class="panel rise fam">
-        <video preload="none" poster="media/posters/branding.jpg" data-src="media/branding.mp4" autoplay muted loop playsinline
-               aria-label="Branding: lower third, stamp, end titles, watermark, end card, kerning"></video>
-        <div class="cap">
-          <h3 class="panel-title">Branding</h3>
-          <p>The marks a finished reel signs itself with: a lower third, a stamp pressed into
-            the frame, end titles, a watermark that stays out of the way, an end card.</p>
-        </div>
-      </div>
-    </div>
-    </details>
-  </div>
-</section>
-
-<div class="easy">
-  <div class="wrap">
-    <p class="easy-big">Looks like a lot? <span>You set up none of it.</span></p>
-    <p>Everything above installs and runs itself. On your side: three steps and an
-      &ldquo;Allow&rdquo; click. <a href="#install">See the three steps</a></p>
-  </div>
-</div>
-
-<section id="inside">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>What is inside</span></h2>
-      <p>Effects can be copied. A year of mistakes turned into code cannot. That is the part
-        you are actually buying.</p>
-    </div>
-
-    <details class="fold" data-fold="inside">
-      <summary>See the ten layers inside</summary>
-
-
-    <div class="panel rise" style="margin-bottom:28px">
-      <video preload="none" poster="media/posters/inside.jpg" data-src="media/inside.mp4" autoplay muted loop playsinline
-             aria-label="Ten layers of the system: gates, effects, directives, skills, agents, connections, memory, commands, voice, avatar"></video>
-      <div class="cap">
-        <h3 class="panel-title">Ten layers, working</h3>
-        <p>A gate catching a violation, skills loading themselves for the job, a task handed to
-          an agent, a command unrolling into a chain. Every number here was counted in the
-          repository, not estimated.</p>
-      </div>
-    </div>
-
-    <div class="bento">
-      <div class="cell rise full"><b>17</b><h3>Gates</h3>
-        <p>Code that refuses to let a rule slide. Claim a job is done without numbers and the
-          answer never ships. Work in an area whose rules you have not read and the tool stays
-          locked. A rule written in a document gets ignored. A rule written as a gate does not.</p></div>
-      <div class="cell rise wide"><b>126</b><h3>Effects library</h3>
-        <p>Frame by frame processing in twenty families: real perspective, light by surface
-          normal, blur by speed, depth of field. Physics, not a flat filter.</p></div>
-      <div class="cell rise wide"><b>215</b><h3>Directives</h3>
-        <p>Rules written from real mistakes. Each one says what happened, what is banned now,
-          and how it gets checked.</p></div>
-      <div class="cell rise"><b>178</b><h3>Skills</h3>
-        <p>Abilities that load themselves for the job: editing, type, copy, design, review.</p></div>
-      <div class="cell rise"><b>10</b><h3>Agents in our studio</h3>
-        <p>Roles you hand a slice of work to: review, planning, analytics, visuals, copy.</p></div>
-      <div class="cell rise"><b>10</b><h3>Connections</h3>
-        <p>Outside services wired in as tools: frames, voice, avatars, notes, browser, terminal.</p></div>
-      <div class="cell rise wide"><b>6</b><h3>Recipes</h3>
-        <p>Ready chains you pick by name: Voice At Home, Host On Subscription, Silent Cut.</p></div>
-      <div class="cell rise wide"><b>417</b><h3>Commands and memory</h3>
-        <p>One call unrolls into a chain of thirty-eight steps, and what the session learned lands
-          in notes. Tomorrow does not start from zero.</p></div>
-    </div>
-    </details>
   </div>
 </section>
 
@@ -1351,36 +917,6 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
     </details>
   </div>
 </section>
-
-<section id="paths">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title"><span>Two paths</span></h2>
-      <p>The same workspace runs two ways. You choose by hardware and by budget, and you
-        switch it in a setting.</p>
-    </div>
-
-    <details class="fold" data-fold="paths">
-      <summary>See the two paths: GPU or not</summary>
-
-    <div class="switch" role="tablist" aria-label="Choose a path">
-      <button role="tab" aria-selected="true" data-path="gpu">I have a GPU</button>
-      <button role="tab" aria-selected="false" data-path="api">No GPU</button>
-    </div>
-
-    <table>
-      <caption id="cap-path">Local and free</caption>
-      <thead><tr><th scope="col">Job</th><th scope="col">What runs it</th></tr></thead>
-      <tbody id="paths-body"></tbody>
-    </table>
-
-    <p style="margin-top:24px">Straight answer on hardware: the local path is built for an
-      NVIDIA card. On an Apple silicon Mac some of it runs slowly through MPS and some of it
-      does not run at all. The guide says which is which and what to do instead.</p>
-    </details>
-  </div>
-</section>
-
 
 <section id="price">
   <div class="wrap">
@@ -1478,60 +1014,29 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       </details>
 
       <details>
-        <summary>What machine does it need?</summary>
-        <p>Python 3, ffmpeg and Claude Code. That runs on macOS, Linux and Windows alike;
-          everything renders on the processor, so no graphics card is required. One thirty
-          second clip became all ten types in eighteen minutes on a laptop. Our own runs are
-          on macOS, so that is the path we can vouch for line by line.</p>
+        <summary>What do I need?</summary>
+        <p>A computer with macOS, Windows or Linux, and Claude or Codex. No graphics card:
+          everything renders on the processor. One thirty second clip became all ten types in
+          eighteen minutes on a laptop.</p>
       </details>
 
       <details>
-        <summary>Do I have to pay for anything else?</summary>
-        <p>Not for the box: <span class="deal-only">$9</span><span class="after-only">$29</span> is a one-time payment, not a subscription, and nothing is charged again.
-          The agent works inside Claude or Codex; the guide in the box covers that part. The pipeline,
-          the effects, the titles and the gates run offline, and the voice
-          is 54 local ones, no key. Paid services are for
-          growing the thing, not for starting it: HeyGen for avatars when your machine has no
-          graphics card, ElevenLabs for a cloned voice, Higgsfield for generated footage. The
-          box explains how to wire each one, and the table above lists the free counterpart
-          for every tool.</p>
-      </details>
-
-      <details>
-        <summary>What if my clip has no speech in it?</summary>
-        <p>Six of the ten types build anyway. The four that need speech are refused with the
-          reason printed in the report, so you can see what was missing instead of getting a
-          broken file.</p>
-      </details>
-
-      <details>
-        <summary>Can I put my own face and voice in it?</summary>
-        <p>Yes, within what the box can do. Replace the turning head with your own five
-          second turn and the talking types use it. The voice is one of 54 that speak on your
-          machine; a cloned voice needs a paid service.</p>
-      </details>
-
-      <details>
-        <summary>Is there a presenter avatar that talks?</summary>
-        <p>No, and we would rather say so here than in the folder. The box has a turning head
-          cut to the length of the speech, not a mouth moving to the words. Lip sync needs a
-          paid service, so the box tells you how to wire HeyGen if you want one. Everything
-          else in here runs without an account.</p>
+        <summary>Is it a subscription?</summary>
+        <p>No. You pay <span class="deal-only">$9</span><span class="after-only">$29</span> once and the box is yours. Nothing renews.
+          It runs on your own machine, inside the Claude or Codex plan you already use.</p>
       </details>
 
       <details>
         <summary>Who writes the headlines and the voice lines?</summary>
         <p>You and Claude Code, from what the storyboard shows. The box carries the rules for
-          it on one page and a linter that reads the scenario before the build: dead
-          headlines, empty praise and a voice line that only retells the plate are refused
-          with the count, so slop does not reach the render.</p>
+          it on one page and a linter that reads the scenario before the build, so weak
+          headlines and empty lines are caught before the render.</p>
       </details>
 
       <details>
-        <summary>What is not in the box?</summary>
-        <p>Anyone else's footage, and anything that needs a subscription to work at all.
-          There is no cloud account, no licence server and no call home: the folder sits next
-          to your project and runs there.</p>
+        <summary>How do I get the box after paying?</summary>
+        <p>The download link arrives at the email you enter on the payment page, as soon as the
+          payment clears. Paid with Stars in Telegram? The box arrives right in the chat.</p>
       </details>
     </div>
   </div>
@@ -1550,57 +1055,19 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 </div>
 
 <footer>
-  <div class="wrap">
-    <span class="meta">Reels Factory. A workspace for cutting short video</span>
-    <span class="meta">Every frame on this page came out of the box itself</span>
+  <div class="wrap foot">
+    <a class="foot-ig" href="https://instagram.com/mihail_artificial" target="_blank" rel="noopener" aria-label="Reels Factory on Instagram">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <p>&copy; 2026 Reels Factory &middot; <a href="https://instagram.com/mihail_artificial" target="_blank" rel="noopener">@mihail_artificial</a></p>
+    <p>Contact: <a href="https://ig.me/m/mihail_artificial" target="_blank" rel="noopener">Instagram</a> or <a href="https://t.me/ReelsFactoryBoxBot?start=help" target="_blank" rel="noopener">Telegram</a></p>
+    <p class="foot-links"><a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="refund.html">Refund Policy</a></p>
+    <p class="foot-note">Payments are processed by lava.top. Claude is a product of Anthropic, Codex of OpenAI;
+      Reels Factory is not affiliated with either.</p>
   </div>
 </footer>
 
 <script>
-const PATHS = {
-  gpu: {
-    title: "Local and free",
-    rows: [
-      ["Voice over", "Kokoro (Apache), 54 voices, in the box"],
-      ["Titles and subtitles", "our code: HTML over the cut, ten designs"],
-      ["Avatar and lip sync", "LatentSync, EchoMimic, Hallo2, MultiTalk"],
-      ["Word level transcript", "whisperX (BSD-2), faster-whisper (MIT)"],
-      ["Shot detection", "PySceneDetect (BSD-3)"],
-      ["Background removal", "SAM 2 (Apache), rembg (MIT)"],
-      ["Charts and counters", "Manim (MIT)"],
-      ["Editing and effects", "our code"]
-    ]
-  },
-  api: {
-    title: "On subscription",
-    rows: [
-      ["Voice over", "ElevenLabs, for a cloned voice"],
-      ["Titles and subtitles", "our code: the same ten designs, no account"],
-      ["Avatar and lip sync", "HeyGen"],
-      ["Word level transcript", "hosted Whisper"],
-      ["Shot detection", "PySceneDetect, runs on any machine"],
-      ["Background removal", "the system matte on macOS"],
-      ["Charts and counters", "Manim, runs on any machine"],
-      ["Editing and effects", "our code"]
-    ]
-  }
-};
-const tbody = document.getElementById("paths-body");
-const cap = document.getElementById("cap-path");
-function draw(key){
-  const p = PATHS[key];
-  cap.textContent = p.title;
-  tbody.innerHTML = p.rows
-    .map(r => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("");
-}
-document.querySelectorAll(".switch button").forEach(b => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll(".switch button")
-      .forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    draw(b.dataset.path);
-  });
-});
-draw("gpu");
 
 const SOFT = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
