@@ -64,6 +64,12 @@
   color:var(--c-muted)}
 .paysteps li{margin:0 0 4px;padding-left:4px}
 .paysteps li::marker{color:var(--c-lime);font-weight:700}
+/* 20.12: оплата звёздами Телеграма для Индии (UPI). Строка под кнопкой видна только с индийским
+   часовым поясом, чтобы остальных не уводить из привычной кассы в Телеграм. */
+.pay-in{margin:14px 0 0;max-width:52ch;font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
+.pay-in b{color:var(--c-text)}
+.pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:from-font}
 </style>
 <style>
 :root{
@@ -1396,6 +1402,9 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           </ul>
         </details>
         <a class="btn buy" id="launch" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+        <p class="pay-in" id="pay-in" hidden><b>Paying from India?</b> Cards from Indian banks are often declined here.
+          <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
+          1,500 Stars, and the box arrives right in the chat.</p>
         <ol class="paysteps">
           <li>The button opens the payment page of lava.top, our payment provider.</li>
           <li>Enter your email and pay <span class="deal-only">$9</span><span class="after-only">$29</span> once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
@@ -1405,7 +1414,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <summary>Payment did not go through?</summary>
           <ul class="paysteps">
           <li><b>Card declined, or the bank check never opened?</b> Open this page in Safari or Chrome, not inside Instagram, and pay there.</li>
-          <li><b>Paying from India?</b> Turn on international online payments in your bank app first, or pay with PayPal.</li>
+          <li><b>Paying from India?</b> <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="help">Pay with UPI in Telegram</a>: 1,500 Stars, and the box arrives in the chat. Or turn on international online payments in your bank app, or pay with PayPal.</li>
           <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
           </ul>
         </details>
@@ -2069,7 +2078,12 @@ var CLARITY_ID = "zopwuh0aka";
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a") : null;
     if (!a) { return; }
-    if (a.hasAttribute("data-buy")) {
+    if (a.hasAttribute("data-tg-pay")) {
+      /* 20.12: ушли платить звёздами в бот @ReelsFactoryBoxBot; откуда — price или help */
+      событие("tg_pay_click");
+      событие("tg_pay_click_" + a.getAttribute("data-tg-pay"));
+      window.clarity("upgrade", "tg_pay_click");
+    } else if (a.hasAttribute("data-buy")) {
       var где = a.id === "launch" ? "price" : (a.closest(".hero") ? "hero" : "bar");
       событие("buy_click");
       событие("buy_click_" + где);
@@ -2107,6 +2121,19 @@ var CLARITY_ID = "zopwuh0aka";
     var блоки = document.querySelectorAll("section[id]");
     for (var j = 0; j < блоки.length; j++) { глаз.observe(блоки[j]); }
   }
+})();
+</script>
+<script>
+/* 20.12: строка «Paying from India? … UPI in Telegram» под кнопкой цены. Видна только при часовом
+   поясе Индии (или с ?pay=in для проверки): европейцу Телеграм вместо кассы не показываем.
+   В блоке «Payment did not go through?» та же ссылка есть для всех, с пометкой India. */
+(function () {
+  var пояс = "";
+  try { пояс = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  if (!/^Asia\/(Kolkata|Calcutta)$/.test(пояс) && !/[?&]pay=in(&|$)/.test(location.search)) { return; }
+  var строка = document.getElementById("pay-in");
+  if (строка) { строка.hidden = false; }
+  if (window.clarity) { window.clarity("set", "tz_india", "1"); }
 })();
 </script>
 <script type="application/ld+json">
