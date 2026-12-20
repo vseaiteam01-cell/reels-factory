@@ -81,9 +81,9 @@ export function поставить(узел, опции = {}) {
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
   };
-  const лицо = опции.лицо || "media/box-face.jpg";
-  const бок = опции.бок || "media/box-side.jpg";
-  const верх = опции.верх || "media/box-top.jpg";
+  const лицо = опции.лицо || "media/box-face.jpg?v=3";
+  const бок = опции.бок || "media/box-side.jpg?v=4";
+  const верх = опции.верх || "media/box-top.jpg?v=4";
 
   const общее = { roughness: 0.42, metalness: 0.0, clearcoat: 0.5,
                   clearcoatRoughness: 0.32, envMapIntensity: 1.0 };

@@ -644,14 +644,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .counts b{color:var(--c-text);font-weight:800;font-variant-numeric:tabular-nums;margin-right:2px}
 .styles{margin-top:44px}
 .styles .panel-title{margin:0 0 16px}
-.styles-row{display:block;overflow:hidden;border-radius:0;margin:0 calc(var(--gutter) * -1);
+.styles-row{display:block;overflow-x:auto;overflow-y:hidden;border-radius:0;margin:0 calc(var(--gutter) * -1);
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
+  scroll-snap-type:none;scroll-behavior:auto;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.styles-track{display:flex;gap:14px;width:max-content;padding:0 var(--gutter);
-  animation:styles-run 46s linear infinite}
-.styles-row:hover .styles-track{animation-play-state:paused}
-@keyframes styles-run{to{transform:translate3d(calc(-50% - 7px),0,0)}}
-.style{flex:0 0 232px;width:232px}
+/* Лента едет прокруткой, а не сдвигом: её листают пальцем, и она едет дальше сама. */
+.styles-track{display:flex;gap:14px;width:max-content;padding:0 var(--gutter)}
+.style{flex:0 0 232px;width:232px;scroll-snap-align:none}
 .style b{font-size:18px;letter-spacing:-.3px}
 .style b em{vertical-align:2px}
 .styles > .meta{margin:18px 0 0}
@@ -666,7 +666,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* без прозрачности: если анимация встала (вкладка в фоне), текст и кнопка всё равно видны */
 @keyframes rise{from{transform:translate3d(0,18px,0)}}
 @media (prefers-reduced-motion:reduce){
-  .styles-track{animation:none;width:auto;overflow-x:auto}
   .style[aria-hidden]{display:none}
 }
 @media (max-width:1100px){ .display{font-size:52px;letter-spacing:-1.8px} .sec-title{font-size:32px} }
@@ -678,6 +677,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero .cta .btn{display:block;width:100%;text-align:center}
   .hero .cta{margin-top:22px}
   .styles{margin-top:32px}
+  .counts{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 8px;font-size:13px;line-height:1.3}
+  .counts li{display:flex;flex-direction:column}
+  .counts b{font-size:20px;margin:0}
   .style{flex-basis:168px;width:168px}
   .styles-track{gap:12px}
 }
@@ -737,7 +739,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
       </div>
       <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription: you pay once and never again.</p>
-      <ul class="counts" aria-label="In the box"><li><b>4</b> styles</li><li><b>9</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
+      <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>5</b> styles</li><li><b>9</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
     </div>
     <!-- Стили (Сэр 19.12): вместо вкладок режимов лента вертикальных роликов, как на etheronclub.com.
          Каждый ролик собран только из того, что лежит в коробке. Новый стиль = новая карточка (/equip). -->
@@ -751,19 +753,24 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <figcaption><b>Paper <em>new</em></b><span>A key word, a cut-out object, one green.</span></figcaption>
         </figure>
         <figure class="style">
+          <video preload="none" poster="media/posters/style-game2.jpg" data-src="media/style-game2.mp4" autoplay muted loop playsinline
+                 aria-label="Game edit style: game trailer shots cut to the beat with big two-colour titles"></video>
+          <figcaption><b>Game edit</b><span>Trailer shots cut to the beat, titles on top.</span></figcaption>
+        </figure>
+        <figure class="style">
           <video preload="none" poster="media/posters/style-story.jpg" data-src="media/style-story.mp4" autoplay muted loop playsinline
                  aria-label="Story style: bold words landing as a voice says them, a small character beside the type"></video>
           <figcaption><b>Story</b><span>A voice tells it, the words land as it speaks.</span></figcaption>
         </figure>
         <figure class="style">
-          <video preload="none" poster="media/posters/style-game.jpg" data-src="media/style-game.mp4" autoplay muted loop playsinline
-                 aria-label="Game edit style: game trailer shots cut to the beat"></video>
-          <figcaption><b>Game edit</b><span>A trailer or gameplay, cut to the beat.</span></figcaption>
+          <video preload="none" poster="media/posters/style-ten2.jpg" data-src="media/style-ten2.mp4" autoplay muted loop playsinline
+                 aria-label="Ten from one: a grid of ten small screens, each a different reel made from the same clip"></video>
+          <figcaption><b>10 from 1</b><span>One clip in, ten different reels out.</span></figcaption>
         </figure>
         <figure class="style">
-          <video preload="none" poster="media/posters/free-movik.jpg" data-src="media/style-ten.mp4" autoplay muted loop playsinline
-                 aria-label="Ten from one: a beat cut with a caption plate, one of ten reels made from one clip"></video>
-          <figcaption><b>10 from 1</b><span>One clip in, ten finished reels out.</span></figcaption>
+          <video preload="none" poster="media/posters/style-captions.jpg" data-src="media/style-captions.mp4" autoplay muted loop playsinline
+                 aria-label="Captions cut: a clip with a headline plate and word by word subtitles, the caption design changing"></video>
+          <figcaption><b>Captions cut</b><span>Your clip, a headline and word-by-word subtitles.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
           <video preload="none" poster="media/posters/style-paper.jpg" data-src="media/style-paper.mp4" autoplay muted loop playsinline
@@ -771,19 +778,24 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <figcaption><b>Paper <em>new</em></b><span>A key word, a cut-out object, one green.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-game2.jpg" data-src="media/style-game2.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Game edit style: game trailer shots cut to the beat with big two-colour titles"></video>
+          <figcaption><b>Game edit</b><span>Trailer shots cut to the beat, titles on top.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
           <video preload="none" poster="media/posters/style-story.jpg" data-src="media/style-story.mp4" autoplay muted loop playsinline
                  data-twin aria-label="Story style: bold words landing as a voice says them, a small character beside the type"></video>
           <figcaption><b>Story</b><span>A voice tells it, the words land as it speaks.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
-          <video preload="none" poster="media/posters/style-game.jpg" data-src="media/style-game.mp4" autoplay muted loop playsinline
-                 data-twin aria-label="Game edit style: game trailer shots cut to the beat"></video>
-          <figcaption><b>Game edit</b><span>A trailer or gameplay, cut to the beat.</span></figcaption>
+          <video preload="none" poster="media/posters/style-ten2.jpg" data-src="media/style-ten2.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Ten from one: a grid of ten small screens, each a different reel made from the same clip"></video>
+          <figcaption><b>10 from 1</b><span>One clip in, ten different reels out.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
-          <video preload="none" poster="media/posters/free-movik.jpg" data-src="media/style-ten.mp4" autoplay muted loop playsinline
-                 data-twin aria-label="Ten from one: a beat cut with a caption plate, one of ten reels made from one clip"></video>
-          <figcaption><b>10 from 1</b><span>One clip in, ten finished reels out.</span></figcaption>
+          <video preload="none" poster="media/posters/style-captions.jpg" data-src="media/style-captions.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Captions cut: a clip with a headline plate and word by word subtitles, the caption design changing"></video>
+          <figcaption><b>Captions cut</b><span>Your clip, a headline and word-by-word subtitles.</span></figcaption>
         </figure>
         </div>
       </div>
@@ -886,7 +898,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title"><span>In the box</span></h2>
-      <p>Sixteen parts in one folder. Each works on its own, and the ones next to it check
+      <p>Seventeen parts in one folder. Each works on its own, and the ones next to it check
         its work.</p>
     </div>
 
@@ -896,9 +908,9 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
            role="img">
         <div class="float">
           <div class="cube" id="cube">
-            <div class="face front" style="background-image:url(media/box-face.jpg)"></div>
-            <div class="face right" style="background-image:url(media/box-side.jpg)"></div>
-            <div class="face top" style="background-image:url(media/box-top.jpg)"></div>
+            <div class="face front" style="background-image:url(media/box-face.jpg?v=3)"></div>
+            <div class="face right" style="background-image:url(media/box-side.jpg?v=4)"></div>
+            <div class="face top" style="background-image:url(media/box-top.jpg?v=4)"></div>
             <div class="shade" aria-hidden="true"></div>
           </div>
         </div>
@@ -907,12 +919,13 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       </div>
       <div>
         <h3 class="panel-title">What arrives</h3>
-        <p>One folder next to your project. It runs offline on your own machine, with no account and no key.</p>
+        <p>One folder next to your project. The editing runs offline on your own machine, with no account and no key.</p>
         <ul>
           <li>the pipeline, the effects library and the generators behind all 126 tiles</li>
           <li>the title layer with ten designs, subtitles, covers and the 16:9 and 1:1 cuts</li>
-          <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
+          <li>templates: project rules, four Claude Code gates, five agents, five commands, memory</li>
           <li>a twelve step course, nine recipes and a sandbox for your own technique</li>
+          <li>150 skills in seven groups, one command installs them: niche research, scripts, hooks, captions, design</li>
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
           <a class="btn" href="#price">See the price</a>
@@ -921,7 +934,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
     </div>
 
     <details class="fold" data-fold="parts">
-      <summary>See all sixteen parts</summary>
+      <summary>See all seventeen parts</summary>
     <div class="parts">
       <div class="part"><b>01</b><h3>The pipeline</h3><p>Four steps, one command: read, plan, build, accept.</p></div>
       <div class="part"><b>02</b><h3>Ten types</h3><p>Beat cut, talking head, voiceover, breakdown, hook loop and five more.</p></div>
@@ -929,7 +942,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <div class="part"><b>04</b><h3>Nine file checks</h3><p>Length, loudness, black frames, freeze, decode, quality, seams, repeats, titles on screen. They read the finished file, not the plan.</p></div>
       <div class="part"><b>05</b><h3>Project rules</h3><p>Eight rules you drop into your own CLAUDE.md.</p></div>
       <div class="part"><b>06</b><h3>Five agents</h3><p>Planner, writer, visual, analyst, reviewer. Five roles ship as templates; our own studio has grown to ten on top of these.</p></div>
-      <div class="part"><b>07</b><h3>Three commands</h3><p>Build, review, check, wired to the pipeline.</p></div>
+      <div class="part"><b>07</b><h3>Five commands</h3><p>Build, review, check, paper, and /niche: find what took off in a niche and write hooks for your topic.</p></div>
       <div class="part"><b>08</b><h3>Memory</h3><p>An index, two worked examples and the rule for writing more.</p></div>
       <div class="part"><b>09</b><h3>The course</h3><p>Twelve steps from an empty machine to the first reel.</p></div>
       <div class="part"><b>10</b><h3>Nine recipes</h3><p>Ready chains: to the beat, house voice, talking head, quiet cut, ten by scenario.</p></div>
@@ -939,6 +952,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <div class="part"><b>14</b><h3>Ten caption designs</h3><p>Real HTML titles over the cut. One word in the scenario redresses the batch.</p></div>
       <div class="part"><b>15</b><h3>Subtitles, cover, frames</h3><p>An .srt file, a cover and the 16:9 or 1:1 cut, built beside every reel.</p></div>
       <div class="part"><b>16</b><h3>Two guards</h3><p>One reads your machine before the first build, one reads your text before the voice.</p></div>
+      <div class="part"><b>17</b><h3>150 skills</h3><p>The set the box was built with, from 56 public repositories: niche and trend research, scripts, hooks, captions, text that does not read as AI, design, motion. One command installs them. The niche research reads social networks through ScrapeCreators: your own key, paid per request.</p></div>
     </div>
     </details>
   </div>
@@ -1359,7 +1373,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <p class="xmas deal-only">$9 until the timer runs out, in honor of Christmas. Then the price goes up to $29. The regular price is $79.</p>
         <p class="xmas after-only">The regular price is $79.</p>
         <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews, nothing more to pay.</p>
-        <p>The whole workspace: sixteen parts in one folder.
+        <p>The whole workspace: seventeen parts in one folder.
           <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
         <ul>
           <li>the pipeline: ten types of reel from one clip</li>
@@ -1368,13 +1382,14 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <li>54 voices that speak on your machine, without a subscription</li>
           <li>the beat edit and the editor screen, one command each</li>
           <li>two styles that need no footage at all: Story and Paper, from a script</li>
+          <li>150 skills: find a niche and what took off in it, then scripts, hooks and captions that do not read as AI</li>
         </ul>
         <details class="fold fold-sm" data-fold="plan">
           <summary>Everything in the box</summary>
           <ul>
             <li>the storyboard and the scenario path, where you pick the moments yourself</li>
             <li>nine checks that measure the finished file, not the plan</li>
-            <li>templates: project rules, four Claude Code gates, five agents, three commands, memory</li>
+            <li>templates: project rules, four Claude Code gates, five agents, five commands, memory</li>
             <li>nine recipes you pick by name, each one command</li>
             <li>a sandbox that adds your own technique to the library</li>
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
@@ -1698,7 +1713,7 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   function поднять() {
     if (пущено) return;
     пущено = true;
-    import("./vendor/box3d.js?v=3").then(function (м) {
+    import("./vendor/box3d.js?v=6").then(function (м) {
       if (м.поставить(gl, { сцена: сцена })) сцена.classList.add("gl-on");
     }).catch(function (е) {
       // Запасная вёрстка на гранях остаётся на экране, но молчать нельзя:
@@ -1821,9 +1836,53 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   /* Лента стилей: один раз отмечаем, что её листали. */
   var лента = document.querySelector(".styles-row");
   if (!лента) { return; }
-  лента.addEventListener("scroll", function () {
-    if (window.clarity) { window.clarity("event", "styles_swipe"); }
-  }, { once: true, passive: true });
+  var дорожка = лента.querySelector(".styles-track");
+  var тихо = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var видна = false, рука = false, пауза = 0, прошлый = 0, место = 0, отмечено = false;
+  var СКОРОСТЬ = 26;                       /* пикселей в секунду */
+  function половина() {                    /* длина одного набора карточек */
+    var к = дорожка.children, н = к.length / 2;
+    return (к[н] && к[0]) ? к[н].offsetLeft - к[0].offsetLeft : 0;
+  }
+  function петля() {                       /* набор кончился — встаём на его двойника */
+    var п = половина();
+    if (!п) { return; }
+    if (лента.scrollLeft >= п) { лента.scrollLeft -= п; место = лента.scrollLeft; }
+    else if (лента.scrollLeft <= 0 && рука) { лента.scrollLeft += п; место = лента.scrollLeft; }
+  }
+  function взял() {
+    рука = true; clearTimeout(пауза);
+    if (!отмечено && window.clarity) { отмечено = true; window.clarity("event", "styles_swipe"); }
+  }
+  function отпустил() {
+    clearTimeout(пауза);
+    пауза = setTimeout(function () { рука = false; место = лента.scrollLeft; }, 2200);
+  }
+  лента.addEventListener("touchstart", взял, { passive: true });
+  лента.addEventListener("touchend", отпустил, { passive: true });
+  лента.addEventListener("touchcancel", отпустил, { passive: true });
+  лента.addEventListener("wheel", function () { взял(); отпустил(); }, { passive: true });
+  лента.addEventListener("pointerenter", function (с) { if (с.pointerType === "mouse") { взял(); } });
+  лента.addEventListener("pointerleave", function (с) { if (с.pointerType === "mouse") { отпустил(); } });
+  лента.addEventListener("scroll", function () { if (рука) { петля(); } }, { passive: true });
+  if (тихо) { return; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (з) { видна = з[0].isIntersecting; прошлый = 0; }).observe(лента);
+  } else { видна = true; }
+  function шаг(т) {
+    if (видна && !рука && !document.hidden) {
+      if (прошлый) {
+        /* ленту сдвинули не мы (клавиатура, стрелки) — продолжаем с нового места */
+        if (Math.abs(лента.scrollLeft - место) > 2) { место = лента.scrollLeft; }
+        место += Math.min(т - прошлый, 250) / 1000 * СКОРОСТЬ;
+        лента.scrollLeft = место;
+        петля();
+      } else { место = лента.scrollLeft; }
+      прошлый = т;
+    } else { прошлый = 0; }
+    requestAnimationFrame(шаг);
+  }
+  requestAnimationFrame(шаг);
 })();
 
 (function () {
