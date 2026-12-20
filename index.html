@@ -68,8 +68,17 @@
    часовым поясом, чтобы остальных не уводить из привычной кассы в Телеграм. */
 .pay-in{margin:14px 0 0;max-width:52ch;font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 .pay-in b{color:var(--c-text)}
+.esc{position:fixed;left:0;right:0;bottom:0;z-index:90;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  background:var(--c-panel);border-top:1px solid var(--c-hairline);border-radius:18px 18px 0 0;
+  box-shadow:0 -18px 48px rgba(0,0,0,.55)}
+.esc h3{font-size:19px;line-height:1.25;font-weight:800;text-wrap:balance}
+.esc p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--c-muted);text-wrap:pretty}
+.esc p b{color:var(--c-text)}
+.esc .btn{font-family:inherit;border:0;display:block;width:100%;text-align:center;margin:14px 0 0;font-size:16px;padding:15px 20px}
+.esc .btn-ghost{margin-top:10px;border:1.5px solid var(--c-hairline)}
+.esc-x{position:absolute;top:10px;right:12px;width:44px;height:44px;background:none;border:0;color:var(--c-meta);font-size:26px;line-height:1}
 .plan .btn.pay-card{margin:10px 0 0 10px;border:1.5px solid var(--c-hairline)}
-@media (max-width:640px){.plan #tg-pay-btn,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
+@media (max-width:640px){.plan #tg-pay-btn,.plan #launch,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
 .pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
 </style>
@@ -384,6 +393,9 @@ td:first-child{color:var(--c-text);font-weight:700}
 .stage.gl-on .float{display:none}
 .stage .hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;
   font-size:12px;letter-spacing:.3px;color:var(--c-meta);pointer-events:none}
+.boxflat{display:block;width:360px;max-width:100%;height:auto}
+/* фон и фиолетовое свечение уже в картинке (#111116 = фон панели), своё свечение сцены не нужно */
+.stage:has(.boxflat)::before{display:none}
 .float{animation:boxfloat 7s ease-in-out infinite}
 .cube{position:relative;width:310px;height:425px;transform-style:preserve-3d;
   transform:rotateX(var(--rx,-9deg)) rotateY(var(--ry,-27deg));
@@ -398,6 +410,13 @@ td:first-child{color:var(--c-text);font-weight:700}
   transform:translate(-50%,-50%) rotateY(90deg) translateZ(155px)}
 .face.top{width:310px;height:130px;
   transform:translate(-50%,-50%) rotateX(90deg) translateZ(212.5px)}
+/* 20.12, Сэр: «HD, чтобы всё было охуенно и дорого». Надписи на лицевой грани — живой текст страницы,
+   а не картинка: на любом экране резкие, как остальной сайт. Размеры в cqw от ширины грани (макет 1240). */
+@font-face{font-family:MBox;src:url(fonts/manrope-latin-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.face.front{container-type:inline-size;overflow:hidden}
+.bf-for,.bf-name{position:absolute;font-family:MBox,Manrope,sans-serif;color:#F3F3F3;white-space:nowrap;-webkit-font-smoothing:antialiased}
+.bf-for{left:9.52cqw;top:15.6cqw;font-weight:600;font-size:4.35cqw;letter-spacing:-.01em;color:#BDF23A}
+.bf-name{left:8.87cqw;top:21.8cqw;font-weight:800;font-size:17.26cqw;line-height:.92;letter-spacing:-.045em}
 /* Блик по лицевой грани: он и выдаёт, что предмет стоит под светом. */
 .face.front::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(118deg,rgba(255,255,255,.14),
@@ -539,6 +558,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .cell,.cell.wide,.cell.full{grid-column:span 2}
   .boxshot{padding:20px;gap:24px}
   .stage{min-height:420px;padding:8px 0 26px}
+  .boxflat{width:300px}
   .cube{width:236px;height:324px}
   .face.front{width:236px;height:324px;transform:translate(-50%,-50%) translateZ(50px)}
   .face.right{width:100px;height:324px;transform:translate(-50%,-50%) rotateY(90deg) translateZ(118px)}
@@ -914,16 +934,12 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <div class="stage" id="stage"
            aria-label="The Reels Factory box: ten reel types, 126 effects, ten caption designs, nine file checks"
            role="img">
-        <div class="float">
-          <div class="cube" id="cube">
-            <div class="face front" style="background-image:url(media/box-face.jpg?v=3)"></div>
-            <div class="face right" style="background-image:url(media/box-side.jpg?v=4)"></div>
-            <div class="face top" style="background-image:url(media/box-top.jpg?v=4)"></div>
-            <div class="shade" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="gl" id="gl" aria-hidden="true"></div>
-        <span class="hint" aria-hidden="true">Move the cursor over the box to turn it</span>
+        <!-- 20.12, Сэр: 3D-коробку с наклеенной картинкой убрали. Коробка нарисована векторно
+             (lux-studio/promo-art/tg-bot/box-flat.html), отрисована в 3x без потерь. -->
+        <picture>
+          <source srcset="media/box-flat.webp?v=2" type="image/webp">
+          <img class="boxflat" src="media/box-flat.png?v=2" width="1080" height="1320" alt="" decoding="async">
+        </picture>
       </div>
       <div>
         <h3 class="panel-title">What arrives</h3>
@@ -1408,7 +1424,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
           1,500 Stars, and the box arrives right in the chat.</p>
         <ol class="paysteps">
-          <li>The button opens the payment page of lava.top, our payment provider.</li>
+          <li>The lime button opens the payment page of lava.top, our payment provider.</li>
           <li>Enter your email and pay <span class="deal-only">$9</span><span class="after-only">$29</span> once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
           <li>The download link arrives at that email as soon as the payment clears.</li>
         </ol>
@@ -1719,12 +1735,15 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 (function () {
   var сцена = document.getElementById("stage"), gl = document.getElementById("gl");
+  /* 20.12: 3D-движок выключен. В нём надпись коробки — текстура, и на айфоне она мылилась;
+     коробка на CSS с живым текстом резкая на любом экране. Чтобы вернуть движок, убрать строку ниже. */
+  return;
   if (!сцена || !gl) return;
   var пущено = false;
   function поднять() {
     if (пущено) return;
     пущено = true;
-    import("./vendor/box3d.js?v=6").then(function (м) {
+    import("./vendor/box3d.js?v=10").then(function (м) {
       if (м.поставить(gl, { сцена: сцена })) сцена.classList.add("gl-on");
     }).catch(function (е) {
       // Запасная вёрстка на гранях остаётся на экране, но молчать нельзя:
@@ -2011,9 +2030,36 @@ if (Date.now() >= КОНЕЦ_СКИДКИ && ОПЛАТА_ПОСЛЕ) { ОПЛА
     setTimeout(function () {
       if (ушёл || document.hidden || Date.now() - старт > ЖДАТЬ + 900) { return; }
       метка("buy_escape_failed");
-      window.location.href = ОПЛАТА;
+      шторка();
     }, ЖДАТЬ);
   });
+  /* 20.12, Сэр: на айфоне Инстаграм выход глушит молча, и касса открывалась прямо внутри него.
+     Теперь вместо тихого перехода — шторка: как открыть страницу в браузере, ссылку скопировать,
+     или всё же платить здесь. События Clarity: buy_escape_sheet, buy_escape_copy, buy_escape_here. */
+  function шторка() {
+    if (document.getElementById("esc")) { document.getElementById("esc").hidden = false; return; }
+    метка("buy_escape_sheet");
+    var d = document.createElement("div");
+    d.className = "esc"; d.id = "esc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Open in your browser to pay");
+    d.innerHTML = '<button class="esc-x" type="button" aria-label="Close">&times;</button>' +
+      '<h3>Open this page in ' + (айос ? "Safari" : "Chrome") + ' to pay</h3>' +
+      '<p>Apple Pay, Google Pay and saved cards often fail inside Instagram. Tap <b>' + (айос ? "&middot;&middot;&middot;" : "&#8942;") +
+      '</b> at the top right, then <b>Open in external browser</b>.</p>' +
+      '<button class="btn" type="button" data-esc="copy">Copy page link</button>' +
+      '<a class="btn btn-ghost" data-esc="here" href="' + ОПЛАТА + '" rel="noopener">Pay here anyway</a>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t.classList.contains("esc-x")) { d.hidden = true; return; }
+      if (t.getAttribute("data-esc") === "here") { метка("buy_escape_here"); return; }
+      if (t.getAttribute("data-esc") === "copy") {
+        метка("buy_escape_copy");
+        var url = location.origin + location.pathname + "#price";
+        var ok = function () { t.textContent = "Link copied. Paste it in " + (айос ? "Safari" : "Chrome"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(ok, ok); } else { ok(); }
+      }
+    });
+  }
 })();
 </script>
 <script>
@@ -2148,9 +2194,9 @@ var CLARITY_ID = "zopwuh0aka";
   function показать() {
     if (!строка.hidden) { return; }
     if (!индия) {
-      строка.innerHTML = '<b>Payment did not go through?</b> ' +
-        '<a href="https://t.me/ReelsFactoryBoxBot?start=retry" target="_blank" rel="noopener" data-tg-pay="retry">Pay with Telegram Stars instead</a>: ' +
-        '1,500 Stars, bought right in the Telegram app, and the box arrives in the chat.';
+      строка.innerHTML = '<b>Payment did not go through?</b> Some banks decline payments abroad. ' +
+        '<a href="https://t.me/ReelsFactoryBoxBot?start=retry" target="_blank" rel="noopener" data-tg-pay="retry">Telegram Stars</a> ' +
+        'work instead: 1,500 Stars, bought right in the Telegram app, and the box arrives in the chat.';
     }
     строка.hidden = false;
     if (window.clarity) { window.clarity("set", индия ? "tz_india" : "pay_retry", "1"); }
@@ -2178,7 +2224,19 @@ var CLARITY_ID = "zopwuh0aka";
     }
   }
 
-  if (индия) { индийский_выбор(); }
+  /* 20.12, Сэр: остальным наоборот — лаймовая касса первой, Telegram Stars второй контурной кнопкой. */
+  function запасная_кнопка() {
+    var касса = document.getElementById("launch");
+    if (!касса || document.getElementById("tg-alt-btn")) { return; }
+    var tg = document.createElement("a");
+    tg.id = "tg-alt-btn"; tg.className = "btn btn-ghost pay-card";
+    tg.href = "https://t.me/ReelsFactoryBoxBot?start=alt"; tg.target = "_blank"; tg.rel = "noopener";
+    tg.setAttribute("data-tg-pay", "alt_btn");
+    tg.textContent = "Pay with Telegram Stars";
+    касса.parentNode.insertBefore(tg, касса.nextSibling);
+  }
+
+  if (индия) { индийский_выбор(); } else { запасная_кнопка(); }
   if (индия || пробовал()) { показать(); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("[data-buy]") : null;
