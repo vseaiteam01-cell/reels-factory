@@ -68,6 +68,8 @@
    часовым поясом, чтобы остальных не уводить из привычной кассы в Телеграм. */
 .pay-in{margin:14px 0 0;max-width:52ch;font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 .pay-in b{color:var(--c-text)}
+.plan .btn.pay-card{margin:10px 0 0 10px;border:1.5px solid var(--c-hairline)}
+@media (max-width:640px){.plan #tg-pay-btn,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
 .pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
 </style>
@@ -2154,6 +2156,29 @@ var CLARITY_ID = "zopwuh0aka";
     if (window.clarity) { window.clarity("set", индия ? "tz_india" : "pay_retry", "1"); }
   }
 
+  /* 20.12, Сэр: индийцу UPI — главный путь, большой кнопкой. Кнопка Телеграма лаймовая и первая,
+     касса lava.top становится контурной «Pay by card or PayPal». Кнопки «Get the box» в шапке и
+     нижней плашке у индийца ведут к блоку цены, а не сразу в кассу: выбор делается там. */
+  function индийский_выбор() {
+    var касса = document.getElementById("launch");
+    if (!касса || document.getElementById("tg-pay-btn")) { return; }
+    var tg = document.createElement("a");
+    tg.id = "tg-pay-btn"; tg.className = "btn buy";
+    tg.href = "https://t.me/ReelsFactoryBoxBot?start=site"; tg.target = "_blank"; tg.rel = "noopener";
+    tg.setAttribute("data-tg-pay", "price_btn");
+    tg.textContent = "Pay with UPI, 1,500 Stars";
+    касса.parentNode.insertBefore(tg, касса);
+    касса.classList.add("btn-ghost", "pay-card");
+    касса.textContent = "Pay by card or PayPal, $29";
+    строка.innerHTML = "UPI goes through Telegram: buy 1,500 Stars in the app and the box arrives in the chat. " +
+      "Cards from Indian banks are often declined on the card page.";
+    var прочие = document.querySelectorAll("[data-buy]");
+    for (var i = 0; i < прочие.length; i++) {
+      if (прочие[i] !== касса) { прочие[i].removeAttribute("data-buy"); прочие[i].setAttribute("href", "#price"); }
+    }
+  }
+
+  if (индия) { индийский_выбор(); }
   if (индия || пробовал()) { показать(); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("[data-buy]") : null;
