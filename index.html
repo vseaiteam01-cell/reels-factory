@@ -9,16 +9,16 @@
 <link rel="icon" href="icon-512.png?v=1" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <title>Reels Factory: pick a style, agents edit the reel</title>
-<meta name="description" content="An editing tool for Claude Code and Codex. Pick a style: paper collage, story, game edit, or ten reels from one clip. The agents do the editing.">
+<meta name="description" content="An editing tool for Claude Code and Codex. Pick one of twelve styles: live edit, paper, museum, product stage, game edit, or ten reels from one clip. The agents do the editing.">
 <!-- Карточка ссылки. Пути в og:image и twitter:image абсолютные: соцсети относительных не понимают.
      Картинка og-box.jpg рисуется из lux-studio/promo-art/tg-bot/og.html на сервере. -->
 <meta property="og:type" content="product">
 <meta property="og:title" content="Reels Factory: pick a style, agents edit the reel">
-<meta property="og:description" content="A workspace for Claude Code, not a plugin. Ten reel types, 126 effects, ten caption designs, nine checks on every render.">
+<meta property="og:description" content="A workspace for Claude Code and Codex. Twelve styles, 150 skills, 126 effects, 54 voices, nine checks on every render.">
 <meta property="og:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Reels Factory: pick a style, agents edit the reel. Five reel styles beside the dark Reels Factory box">
+<meta property="og:image:alt" content="Reels Factory: pick a style, agents edit the reel. Reel styles beside the dark Reels Factory box">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=4">
 <style>
@@ -73,7 +73,11 @@
    часовым поясом, чтобы остальных не уводить из привычной кассы в Телеграм. */
 .pay-in{margin:14px 0 0;max-width:52ch;font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 .pay-in b{color:var(--c-text)}
-.plan .btn.pay-card{margin:10px 0 0 10px;border:1.5px solid var(--c-hairline)}
+.plan .pay-in{margin:14px 0 0}
+.plan .pay-where{margin:14px 0 16px;max-width:52ch;font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
+.plan ul.plan-top{margin:24px 0 16px}
+.plan ul.plan-top b{color:var(--c-text)}
+.plan .btn.pay-card{vertical-align:middle;margin:0 0 0 10px;font-size:17px;padding:14px 26px;border:1.5px solid var(--c-hairline)}
 @media (max-width:640px){.plan #tg-pay-btn,.plan #launch,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
 .pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
@@ -261,7 +265,7 @@ td:first-child{color:var(--c-text);font-weight:700}
 .plan .now s{opacity:.42;font-size:.5em}
 
 /* Кнопка покупки в блоке цены: крупнее обычной, с запиской под ней. */
-.plan .btn.buy{display:inline-block;font-size:17px;padding:15px 26px}
+.plan .btn.buy{display:inline-block;vertical-align:middle;font-size:17px;padding:15px 26px}
 /* 13.12, Сэр: спрашивали «это разово или в месяц?». Ответ стоит у каждой цены и кнопки. */
 .once{display:block;margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:700;color:var(--c-text);text-wrap:pretty}
 .once em{font-style:normal;color:var(--c-lime)}
@@ -920,7 +924,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 
     <div class="boxshot rise">
       <div class="stage" id="stage"
-           aria-label="The Reels Factory box: ten reel types, 126 effects, ten caption designs, nine file checks"
+           aria-label="The Reels Factory box: twelve styles, 150 skills, 126 effects, 54 voices"
            role="img">
         <!-- 20.12, Сэр: 3D-коробку с наклеенной картинкой убрали. Коробка нарисована векторно
              (lux-studio/promo-art/tg-bot/box-flat.html), отрисована в 3x без потерь. -->
@@ -933,6 +937,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <h3 class="panel-title">What arrives</h3>
         <p>One folder next to your project. The editing runs offline on your own machine, with no account and no key.</p>
         <ul>
+          <li>twelve styles, seven of them new: live edit, pop-up paper, museum, product stage, interface, posters, words behind the head</li>
           <li>the pipeline, the effects library and the generators behind all 126 tiles</li>
           <li>the title layer with ten designs, subtitles, covers and the 16:9 and 1:1 cuts</li>
           <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
@@ -942,7 +947,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <li>a pass to the private creators chat in Telegram: you talk to me directly, share your reels, get breakdowns and weekly challenges</li>
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-          <a class="btn" href="#price">See the price</a>
+          <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
         </div>
       </div>
     </div>
@@ -1016,24 +1021,37 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <p class="deal deal-only">Ends in <span class="deal-timer" role="timer">24:00:00</span></p>
         <div class="now"><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></div>
         <p class="xmas deal-only">$9 until the timer runs out, in honor of Christmas. Then the price goes up to $29. The regular price is $79.</p>
-        <p class="xmas after-only">The regular price is $79.</p>
-        <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews, nothing more to pay.</p>
-        <p>The whole workspace: seventeen parts in one folder.
-          <span class="easy-line">You do three things, the agent sets up the rest.</span></p>
-        <ul>
-          <li>the pipeline: ten types of reel from one clip</li>
-          <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
-          <li>the effects library behind all 126 tiles</li>
-          <li>54 voices that speak on your machine, without a subscription</li>
-          <li>the beat edit and the editor screen, one command each</li>
-          <li>twelve styles. Six need only a script: Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product</li>
-          <li>long videos: a talk or podcast up to two hours comes back cut, with captions, chapters, a thumbnail and the best moments for shorts</li>
-          <li>150 skills: find a niche and what took off in it, then scripts, hooks and captions that do not read as AI</li>
-          <li><b>a pass to the private creators chat</b> in Telegram: ask me directly, see how each style is built, weekly challenges, new styles first</li>
+        <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews.</p>
+        <a class="btn buy" id="launch" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+        <p class="pay-in" id="pay-in" hidden><b>Paying from India?</b> Cards from Indian banks are often declined here.
+          <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
+          1,500 Stars, and the box arrives right in the chat.</p>
+        <p class="pay-where">Card and PayPal payments open on lava.top, our payment provider. The download link arrives at your email.</p>
+        <details class="fold fold-sm" data-fold="payhelp">
+          <summary>Payment did not go through?</summary>
+          <ul class="paysteps">
+          <li><b>Card declined, or the bank check never opened?</b> Open this page in Safari or Chrome, not inside Instagram, and pay there.</li>
+          <li><b>Paying from India?</b> <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="help">Pay with UPI in Telegram</a>: 1,500 Stars, and the box arrives in the chat. Or turn on international online payments in your bank app, or pay with PayPal.</li>
+          <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
+          </ul>
+        </details>
+        <ul class="plan-top">
+          <li><b>Twelve styles, ten types of reel</b> from one clip, with captions, covers and sound</li>
+          <li><b>150 skills and 54 voices</b>: from finding a niche to the finished file, on your own machine</li>
+          <li><b>A pass to the private creators chat</b> in Telegram: ask me directly, new styles first</li>
         </ul>
         <details class="fold fold-sm" data-fold="plan">
           <summary>Everything in the box</summary>
           <ul>
+            <li>the pipeline: ten types of reel from one clip</li>
+            <li>twelve styles. Six need only a script: Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product</li>
+            <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
+            <li>the effects library behind all 126 tiles</li>
+            <li>54 voices that speak on your machine, without a subscription</li>
+            <li>the beat edit and the editor screen, one command each</li>
+            <li>long videos: a talk or podcast up to two hours comes back cut, with captions, chapters, a thumbnail and the best moments for shorts</li>
+            <li>150 skills: find a niche and what took off in it, then scripts, hooks and captions that do not read as AI</li>
+            <li>the private creators chat: see how each style is built, weekly challenges</li>
             <li>the storyboard and the scenario path, where you pick the moments yourself</li>
             <li>nine checks that measure the finished file, not the plan</li>
             <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
@@ -1041,23 +1059,6 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
             <li>a voice and a face for long videos: free on your machine, or your own ElevenLabs or HeyGen key if you have one</li>
             <li>a sandbox that adds your own technique to the library</li>
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
-          </ul>
-        </details>
-        <a class="btn buy" id="launch" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
-        <p class="pay-in" id="pay-in" hidden><b>Paying from India?</b> Cards from Indian banks are often declined here.
-          <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
-          1,500 Stars, and the box arrives right in the chat.</p>
-        <ol class="paysteps">
-          <li>The lime button opens the payment page of lava.top, our payment provider.</li>
-          <li>Enter your email and pay <span class="deal-only">$9</span><span class="after-only">$29</span> once, by card or PayPal. It is not a subscription: nothing is charged again.</li>
-          <li>The download link arrives at that email as soon as the payment clears.</li>
-        </ol>
-        <details class="fold fold-sm" data-fold="payhelp">
-          <summary>Payment did not go through?</summary>
-          <ul class="paysteps">
-          <li><b>Card declined, or the bank check never opened?</b> Open this page in Safari or Chrome, not inside Instagram, and pay there.</li>
-          <li><b>Paying from India?</b> <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="help">Pay with UPI in Telegram</a>: 1,500 Stars, and the box arrives in the chat. Or turn on international online payments in your bank app, or pay with PayPal.</li>
-          <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
           </ul>
         </details>
         <form class="free-mail mail-get" id="mail" hidden novalidate data-clarity-mask="true">
@@ -1273,19 +1274,20 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
    не сразу: в простое после загрузки, либо раньше — как только указатель
    пришёл на сцену. Наблюдатель видимости здесь не годится: в фоновой
    вкладке он молчит, и коробка не появляется вовсе. */
-/* Полоса показывается, когда первый экран ушёл, и прячется у блока цены:
-   две кнопки «купить» рядом спорят друг с другом. */
+/* Полоса показывается, когда первый экран ушёл, и прячется, пока на экране видна кнопка
+   покупки из блока цены: две кнопки «купить» рядом спорят друг с другом. 23.12: раньше
+   пряталась на весь раздел с вопросами, и на 3,5 экрана кнопки не было видно. */
 (function () {
-  var полоса = document.getElementById("buybar"), цена = document.getElementById("price");
+  var полоса = document.getElementById("buybar");
   if (!полоса) return;
   var ждём = false;
   function решить() {
     ждём = false;
     var ушёл = (window.scrollY || 0) > window.innerHeight * 0.75;
-    var рядом = false;
-    if (цена) {
-      var r = цена.getBoundingClientRect();
-      рядом = r.top < window.innerHeight * 0.9 && r.bottom > 0;
+    var рядом = false, кнопки = document.querySelectorAll(".plan .btn.buy");
+    for (var i = 0; i < кнопки.length; i++) {
+      var r = кнопки[i].getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) { рядом = true; }
     }
     полоса.classList.toggle("on", ушёл && !рядом);
   }
@@ -1672,7 +1674,7 @@ var CLARITY_ID = "zopwuh0aka";
       событие("tg_pay_click_" + a.getAttribute("data-tg-pay"));
       window.clarity("upgrade", "tg_pay_click");
     } else if (a.hasAttribute("data-buy")) {
-      var где = a.id === "launch" ? "price" : (a.closest(".hero") ? "hero" : "bar");
+      var где = a.id === "launch" ? "price" : (a.closest(".hero") ? "hero" : a.closest("#box") ? "box" : "bar");
       событие("buy_click");
       событие("buy_click_" + где);
       window.clarity("set", "buy_button", где);
@@ -1799,7 +1801,7 @@ var CLARITY_ID = "zopwuh0aka";
   "category": "Video editing toolkit",
   "offers": {
     "@type": "Offer",
-    "price": "35",
+    "price": "29",
     "priceCurrency": "USD",
     "availability": "https://schema.org/PreOrder",
     "url": "#price"
