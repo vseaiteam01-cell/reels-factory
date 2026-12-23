@@ -284,6 +284,20 @@ td:first-child{color:var(--c-text);font-weight:700}
 .plan .deal .deal-timer{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:.5px;color:var(--c-lime)}
 .buybar .bar-deal{margin-left:12px;font-weight:700;color:var(--c-text);white-space:nowrap}
 .buybar .bar-deal .deal-timer{color:var(--c-lime);font-size:13px}
+/* 23.12, Сэр: второй способ оплаты был виден только в блоке цены, до него долистывают не все.
+   Ссылка на Stars стоит у каждой кнопки покупки: первый экран, список коробки, липкая полоса. */
+.alt-pay{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.4;font-weight:600;
+  color:var(--c-text);text-decoration:underline;text-decoration-color:var(--c-lime);text-underline-offset:4px;
+  text-decoration-thickness:from-font;white-space:nowrap}
+.alt-pay:hover{color:var(--c-lime)}
+.alt-pay:focus-visible{outline:2px solid var(--c-lime);outline-offset:3px;border-radius:4px}
+.hero .cta,#box .cta{align-items:center;column-gap:20px}
+.buybar .alt-pay{display:flex;width:max-content;min-height:28px;margin-bottom:-6px;font-size:14px}
+@media (max-width:640px){
+  .hero .cta,#box .cta{row-gap:4px}
+  .hero .cta + .once{margin-top:4px}
+  .hero .cta .alt-pay{width:100%;justify-content:center}
+}
 .buy-note{font-size:14px;line-height:1.6;color:var(--c-muted);text-wrap:pretty}
 /* Почта для телефона (Сэр 13.12): бесплатного больше нет, форма шлёт ссылку на коробку,
    чтобы открыть её за компьютером; дальше цепочка Brevo из трёх писем. Видна только на сенсорном экране. */
@@ -773,6 +787,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         drop in a clip, paste one sentence. The agent does the rest.</p>
       <div class="cta">
         <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+        <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="hero">or pay with Telegram Stars</a>
       </div>
       <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription: you pay once and never again.</p>
       <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>12</b> styles</li><li><b>17</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
@@ -949,6 +964,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
           <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+          <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="box">or pay with Telegram Stars</a>
         </div>
       </div>
     </div>
@@ -1146,6 +1162,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
     <div>
       <b><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></b><span class="once-tag">one-time</span><span class="bar-deal deal-only">ends in <span class="deal-timer" role="timer">24:00:00</span></span>
       <span class="hideable" style="margin-left:12px">no subscription</span>
+      <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="bar">or pay with Telegram Stars</a>
     </div>
     <div class="right">
       <a class="btn" data-buy href="#price">Get the box</a>
@@ -1671,7 +1688,7 @@ var CLARITY_ID = "zopwuh0aka";
     var a = e.target.closest ? e.target.closest("a") : null;
     if (!a) { return; }
     if (a.hasAttribute("data-tg-pay")) {
-      /* 20.12: ушли платить звёздами в бот @ReelsFactoryBoxBot; откуда — price или help */
+      /* 20.12: ушли платить звёздами в бот @ReelsFactoryBoxBot; откуда — hero, box, bar, price или help */
       событие("tg_pay_click");
       событие("tg_pay_click_" + a.getAttribute("data-tg-pay"));
       window.clarity("upgrade", "tg_pay_click");
@@ -1762,6 +1779,11 @@ var CLARITY_ID = "zopwuh0aka";
     касса.textContent = "Pay by card or PayPal, $29";
     строка.innerHTML = "UPI goes through Telegram: buy 1,500 Stars in the app and the box arrives in the chat. " +
       "Cards from Indian banks are often declined on the card page.";
+    var ссылки = document.querySelectorAll(".alt-pay");
+    for (var k = 0; k < ссылки.length; k++) {
+      ссылки[k].textContent = "or pay with UPI in Telegram";
+      ссылки[k].href = "https://t.me/ReelsFactoryBoxBot?start=site";
+    }
     var прочие = document.querySelectorAll("[data-buy]");
     for (var i = 0; i < прочие.length; i++) {
       if (прочие[i] !== касса) { прочие[i].removeAttribute("data-buy"); прочие[i].setAttribute("href", "#price"); }
