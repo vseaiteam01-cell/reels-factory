@@ -9,18 +9,18 @@
 <link rel="icon" href="icon-512.png?v=1" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <title>Reels Factory: pick a style, agents edit the reel</title>
-<meta name="description" content="An editing tool for Claude Code and Codex. Pick one of thirteen styles: scrapbook, live edit, paper, museum, product stage, game edit, or ten reels from one clip. The agents do the editing.">
+<meta name="description" content="An editing tool for Claude Code and Codex. Pick one of fifteen styles: cartoon, magazine, scrapbook, live edit, museum, product stage, game edit, or ten reels from one clip. The agents do the editing.">
 <!-- Карточка ссылки. Пути в og:image и twitter:image абсолютные: соцсети относительных не понимают.
      Картинка og-box.jpg рисуется из lux-studio/promo-art/tg-bot/og.html на сервере. -->
 <meta property="og:type" content="product">
 <meta property="og:title" content="Reels Factory: pick a style, agents edit the reel">
-<meta property="og:description" content="A workspace for Claude Code and Codex. Thirteen styles, 150 skills, 126 effects, 54 voices, nine checks on every render.">
-<meta property="og:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=4">
+<meta property="og:description" content="A workspace for Claude Code and Codex. Fifteen styles, eight languages, 150 skills, 126 effects, 54 voices, nine checks on every render.">
+<meta property="og:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Reels Factory: pick a style, agents edit the reel. Reel styles beside the dark Reels Factory box">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=4">
+<meta name="twitter:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=5">
 <style>
 /* Шрифты лежат рядом: страница должна собираться и открываться без интернета,
    а в день, когда чужая ссылка перестанет отвечать, подписи остаются на месте. */
@@ -802,7 +802,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription.</p>
       <p class="pay-ways"><span id="ways-hero">Apple Pay, card or PayPal. The link arrives by email.</span> We help until your first reel is built.</p>
       <p class="back-note" id="back-note" hidden><b>Still deciding?</b> One payment of $29, no subscription. You get a folder for Claude Code or Codex, and the link arrives by email. Card declined? Try PayPal or Telegram Stars.</p>
-      <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>13</b> styles</li><li><b>18</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
+      <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>15</b> styles</li><li><b>20</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
     </div>
     <!-- 23.12: восемь новых стилей (/equip). Стили (Сэр 19.12): вместо вкладок режимов лента вертикальных роликов, как на etheronclub.com.
          Каждый ролик собран только из того, что лежит в коробке. Новый стиль = новая карточка (/equip). -->
@@ -810,6 +810,16 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <h2 class="panel-title">Styles in the box</h2>
       <div class="styles-row">
         <div class="styles-track">
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-cartoon.jpg" data-src="media/style-cartoon.mp4" autoplay muted loop playsinline
+                 aria-label="Cartoon style: a drawn red sneaker with eyes and white gloves steps out of its box and tells where its name comes from"></video>
+          <figcaption><b>Cartoon <em>new</em></b><span>Your product gets a face and talks.</span></figcaption>
+        </figure>
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-magazine.jpg" data-src="media/style-magazine.mp4" autoplay muted loop playsinline
+                 aria-label="Magazine style: a red down jacket, a sack of fish, an old lantern and red cartridges, each on a page of its own with one sentence"></video>
+          <figcaption><b>Magazine <em>new</em></b><span>A true story, one fine thing on a page.</span></figcaption>
+        </figure>
         <figure class="style">
           <video preload="none" poster="media/posters/style-scrapbook.jpg" data-src="media/style-scrapbook.mp4" autoplay muted loop playsinline
                  aria-label="Scrapbook style: the video of a man drinking coffee printed on paper, drawn over with marker, torn and cut out with scissors"></video>
@@ -832,7 +842,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         </figure>
         <figure class="style">
           <video preload="none" poster="media/posters/style-stage.jpg" data-src="media/style-stage.mp4" autoplay muted loop playsinline
-                 aria-label="Product stage style: headphones turning on a round podium in a dark studio with big words behind them"></video>
+                 aria-label="Product stage style: a sneaker on a round podium in a dark studio, turning, coming apart into layers, with big words behind it"></video>
           <figcaption><b>Product stage <em>new</em></b><span>One product on a podium, lit and turning.</span></figcaption>
         </figure>
         <figure class="style">
@@ -876,6 +886,16 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <figcaption><b>Captions cut</b><span>Your clip, a headline and word-by-word subtitles.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-cartoon.jpg" data-src="media/style-cartoon.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Cartoon style: a drawn red sneaker with eyes and white gloves steps out of its box and tells where its name comes from"></video>
+          <figcaption><b>Cartoon <em>new</em></b><span>Your product gets a face and talks.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-magazine.jpg" data-src="media/style-magazine.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Magazine style: a red down jacket, a sack of fish, an old lantern and red cartridges, each on a page of its own with one sentence"></video>
+          <figcaption><b>Magazine <em>new</em></b><span>A true story, one fine thing on a page.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
           <video preload="none" poster="media/posters/style-scrapbook.jpg" data-src="media/style-scrapbook.mp4" autoplay muted loop playsinline
                  data-twin aria-label="Scrapbook style: the video of a man drinking coffee printed on paper, drawn over with marker, torn and cut out with scissors"></video>
           <figcaption><b>Scrapbook <em>new</em></b><span>Your video on paper, drawn over by hand.</span></figcaption>
@@ -897,7 +917,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         </figure>
         <figure class="style" aria-hidden="true">
           <video preload="none" poster="media/posters/style-stage.jpg" data-src="media/style-stage.mp4" autoplay muted loop playsinline
-                 data-twin aria-label="Product stage style: headphones turning on a round podium in a dark studio with big words behind them"></video>
+                 data-twin aria-label="Product stage style: a sneaker on a round podium in a dark studio, turning, coming apart into layers, with big words behind it"></video>
           <figcaption><b>Product stage <em>new</em></b><span>One product on a podium, lit and turning.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
@@ -942,7 +962,8 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         </figure>
         </div>
       </div>
-      <p class="meta">You name the style in one sentence, the agent builds the reel.</p>
+      <p class="meta">You name the style in one sentence, the agent builds the reel.
+        In English, Spanish, Portuguese, French, Italian, German, Russian or Arabic.</p>
     </div>
     <p class="meta paynote"><b>Runs on your computer:</b> macOS, Windows or Linux. The button opens the payment page.
       Enter your email there, pay, and the box arrives in your inbox.
@@ -961,7 +982,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 
     <div class="boxshot rise">
       <div class="stage" id="stage"
-           aria-label="The Reels Factory box: thirteen styles, 150 skills, 126 effects, 54 voices"
+           aria-label="The Reels Factory box: fifteen styles, 150 skills, 126 effects, 54 voices"
            role="img">
         <!-- 20.12, Сэр: 3D-коробку с наклеенной картинкой убрали. Коробка нарисована векторно
              (lux-studio/promo-art/tg-bot/box-flat.html), отрисована в 3x без потерь. -->
@@ -974,13 +995,14 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <h3 class="panel-title">What arrives</h3>
         <p>One folder next to your project. The editing runs offline on your own machine, with no account and no key.</p>
         <ul>
-          <li>thirteen styles, eight of them new: scrapbook, live edit, pop-up paper, museum, product stage, interface, posters, words behind the head</li>
-          <li>49 ready scenes in the new styles: big words, podiums, frames, magnifiers, wires, phones in a circle</li>
+          <li>fifteen styles, ten of them new: cartoon, magazine, scrapbook, live edit, pop-up paper, museum, product stage, interface, posters, words behind the head</li>
+          <li>78 ready scenes in the new styles: drawn characters, printed pages, podiums, frames, big words, magnifiers, wires</li>
+          <li>eight languages in the voice and on screen: English, Spanish, Portuguese, French, Italian, German, Russian, Arabic</li>
           <li>the pipeline, the effects library and the generators behind all 126 tiles</li>
           <li>the title layer with ten designs, subtitles, covers and the 16:9 and 1:1 cuts</li>
           <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
           <li>long videos: a talk or podcast up to two hours, cut with captions, chapters and shorts; Story and Paper at any length, wide or tall</li>
-          <li>a twelve step course, eighteen recipes and a sandbox for your own technique</li>
+          <li>a twelve step course, twenty recipes and a sandbox for your own technique</li>
           <li>150 skills in seven groups, one command installs them: niche research, scripts, hooks, captions, design</li>
           <li>a pass to the private creators chat in Telegram: you talk to me directly, share your reels, get breakdowns and weekly challenges</li>
         </ul>
@@ -1023,8 +1045,8 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           describe in your own words</li>
       </ul>
       <p class="meta">The only button you press is &ldquo;Allow&rdquo; when it asks.
-        No administrator password, nothing installed outside the folder except the agent
-        itself.</p>
+        No administrator password. Outside the folder land only the agent itself and uv, a
+        small helper that brings Python.</p>
       </div>
     </details>
   </div>
@@ -1076,7 +1098,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           </ul>
         </details>
         <ul class="plan-top">
-          <li><b>Thirteen styles, ten types of reel</b> from one clip, with captions, covers and sound</li>
+          <li><b>Fifteen styles, ten types of reel</b> from one clip, with captions, covers and sound</li>
           <li><b>150 skills and 54 voices</b>: from finding a niche to the finished file, on your own machine</li>
           <li><b>A pass to the private creators chat</b> in Telegram: ask me directly, new styles first</li>
         </ul>
@@ -1084,8 +1106,10 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <summary>Everything in the box</summary>
           <ul>
             <li>the pipeline: ten types of reel from one clip</li>
-            <li>thirteen styles. Six need only a script: Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product</li>
-            <li>49 ready scenes to build the new styles from: you name them, the agent sets them</li>
+            <li>fifteen styles. Eight need only a script: Cartoon, Magazine, Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product, or its 3D model if it should come apart into layers</li>
+            <li>78 ready scenes to build the new styles from: you name them, the agent sets them</li>
+            <li>eight languages: write the script in yours, and the voice and the words on screen follow it</li>
+            <li>86 real recordings, from footsteps to a sewing machine, and music that changes where your story turns</li>
             <li>ten caption designs, subtitles, covers, 16:9 and 1:1 beside every reel</li>
             <li>the effects library behind all 126 tiles</li>
             <li>54 voices that speak on your machine, without a subscription</li>
@@ -1096,7 +1120,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
             <li>the storyboard and the scenario path, where you pick the moments yourself</li>
             <li>nine checks that measure the finished file, not the plan</li>
             <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
-            <li>eighteen recipes you pick by name, each one command</li>
+            <li>twenty recipes you pick by name, each one command</li>
             <li>a voice and a face for long videos: free on your machine, or your own ElevenLabs or HeyGen key if you have one</li>
             <li>a sandbox that adds your own technique to the library</li>
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
@@ -1162,6 +1186,22 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           and filler words, adds zooms and captions, writes chapters with timestamps and picks a thumbnail.
           Story and Paper run at any length too. A voice and a talking avatar come free on your machine,
           or plug in your own ElevenLabs or HeyGen key.</p>
+      </details>
+
+      <details>
+        <summary>Does it work in my language?</summary>
+        <p>Eight languages are ready: English, Spanish, Portuguese, French, Italian, German, Russian and Arabic.
+          Write to the agent in yours, and the voice, the captions and the words on screen follow your script.
+          Arabic runs in the Story, Paper, Poster and Museum styles. For more languages or an actor&rsquo;s
+          reading, plug in your own ElevenLabs key.</p>
+      </details>
+
+      <details>
+        <summary>Where do the pictures come from?</summary>
+        <p>Your agent draws them in code: characters, rooms, objects. That part is free. Your product comes
+          from your own photo, and the box cuts it out of the background. Magazine is the exception, because
+          its pages show photographed things. The box has 24 of them. If your story needs another one, use
+          your own photo or connect an image service such as Higgsfield, which bills your own account.</p>
       </details>
 
       <details>
