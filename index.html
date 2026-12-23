@@ -79,7 +79,7 @@
 .plan ul.plan-top b{color:var(--c-text)}
 .plan .btn.pay-card{vertical-align:middle;margin:0 0 0 10px;font-size:17px;padding:14px 26px;border:1.5px solid var(--c-hairline)}
 @media (max-width:640px){.plan #tg-pay-btn,.plan #launch,.plan .btn.pay-card{display:block;width:100%;margin:10px 0 0;text-align:center}}
-.pay-in a,.paysteps a[data-tg-pay]{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
+.pay-in a,.paysteps a{color:var(--c-lime);text-decoration:underline;text-underline-offset:3px;
   text-decoration-thickness:from-font}
 
 /* подвал как у etheronclub (Сэр 20.12): иконка Инстаграма, контакт, три страницы */
@@ -157,6 +157,7 @@ nav a:hover{color:var(--c-text);text-decoration:none}
   transition:filter var(--dur) var(--ease),transform 60ms var(--ease)}
 .btn:hover{filter:brightness(1.08);text-decoration:none}
 .btn:active{transform:scale(.98)}
+.btn[aria-busy]{cursor:progress;text-align:center;white-space:nowrap}
 .btn.magnet{transform:translate(var(--dx,0),var(--dy,0));
   transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn.magnet:active{transform:translate(var(--dx,0),var(--dy,0)) scale(.98)}
@@ -269,6 +270,14 @@ td:first-child{color:var(--c-text);font-weight:700}
 /* 13.12, Сэр: спрашивали «это разово или в месяц?». Ответ стоит у каждой цены и кнопки. */
 .once{display:block;margin:12px 0 0;font-size:15px;line-height:1.4;font-weight:700;color:var(--c-text);text-wrap:pretty}
 .once em{font-style:normal;color:var(--c-lime)}
+/* 24.12, Сэр: до нажатия не было видно, чем платить, как придёт коробка и кто поможет. */
+.pay-ways{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--c-muted);text-wrap:pretty}
+@media (min-width:761px){.pay-ways span{display:block}}
+/* Вернувшемуся с кассы эта записка встаёт на место двух строк под первой кнопкой: за что платят и чем ещё можно. */
+.back-note{margin:12px 0 0;padding:14px 16px;max-width:62ch;border-radius:var(--r-card);
+  box-shadow:0 0 0 1px rgba(182,255,60,.42);font-size:15px;line-height:22px;color:var(--c-muted);text-wrap:pretty}
+.back-note b{color:var(--c-text)}
+.back-note[hidden]{display:none}
 .plan .once{margin:-8px 0 18px;font-size:16px}
 .plan .xmas{margin:-8px 0 14px;font-size:15px;line-height:1.4;font-weight:500;color:var(--c-muted);text-wrap:pretty}
 .plan .xmas + .once{margin-top:0}
@@ -708,10 +717,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .paynote{margin:14px 0 0;max-width:60ch}
 .paynote b{color:var(--c-muted)}
 @media (prefers-reduced-motion:no-preference){
-  .hero .pill,.hero .display,.hero .lead,.hero .cta,.hero .once,.hero .counts,.styles{
+  .hero .pill,.hero .display,.hero .lead,.hero .cta,.hero .once,.hero .pay-ways,.hero .back-note,.hero .counts,.styles{
     animation:rise .7s cubic-bezier(.16,1,.3,1) both}
   .hero .display{animation-delay:.06s}.hero .lead{animation-delay:.14s}.hero .cta{animation-delay:.22s}
-  .hero .once,.hero .counts{animation-delay:.28s}.styles{animation-delay:.36s}
+  .hero .once,.hero .pay-ways,.hero .counts{animation-delay:.28s}.styles{animation-delay:.36s}
 }
 /* без прозрачности: если анимация встала (вкладка в фоне), текст и кнопка всё равно видны */
 @keyframes rise{from{transform:translate3d(0,18px,0)}}
@@ -723,10 +732,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .display{font-size:38px;line-height:1.08;letter-spacing:-1.3px}
   .sec-title{font-size:28px;letter-spacing:-.8px}
   .lead{font-size:18px}
-  .hero{padding-top:28px}
+  .hero{padding-top:20px}
   .hero .cta .btn{display:block;width:100%;text-align:center}
-  .hero .cta{margin-top:22px}
-  .styles{margin-top:32px}
+  .hero .cta{margin-top:18px}
+  .styles{margin-top:24px}
+  .hero .counts{margin-top:15px}
   .counts{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 8px;font-size:13px;line-height:1.3}
   .counts li{display:flex;flex-direction:column}
   .counts b{font-size:20px;margin:0}
@@ -789,7 +799,9 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
         <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="hero">or pay with Telegram Stars</a>
       </div>
-      <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription: you pay once and never again.</p>
+      <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription.</p>
+      <p class="pay-ways"><span id="ways-hero">Apple Pay, card or PayPal. The link arrives by email.</span> We help until your first reel is built.</p>
+      <p class="back-note" id="back-note" hidden><b>Still deciding?</b> One payment of $29, no subscription. You get a folder for Claude Code or Codex, and the link arrives by email. Card declined? Try PayPal or Telegram Stars.</p>
       <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>13</b> styles</li><li><b>18</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
     </div>
     <!-- 23.12: восемь новых стилей (/equip). Стили (Сэр 19.12): вместо вкладок режимов лента вертикальных роликов, как на etheronclub.com.
@@ -1053,13 +1065,14 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
         <p class="pay-in" id="pay-in" hidden><b>Paying from India?</b> Cards from Indian banks are often declined here.
           <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
           1,500 Stars, and the box arrives right in the chat.</p>
-        <p class="pay-where">Card and PayPal payments open on lava.top, our payment provider. The download link arrives at your email.</p>
+        <p class="pay-where"><span id="ways-price">Apple Pay, card or PayPal</span>: the payment opens on lava.top, our payment provider. The download link arrives at your email.</p>
         <details class="fold fold-sm" data-fold="payhelp">
           <summary>Payment did not go through?</summary>
           <ul class="paysteps">
           <li><b>Card declined, or the bank check never opened?</b> Open this page in Safari or Chrome, not inside Instagram, and pay there.</li>
           <li><b>Paying from India?</b> <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="help">Pay with UPI in Telegram</a>: 1,500 Stars, and the box arrives in the chat. Or turn on international online payments in your bank app, or pay with PayPal.</li>
           <li><b>On a phone?</b> That is fine. Open the email later on your computer and install the box there.</li>
+          <li><b>Paid, but no email?</b> Check your spam folder first. Still nothing? Write to <a href="mailto:hello@getreelsfactory.xyz">hello@getreelsfactory.xyz</a> from the address you paid with.</li>
           </ul>
         </details>
         <ul class="plan-top">
@@ -1632,6 +1645,36 @@ if (Date.now() >= КОНЕЦ_СКИДКИ && ОПЛАТА_ПОСЛЕ) { ОПЛА
     }, ЖДАТЬ);
   });
 })();
+
+/* 24.12, Сэр: после нажатия «купить» на странице ничего не менялось, пока открывалась касса. Теперь надпись
+   меняется сразу, ширина кнопки держится. Прежняя надпись возвращается, когда человек вернулся на страницу,
+   или через 15 секунд, если переход не случился. Нажатие в новую вкладку надпись не трогает. */
+(function () {
+  var нажата = null, была = "", срок = 0;
+  function вернуть() {
+    if (!нажата) { return; }
+    clearTimeout(срок);
+    нажата.innerHTML = была;
+    нажата.style.minWidth = "";
+    нажата.removeAttribute("aria-busy");
+    нажата = null;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.btn[data-buy],a.btn[data-tg-pay]") : null;
+    if (!a || a === нажата || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if ((a.getAttribute("href") || "#").charAt(0) === "#") { return; }
+    вернуть();
+    нажата = a;
+    была = a.innerHTML;
+    a.style.minWidth = a.offsetWidth + "px";
+    a.setAttribute("aria-busy", "true");
+    a.textContent = a.hasAttribute("data-tg-pay") ? "Opening Telegram\u2026"
+      : a.closest(".buybar") ? "Opening\u2026" : "Opening checkout\u2026";
+    срок = setTimeout(вернуть, 15000);
+  });
+  window.addEventListener("pageshow", вернуть);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { вернуть(); } });
+})();
 </script>
 <script>
 /* Почта для телефона (Сэр 13.12). Адрес формы Brevo из кабинета, секретом не является.
@@ -1748,8 +1791,9 @@ var CLARITY_ID = "zopwuh0aka";
    В блоке «Payment did not go through?» та же ссылка есть для всех, с пометкой India.
    20.12, Сэр: второй вариант показывать и тем, у кого оплата не прошла. Признак — человек уже жал
    «Get the box» (метка rf_buy_try, 7 дней) и вернулся на страницу: в ту же вкладку или новым заходом.
-   Не из Индии он видит строку без UPI: «Payment did not go through? Pay with Telegram Stars».
-   Проверка — ?pay=retry. Событие Clarity: метка pay_retry. */
+   Проверка — ?pay=retry. Событие Clarity: метка pay_retry.
+   24.12, Сэр: вернувшемуся объясняем, за что он платит и чем ещё можно заплатить. Записка стоит и под первой
+   кнопкой, кнопки зовут «Back to payment». Повторное нажатие: событие buy_again. */
 (function () {
   var пояс = "";
   try { пояс = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -1765,12 +1809,35 @@ var CLARITY_ID = "zopwuh0aka";
   function показать() {
     if (!строка.hidden) { return; }
     if (!индия) {
-      строка.innerHTML = '<b>Payment did not go through?</b> Some banks decline payments abroad. ' +
-        '<a href="https://t.me/ReelsFactoryBoxBot?start=retry" target="_blank" rel="noopener" data-tg-pay="retry">Telegram Stars</a> ' +
-        'work instead: 1,500 Stars, bought right in the Telegram app, and the box arrives in the chat.';
+      строка.innerHTML = '<b>Still deciding?</b> You get a folder for Claude Code or Codex with everything listed below. ' +
+        'Card declined? Try PayPal, or ' +
+        '<a href="https://t.me/ReelsFactoryBoxBot?start=retry" target="_blank" rel="noopener" data-tg-pay="retry">pay with Telegram Stars</a>: ' +
+        '1,500 Stars, and the box arrives in the chat.';
+      вернулся();
     }
     строка.hidden = false;
     if (window.clarity) { window.clarity("set", индия ? "tz_india" : "pay_retry", "1"); }
+  }
+
+  function вернулся() {
+    var записка = document.getElementById("back-note");
+    if (!записка) { return; }
+    var лишние = document.querySelectorAll(".hero .once,.hero .pay-ways");
+    for (var i = 0; i < лишние.length; i++) { лишние[i].style.display = "none"; }
+    записка.hidden = false;
+    var кнопки = document.querySelectorAll(".hero a.btn[data-buy],#launch");
+    for (var k = 0; k < кнопки.length; k++) {
+      var текст = кнопки[k].firstChild;
+      if (текст && текст.nodeType === 3) { текст.nodeValue = "Back to payment, "; }
+    }
+  }
+
+  /* 24.12: Apple Pay на Android нет, в Индии первым идёт UPI. */
+  function способы() {
+    var андроид = /Android/.test(navigator.userAgent || "");
+    var верх = document.getElementById("ways-hero"), цена = document.getElementById("ways-price");
+    if (верх && (индия || андроид)) { верх.textContent = индия ? "UPI, card or PayPal. The box arrives in the chat or by email." : "Card or PayPal. The link arrives by email."; }
+    if (цена && (индия || андроид)) { цена.textContent = "Card or PayPal"; }
   }
 
   /* 20.12, Сэр: индийцу UPI — главный путь, большой кнопкой. Кнопка Телеграма лаймовая и первая,
@@ -1812,16 +1879,23 @@ var CLARITY_ID = "zopwuh0aka";
     касса.parentNode.insertBefore(tg, касса.nextSibling);
   }
 
-  if (индия) { индийский_выбор(); } else { запасная_кнопка(); }
-  if (индия || пробовал()) { показать(); }
+  /* вернулся ли человек с кассы: ставится при загрузке и при возврате, не по второму нажатию подряд */
+  var возврат = false;
+  function проверить() { if (пробовал()) { возврат = true; показать(); } }
+
+  способы();
+  if (индия) { индийский_выбор(); показать(); } else { запасная_кнопка(); }
+  проверить();
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("[data-buy]") : null;
-    if (a) { try { localStorage.setItem(КЛЮЧ, String(Date.now())); } catch (er) {} }
+    if (!a) { return; }
+    if (возврат && window.clarity) { window.clarity("event", "buy_again"); }
+    try { localStorage.setItem(КЛЮЧ, String(Date.now())); } catch (er) {}
   }, true);
   /* вернулся из кассы в ту же вкладку или переключился обратно — показываем сразу */
-  window.addEventListener("pageshow", function () { if (пробовал()) { показать(); } });
+  window.addEventListener("pageshow", проверить);
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible" && пробовал()) { показать(); }
+    if (document.visibilityState === "visible") { проверить(); }
   });
 })();
 </script>
@@ -1837,7 +1911,7 @@ var CLARITY_ID = "zopwuh0aka";
     "@type": "Offer",
     "price": "29",
     "priceCurrency": "USD",
-    "availability": "https://schema.org/PreOrder",
+    "availability": "https://schema.org/InStock",
     "url": "#price"
   }
 }
