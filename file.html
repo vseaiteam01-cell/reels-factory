@@ -24,6 +24,8 @@ p{margin:0;color:rgba(237,233,255,.8);text-wrap:pretty}
   transition:filter .15s ease-out,transform 60ms ease-out}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.98)}
+.line{background:transparent;color:#B6FF3C;box-shadow:inset 0 0 0 1.5px #B6FF3C}
+.line:hover{filter:none;background:rgba(182,255,60,.1)}
 a:focus-visible,button:focus-visible{outline:2px solid #EDE9FF;outline-offset:4px;border-radius:8px}
 .small{margin-top:16px;font-size:15px;color:rgba(237,233,255,.72)}
 .small:empty{display:none}
@@ -67,13 +69,17 @@ li{padding-left:4px;margin:6px 0}
 </section>
 
 <section id="next" hidden>
-<h2>Then</h2>
+<h2>Join the creators chat</h2>
+<p>It comes with the box. Ask me anything while you set it up, and see what other people make.</p>
+<p class="act"><a class="btn line" id="chat" href="https://t.me/ReelsFactoryBoxBot?start=have">Join the chat</a></p>
+<p class="small">Telegram opens. Send the join request and the bot lets you in.</p>
+<h2>Set up the box</h2>
 <ol>
 <li>Unzip the file.</li>
 <li>Open &ldquo;00&nbsp;START&nbsp;HERE&rdquo; in the folder.</li>
 <li>Follow its steps. The agent installs the rest.</li>
 </ol>
-<p class="small">Stuck? Ask in the creators chat, the link is in the same email. Or write to me in <a href="https://t.me/ReelsFactoryBoxBot?start=help">Telegram</a>.</p>
+<p class="small">Stuck? Ask in the creators chat, or write to me in <a href="https://t.me/ReelsFactoryBoxBot?start=help">Telegram</a>.</p>
 </section>
 </main>
 <script>
@@ -97,6 +103,8 @@ li{padding-left:4px;margin:6px 0}
     }
     document.querySelectorAll("[data-file]").forEach(function(a){a.href=url});
     var small=/iPhone|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+    // The chat link opens with the same code as the file. No answer: the button leads to the bot, it asks for the email.
+    fetch("https://vseai.duckdns.org/rf/get/chat/"+code).then(function(r){return r.json()}).then(function(c){if(/^https:\/\/t\.me\//.test(c.chat))$("chat").href=c.chat}).catch(function(){});
     $("bad").hidden=true; $("next").hidden=false; $(small?"phone":"desk").hidden=false;
     if(!small){ setTimeout(function(){location.href=url},600); return }
     var link=location.origin+"/file#"+(own?"p-":"")+code, said=$("said");
