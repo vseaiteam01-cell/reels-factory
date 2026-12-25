@@ -55,7 +55,7 @@ li{padding-left:4px;margin:6px 0}
 
 <section id="over" hidden>
 <h1>This link has run out</h1>
-<p>A personal link works for 2&nbsp;days and 3&nbsp;downloads. The bot in Telegram gives you a new one.</p>
+<p>A personal link works for one download, within 2&nbsp;days. The bot in Telegram gives you a new one.</p>
 <p class="act"><a class="btn" href="https://t.me/ReelsFactoryBoxBot?start=update">Get a new link</a></p>
 <p class="small">No Telegram? Write to <a href="mailto:hello@getreelsfactory.xyz">hello@getreelsfactory.xyz</a> from the address you paid with.</p>
 </section>
@@ -87,13 +87,13 @@ li{padding-left:4px;margin:6px 0}
   if(!m) return;
   var code=m[0].toLowerCase();
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
-  // "p-" marks a personal link from the bot: the server counts its downloads and closes it after 3 or in 2 days.
+  // "p-" marks a personal link from the bot: the server closes it after one download or in 2 days.
   var own=/p-[0-9a-f]{24}/i.test(location.hash), get="https://vseai.duckdns.org/rf/get/"+code;
   function show(st){
     var url=own?get+"/reels-factory.zip":"https://vseai.duckdns.org/rf/files/box-"+code+"/reels-factory.zip";
     if(own&&st&&st.until){
       var day=new Date(st.until*1000).toLocaleString("en",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"});
-      document.querySelectorAll("[data-left]").forEach(function(p){p.textContent="Your link works until "+day+"."; p.hidden=false});
+      document.querySelectorAll("[data-left]").forEach(function(p){p.textContent=st.left>1?"Your link works until "+day+".":"The link works for one download, until "+day+". If the download breaks off, start it again within 2 hours."; p.hidden=false});
     }
     document.querySelectorAll("[data-file]").forEach(function(a){a.href=url});
     var small=/iPhone|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
