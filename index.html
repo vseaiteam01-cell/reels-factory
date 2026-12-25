@@ -1833,7 +1833,8 @@ var CLARITY_ID = "zopwuh0aka";
    «Get the box» (метка rf_buy_try, 7 дней) и вернулся на страницу: в ту же вкладку или новым заходом.
    Проверка — ?pay=retry. Событие Clarity: метка pay_retry.
    24.12, Сэр: вернувшемуся объясняем, за что он платит и чем ещё можно заплатить. Записка стоит и под первой
-   кнопкой, кнопки зовут «Back to payment». Повторное нажатие: событие buy_again. */
+   кнопкой. Повторное нажатие: событие buy_again.
+   25.12: надпись на кнопке одна для всех, «Get the box»: страница не знает, заплатил ли вернувшийся. */
 (function () {
   var пояс = "";
   try { пояс = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -1865,11 +1866,6 @@ var CLARITY_ID = "zopwuh0aka";
     var лишние = document.querySelectorAll(".hero .once,.hero .pay-ways");
     for (var i = 0; i < лишние.length; i++) { лишние[i].style.display = "none"; }
     записка.hidden = false;
-    var кнопки = document.querySelectorAll(".hero a.btn[data-buy],#launch");
-    for (var k = 0; k < кнопки.length; k++) {
-      var текст = кнопки[k].firstChild;
-      if (текст && текст.nodeType === 3) { текст.nodeValue = "Back to payment, "; }
-    }
   }
 
   /* 24.12: Apple Pay на Android нет, в Индии первым идёт UPI. */
