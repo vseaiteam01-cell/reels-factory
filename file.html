@@ -41,6 +41,7 @@ li{padding-left:4px;margin:6px 0}
 <h1>Your box is downloading</h1>
 <p>The file is reels-factory.zip, 74&nbsp;MB. It lands in your Downloads folder.</p>
 <p class="act"><a class="btn" data-file href="#">Download again</a></p>
+<p class="small" data-left hidden></p>
 </section>
 
 <section id="phone" hidden>
@@ -49,6 +50,14 @@ li{padding-left:4px;margin:6px 0}
 <p class="act"><button class="btn" id="send" type="button">Send myself the link</button></p>
 <p class="small" id="said" role="status"></p>
 <p class="small"><a data-file href="#">Save the file on this device anyway</a></p>
+<p class="small" data-left hidden></p>
+</section>
+
+<section id="over" hidden>
+<h1>This link has run out</h1>
+<p>A personal link works for 2&nbsp;days and 3&nbsp;downloads. The bot in Telegram gives you a new one.</p>
+<p class="act"><a class="btn" href="https://t.me/ReelsFactoryBoxBot?start=update">Get a new link</a></p>
+<p class="small">No Telegram? Write to <a href="mailto:hello@getreelsfactory.xyz">hello@getreelsfactory.xyz</a> from the address you paid with.</p>
 </section>
 
 <section id="bad">
@@ -72,25 +81,37 @@ li{padding-left:4px;margin:6px 0}
   // Only the hash of the code is public. To change the link: new folder on the server, new hash here.
   var HASH="d70d292fa5226bdbb71a647a8a6f3102085992faccbf37848f72a8e32d0d5068";
   var $=function(id){return document.getElementById(id)};
+  function over(){ $("bad").hidden=true; $("over").hidden=false }
+  if(location.hash==="#over"){ over(); return }
   var m=(location.hash+" "+location.search).match(/[0-9a-f]{24}/i);
   if(!m) return;
   var code=m[0].toLowerCase();
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
-  function show(){
-    var url="https://vseai.duckdns.org/rf/files/box-"+code+"/reels-factory.zip";
+  // "p-" marks a personal link from the bot: the server counts its downloads and closes it after 3 or in 2 days.
+  var own=/p-[0-9a-f]{24}/i.test(location.hash), get="https://vseai.duckdns.org/rf/get/"+code;
+  function show(st){
+    var url=own?get+"/reels-factory.zip":"https://vseai.duckdns.org/rf/files/box-"+code+"/reels-factory.zip";
+    if(own&&st&&st.until){
+      var day=new Date(st.until*1000).toLocaleString("en",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"});
+      document.querySelectorAll("[data-left]").forEach(function(p){p.textContent="Your link works until "+day+"."; p.hidden=false});
+    }
     document.querySelectorAll("[data-file]").forEach(function(a){a.href=url});
     var small=/iPhone|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
     $("bad").hidden=true; $("next").hidden=false; $(small?"phone":"desk").hidden=false;
     if(!small){ setTimeout(function(){location.href=url},600); return }
-    var link=location.origin+"/file#"+code, said=$("said");
+    var link=location.origin+"/file#"+(own?"p-":"")+code, said=$("said");
     $("send").addEventListener("click",function(){
       if(navigator.share){ navigator.share({title:"Reels Factory",url:link}).catch(function(){}); return }
       if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){said.textContent="Copied. Paste it into a message to yourself."},function(){said.textContent=link});
       else said.textContent=link;
     });
   }
+  if(own){
+    fetch(get+"/state").then(function(r){return r.json()}).then(function(st){ if(st.ok) show(st); else over() }).catch(function(){show()});
+    return;
+  }
   if(!(window.crypto&&crypto.subtle)){ show(); return }
-  crypto.subtle.digest("SHA-256",new TextEncoder().encode(code)).then(function(b){ if(hex(b)===HASH) show() },show);
+  crypto.subtle.digest("SHA-256",new TextEncoder().encode(code)).then(function(b){ if(hex(b)===HASH) show() },function(){show()});
 })();
 </script>
 </body></html>
