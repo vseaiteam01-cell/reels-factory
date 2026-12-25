@@ -278,21 +278,8 @@ td:first-child{color:var(--c-text);font-weight:700}
   box-shadow:0 0 0 1px rgba(182,255,60,.42);font-size:15px;line-height:22px;color:var(--c-muted);text-wrap:pretty}
 .back-note b{color:var(--c-text)}
 .back-note[hidden]{display:none}
-.plan .once{margin:-8px 0 18px;font-size:16px}
-.plan .xmas{margin:-8px 0 14px;font-size:15px;line-height:1.4;font-weight:500;color:var(--c-muted);text-wrap:pretty}
-.plan .xmas + .once{margin-top:0}
+.plan .once{margin:0 0 18px;font-size:16px}
 .buybar .once-tag{font-size:13px;font-weight:700;color:var(--c-lime);margin-left:10px;white-space:nowrap}
-/* 15.12, Сэр: «таймер, что до конца скидки осталось сутки… после этого цена пусть будет $29».
-   Обе цены стоят в разметке; класс deal-over на <html> (ставит скрипт в <head>) прячет $9 и показывает $29,
-   поэтому после срока $9 не мелькает даже до загрузки остальных скриптов. */
-.after-only{display:none!important}
-.deal-over .after-only{display:revert!important}
-.deal-over .deal-only{display:none!important}
-.deal-timer{font-variant-numeric:tabular-nums;white-space:nowrap}
-.plan .deal{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:15px;font-weight:700;color:var(--c-text)}
-.plan .deal .deal-timer{font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:.5px;color:var(--c-lime)}
-.buybar .bar-deal{margin-left:12px;font-weight:700;color:var(--c-text);white-space:nowrap}
-.buybar .bar-deal .deal-timer{color:var(--c-lime);font-size:13px}
 /* 23.12, Сэр: второй способ оплаты был виден только в блоке цены, до него долистывают не все.
    Ссылка на Stars стоит у каждой кнопки покупки: первый экран, список коробки, липкая полоса. */
 .alt-pay{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.4;font-weight:600;
@@ -511,7 +498,6 @@ td:first-child{color:var(--c-text);font-weight:700}
 @media (max-width:760px){
   .buybar .wrap{padding:10px 16px;gap:10px}
   .buybar .hideable{display:none}
-  .buybar .bar-deal{display:block;margin:4px 0 0}
   .buybar b{font-size:22px}
 }
 /* 13.12: на телефоне нижняя панель Safari (iOS 26) плавает поверх всего, что прижато к низу экрана,
@@ -764,11 +750,6 @@ ul.paysteps{list-style:disc}
   #does,#inside,#paths{padding-top:calc(var(--gap-sec) / 2)}
 }
 </style>
-<script>
-/* Конец цены $9 (15.12, Сэр: «осталось сутки»): 15.12.2026 18:00 UTC, 16.12 01:00 по Хошимину. После него $29. */
-var КОНЕЦ_СКИДКИ = Date.UTC(2026, 11, 15, 18, 0, 0);
-if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.add("deal-over"); }
-</script>
 </head>
 <body data-clarity-unmask="true">
 <!-- Clarity в записях закрывала цифры квадратиками («1/2/3», «3D», «GTA 6»); полей ввода и личных данных на странице нет (Сэр 06.12) -->
@@ -796,10 +777,10 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
       <p class="lead"><b style="color:var(--c-text)">You do three things.</b> Get Claude or Codex,
         drop in a clip, paste one sentence. The agent does the rest.</p>
       <div class="cta">
-        <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+        <a class="btn" data-buy href="#price">Get the box, $29</a>
         <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="hero">or pay with Telegram Stars</a>
       </div>
-      <p class="once"><em class="deal-only">$9 ends in <span class="deal-timer" role="timer">24:00:00</span>. Then it's $29.</em> One-time payment, not a subscription.</p>
+      <p class="once">One-time payment, not a subscription.</p>
       <p class="pay-ways"><span id="ways-hero">Apple Pay, card or PayPal. The link arrives by email.</span> I help until your first reel is built.</p>
       <p class="back-note" id="back-note" hidden><b>Still deciding?</b> One payment of $29, no subscription. You get a folder for Claude Code or Codex, and the link arrives by email. Card declined? Try PayPal or Telegram Stars.</p>
       <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>15</b> styles</li><li><b>20</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
@@ -1007,7 +988,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
           <li>a pass to the private creators chat in Telegram: you talk to me directly, share your reels, get breakdowns and weekly challenges</li>
         </ul>
         <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-          <a class="btn" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+          <a class="btn" data-buy href="#price">Get the box, $29</a>
           <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="box">or pay with Telegram Stars</a>
         </div>
       </div>
@@ -1078,12 +1059,9 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 
     <div class="plans">
       <div class="plan plan-main rise">
-        <span class="meta deal-only">Christmas discount</span>
-        <p class="deal deal-only">Ends in <span class="deal-timer" role="timer">24:00:00</span></p>
-        <div class="now"><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></div>
-        <p class="xmas deal-only">$9 until the timer runs out, in honor of Christmas. Then the price goes up to $29. The regular price is $79.</p>
+        <div class="now">$29 <s>$79</s></div>
         <p class="once"><em>One-time payment.</em> Not a subscription, nothing renews.</p>
-        <a class="btn buy" id="launch" data-buy href="#price">Get the box, <span class="deal-only">$9</span><span class="after-only">$29</span></a>
+        <a class="btn buy" id="launch" data-buy href="#price">Get the box, $29</a>
         <p class="pay-in" id="pay-in" hidden><b>Paying from India?</b> Cards from Indian banks are often declined here.
           <a href="https://t.me/ReelsFactoryBoxBot?start=site" target="_blank" rel="noopener" data-tg-pay="price">Pay with UPI in Telegram instead</a>:
           1,500 Stars, and the box arrives right in the chat.</p>
@@ -1176,7 +1154,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 
       <details>
         <summary>Is it a subscription?</summary>
-        <p>No. You pay <span class="deal-only">$9</span><span class="after-only">$29</span> once and the box is yours. Nothing renews.
+        <p>No. You pay $29 once and the box is yours. Nothing renews.
           It runs on your own machine, inside the Claude or Codex plan you already use.</p>
       </details>
 
@@ -1223,7 +1201,7 @@ if (Date.now() >= КОНЕЦ_СКИДКИ) { document.documentElement.classList.
 <div class="buybar" id="buybar">
   <div class="wrap">
     <div>
-      <b><span class="deal-only">$9</span><span class="after-only">$29</span> <s>$79</s></b><span class="once-tag">one-time</span><span class="bar-deal deal-only">ends in <span class="deal-timer" role="timer">24:00:00</span></span>
+      <b><span>$29</span> <s>$79</s></b><span class="once-tag">one-time</span>
       <span class="hideable" style="margin-left:12px">no subscription</span>
       <a class="alt-pay" href="https://t.me/ReelsFactoryBoxBot?start=alt" target="_blank" rel="noopener" data-tg-pay="bar">or pay with Telegram Stars</a>
     </div>
@@ -1602,33 +1580,6 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
    браузеру показывает рубли (проверено 25.11 в чистом браузере: без приписки ₽,
    с ней $79.00). Язык интерфейса lava.top берёт из браузера, ссылкой не меняется. */
 var ОПЛАТА = "https://app.lava.top/products/a073de83-7693-42c1-be5b-b0562fda1a35/570b2a25-3d27-4202-8d48-3382ba81f398?currency=USD";
-/* Касса с ценой $29 после КОНЕЦ_СКИДКИ. Пусто — кнопки ведут в ту же кассу (тогда цену меняют в самой lava.top). */
-var ОПЛАТА_ПОСЛЕ = "";
-if (Date.now() >= КОНЕЦ_СКИДКИ && ОПЛАТА_ПОСЛЕ) { ОПЛАТА = ОПЛАТА_ПОСЛЕ; }
-
-/* Таймер: часы:минуты:секунды до КОНЕЦ_СКИДКИ, раз в секунду. На нуле страница переходит на $29 без перезагрузки. */
-(function () {
-  var таймеры = document.querySelectorAll(".deal-timer");
-  var две = function (n) { return (n < 10 ? "0" : "") + n; };
-  var тик = function () {
-    var ост = КОНЕЦ_СКИДКИ - Date.now();
-    if (ост <= 0) {
-      document.documentElement.classList.add("deal-over");
-      if (ОПЛАТА_ПОСЛЕ && ОПЛАТА !== ОПЛАТА_ПОСЛЕ) {
-        ОПЛАТА = ОПЛАТА_ПОСЛЕ;
-        var к = document.querySelectorAll("[data-buy]");
-        for (var j = 0; j < к.length; j++) { к[j].setAttribute("href", ОПЛАТА); }
-      }
-      return false;
-    }
-    var с = Math.floor(ост / 1000);
-    var текст = две(Math.floor(с / 3600)) + ":" + две(Math.floor(с % 3600 / 60)) + ":" + две(с % 60);
-    for (var i = 0; i < таймеры.length; i++) { таймеры[i].textContent = текст; }
-    return true;
-  };
-  if (тик()) { var ход = setInterval(function () { if (!тик()) { clearInterval(ход); } }, 1000); }
-})();
-
 (function () {
   var кнопки = document.querySelectorAll("[data-buy]");
   if (!кнопки.length) { return; }
