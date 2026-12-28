@@ -9,12 +9,12 @@
 <link rel="icon" href="icon-512.png?v=1" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <title>Reels Factory: pick a style, agents edit the reel</title>
-<meta name="description" content="An editing tool for Claude Code and Codex. Pick one of fifteen styles: cartoon, magazine, scrapbook, live edit, museum, product stage, game edit, or ten reels from one clip. The agents do the editing.">
+<meta name="description" content="An editing tool for Claude Code and Codex. Pick one of sixteen styles: lyric edit, cartoon, magazine, scrapbook, live edit, museum, product stage, game edit, or ten reels from one clip. The agents do the editing.">
 <!-- Карточка ссылки. Пути в og:image и twitter:image абсолютные: соцсети относительных не понимают.
      Картинка og-box.jpg рисуется из lux-studio/promo-art/tg-bot/og.html на сервере. -->
 <meta property="og:type" content="product">
 <meta property="og:title" content="Reels Factory: pick a style, agents edit the reel">
-<meta property="og:description" content="A workspace for Claude Code and Codex. Fifteen styles, eight languages, 150 skills, 126 effects, 54 voices, nine checks on every render.">
+<meta property="og:description" content="A workspace for Claude Code and Codex. Sixteen styles, eight languages, 150 skills, 126 effects, 54 voices, nine checks on every render.">
 <meta property="og:image" content="https://getreelsfactory.xyz/media/og-box.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -783,7 +783,7 @@ ul.paysteps{list-style:disc}
       <p class="once">One-time payment, not a subscription.</p>
       <p class="pay-ways"><span id="ways-hero">Apple Pay, card or PayPal. The link arrives by email.</span> I help until your first reel is built.</p>
       <p class="back-note" id="back-note" hidden><b>Still deciding?</b> One payment of $29, no subscription. You get a folder for Claude Code or Codex, and the link arrives by email. Card declined? Try PayPal or Telegram Stars.</p>
-      <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>15</b> styles</li><li><b>21</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
+      <ul class="counts" aria-label="In the box"><li><b>150</b> skills</li><li><b>16</b> styles</li><li><b>22</b> recipes</li><li><b>126</b> effects</li><li><b>54</b> voices</li></ul>
     </div>
     <!-- 23.12: восемь новых стилей (/equip). Стили (Сэр 19.12): вместо вкладок режимов лента вертикальных роликов, как на etheronclub.com.
          Каждый ролик собран только из того, что лежит в коробке. Новый стиль = новая карточка (/equip). -->
@@ -791,6 +791,11 @@ ul.paysteps{list-style:disc}
       <h2 class="panel-title">Styles in the box</h2>
       <div class="styles-row">
         <div class="styles-track">
+        <figure class="style">
+          <video preload="none" poster="media/posters/style-lyric.jpg" data-src="media/style-lyric.mp4" autoplay muted loop playsinline
+                 aria-label="Lyric edit style: a film hero in a horned crown, huge serif words stand behind his head on the beat of a song, his past flashes in black and white, ink blots change the shots"></video>
+          <figcaption><b>Lyric edit <em>new</em></b><span>Movie clips cut to a song you love.</span></figcaption>
+        </figure>
         <figure class="style">
           <video preload="none" poster="media/posters/style-cartoon.jpg" data-src="media/style-cartoon.mp4" autoplay muted loop playsinline
                  aria-label="Cartoon style: a drawn red sneaker with eyes and white gloves steps out of its box and tells where its name comes from"></video>
@@ -865,6 +870,11 @@ ul.paysteps{list-style:disc}
           <video preload="none" poster="media/posters/style-captions.jpg" data-src="media/style-captions.mp4" autoplay muted loop playsinline
                  aria-label="Captions cut: a clip with a headline plate and word by word subtitles, the caption design changing"></video>
           <figcaption><b>Captions cut</b><span>Your clip, a headline and word-by-word subtitles.</span></figcaption>
+        </figure>
+        <figure class="style" aria-hidden="true">
+          <video preload="none" poster="media/posters/style-lyric.jpg" data-src="media/style-lyric.mp4" autoplay muted loop playsinline
+                 data-twin aria-label="Lyric edit style: a film hero in a horned crown, huge serif words stand behind his head on the beat of a song, his past flashes in black and white, ink blots change the shots"></video>
+          <figcaption><b>Lyric edit <em>new</em></b><span>Movie clips cut to a song you love.</span></figcaption>
         </figure>
         <figure class="style" aria-hidden="true">
           <video preload="none" poster="media/posters/style-cartoon.jpg" data-src="media/style-cartoon.mp4" autoplay muted loop playsinline
@@ -963,7 +973,7 @@ ul.paysteps{list-style:disc}
 
     <div class="boxshot rise">
       <div class="stage" id="stage"
-           aria-label="The Reels Factory box: fifteen styles, 150 skills, 126 effects, 54 voices"
+           aria-label="The Reels Factory box: sixteen styles, 150 skills, 126 effects, 54 voices"
            role="img">
         <!-- 20.12, Сэр: 3D-коробку с наклеенной картинкой убрали. Коробка нарисована векторно
              (lux-studio/promo-art/tg-bot/box-flat.html), отрисована в 3x без потерь. -->
@@ -976,14 +986,14 @@ ul.paysteps{list-style:disc}
         <h3 class="panel-title">What arrives</h3>
         <p>One folder next to your project. The editing runs offline on your own machine, with no account and no key.</p>
         <ul>
-          <li>fifteen styles, ten of them new: cartoon, magazine, scrapbook, live edit, pop-up paper, museum, product stage, interface, posters, words behind the head</li>
+          <li>sixteen styles, eleven of them new: lyric edit, cartoon, magazine, scrapbook, live edit, pop-up paper, museum, product stage, interface, posters, words behind the head</li>
           <li>78 ready scenes in the new styles: drawn characters, printed pages, podiums, frames, big words, magnifiers, wires</li>
           <li>eight languages in the voice and on screen: English, Spanish, Portuguese, French, Italian, German, Russian, Arabic</li>
           <li>the pipeline, the effects library and the generators behind all 126 tiles</li>
           <li>the title layer with ten designs, subtitles, covers and the 16:9 and 1:1 cuts</li>
           <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
           <li>long videos: a talk or podcast up to two hours, cut with captions, chapters and shorts; Story and Paper at any length, wide or tall</li>
-          <li>a twelve step course, twenty-one recipes and a sandbox for your own technique</li>
+          <li>a twelve step course, twenty-two recipes and a sandbox for your own technique</li>
           <li>150 skills in seven groups, one command installs them: niche research, scripts, hooks, captions, design</li>
           <li>a pass to the private creators chat in Telegram: you talk to me directly, share your reels, get breakdowns and weekly challenges</li>
         </ul>
@@ -1076,7 +1086,7 @@ ul.paysteps{list-style:disc}
           </ul>
         </details>
         <ul class="plan-top">
-          <li><b>Fifteen styles, ten types of reel</b> from one clip, with captions, covers and sound</li>
+          <li><b>Sixteen styles, ten types of reel</b> from one clip, with captions, covers and sound</li>
           <li><b>150 skills and 54 voices</b>: from finding a niche to the finished file, on your own machine</li>
           <li><b>A pass to the private creators chat</b> in Telegram: ask me directly, new styles first</li>
         </ul>
@@ -1084,7 +1094,7 @@ ul.paysteps{list-style:disc}
           <summary>Everything in the box</summary>
           <ul>
             <li>the pipeline: ten types of reel from one clip</li>
-            <li>fifteen styles. Eight need only a script: Cartoon, Magazine, Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product, or its 3D model if it should come apart into layers</li>
+            <li>sixteen styles. Eight need only a script: Cartoon, Magazine, Story, Paper, Pop-up paper, Museum, Interface and Poster. Product stage needs one photo of your product, or its 3D model if it should come apart into layers</li>
             <li>78 ready scenes to build the new styles from: you name them, the agent sets them</li>
             <li>eight languages: write the script in yours, and the voice and the words on screen follow it</li>
             <li>86 real recordings, from footsteps to a sewing machine, and music that changes where your story turns</li>
@@ -1100,7 +1110,7 @@ ul.paysteps{list-style:disc}
             <li>the storyboard and the scenario path, where you pick the moments yourself</li>
             <li>nine checks that measure the finished file, not the plan</li>
             <li>templates: project rules, four Claude Code gates, five agents, six commands, memory</li>
-            <li>twenty-one recipes you pick by name, each one command</li>
+            <li>twenty-two recipes you pick by name, each one command</li>
             <li>a voice and a face for long videos: free on your machine, or your own ElevenLabs or HeyGen key if you have one</li>
             <li>a sandbox that adds your own technique to the library</li>
             <li>a visual guide: three steps on your side, then the agent takes over, plus a chapter on growing the tool</li>
