@@ -749,6 +749,32 @@ ul.paysteps{list-style:disc}
   .three>li.rise,.promise>.rise{opacity:1;transform:none}
   #does,#inside,#paths{padding-top:calc(var(--gap-sec) / 2)}
 }
+.says{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.say{display:flex;flex-direction:column;justify-content:space-between;gap:28px;margin:0;padding:28px 30px;
+  border:1px solid var(--c-hairline);border-radius:var(--r-card);background:var(--c-panel)}
+.say figure{display:contents}
+.say blockquote{margin:0;font-size:19px;line-height:1.5;color:var(--c-muted);text-wrap:pretty}
+.say blockquote b{font-weight:500;color:var(--c-text)}
+.say figcaption{font-size:15px;line-height:1.4;color:var(--c-muted)}
+.say figcaption b{display:block;font:800 18px/1.25 ManropeX,Manrope,system-ui,sans-serif;letter-spacing:-.3px;color:var(--c-text)}
+.say-main{grid-row:span 2;padding:40px 42px 36px;gap:48px;
+  background:radial-gradient(90% 80% at 100% 100%,rgba(182,255,60,.13),transparent 70%),var(--c-panel)}
+.say-main blockquote,.say-short blockquote{font-family:ManropeX,Manrope,system-ui,sans-serif;text-wrap:balance}
+.say-main blockquote{font-size:32px;line-height:1.4;font-weight:600;letter-spacing:-.7px}
+.say-main blockquote b{font-weight:700}
+.say-main mark{background:none;color:var(--c-lime);font-weight:700}
+.say-short blockquote{font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.6px;color:var(--c-text)}
+.says:focus-visible{outline:2px solid var(--c-lime);outline-offset:6px;border-radius:var(--r-card)}
+@media (max-width:1100px){
+  .says{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,460px);gap:12px;overflow-x:auto;
+    scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:2px var(--gutter)}
+  .says::-webkit-scrollbar{display:none}
+  .say,.say-main{grid-row:auto;scroll-snap-align:center;padding:24px 22px;gap:26px}
+  .say.rise{opacity:1;transform:none}
+  .say blockquote{font-size:20px;line-height:1.48}
+  .say-main blockquote{font-size:21px;line-height:1.42;letter-spacing:-.4px;text-wrap:pretty}
+  .say-short blockquote{font-size:30px;line-height:1.25;letter-spacing:-.9px}
+}
 </style>
 </head>
 <body data-clarity-unmask="true">
@@ -1057,6 +1083,25 @@ ul.paysteps{list-style:disc}
         new skills and models worth trying, and what is working in reels right now.
         <a href="https://t.me/michaelartificial" target="_blank" rel="noopener" data-community="channel">Join the channel on Telegram</a></span></div>
     </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span>What buyers say</span></h2>
+    </div>
+    <ul class="says" tabindex="0" aria-label="Reviews from buyers">
+      <li class="say say-main rise"><figure>
+        <blockquote>“This is my first try. Started learning Claude, <b>spent an hour prompting, and this is the result.</b> This happened after my close friend asked for <mark>1.3&nbsp;grand</mark> to edit my videos, so <b>I decided to do it myself.</b>”</blockquote>
+        <figcaption><b>Ilyos</b>Video creator</figcaption></figure></li>
+      <li class="say rise d1"><figure>
+        <blockquote>“I just bought the box yesterday and after a few back and forths <b>it’s been able to replicate my editing style</b> for a social media series I do. <b>Very pleased with the results so far.</b>”</blockquote>
+        <figcaption><b>Mario Rodriguez</b>Trading card shop owner</figcaption></figure></li>
+      <li class="say say-short rise d1"><figure>
+        <blockquote>“First try. You have really outdone yourself.”</blockquote>
+        <figcaption><b>Emad</b>Building Shuttle</figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
