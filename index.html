@@ -764,6 +764,10 @@ ul.paysteps{list-style:disc}
 .say-main blockquote b{font-weight:700}
 .say-main mark{background:none;color:var(--c-lime);font-weight:700}
 .say-short blockquote{font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.6px;color:var(--c-text)}
+.say-wide{grid-column:1/-1}
+.say-wide blockquote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:14px 56px}
+.say-wide blockquote p{margin:0;font:inherit;color:inherit}
+.say-wide mark{background:none;color:var(--c-lime)}
 .says:focus-visible{outline:2px solid var(--c-lime);outline-offset:6px;border-radius:var(--r-card)}
 @media (max-width:1100px){
   .says{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,460px);gap:12px;overflow-x:auto;
@@ -771,9 +775,13 @@ ul.paysteps{list-style:disc}
   .says::-webkit-scrollbar{display:none}
   .say,.say-main{grid-row:auto;scroll-snap-align:center;padding:24px 22px;gap:26px}
   .say.rise{opacity:1;transform:none}
+  .say-wide{grid-column:auto}
+  .say-wide blockquote{display:block}
+  .say-wide blockquote p+p{margin-top:16px}
   .say blockquote{font-size:20px;line-height:1.48}
   .say-main blockquote{font-size:21px;line-height:1.42;letter-spacing:-.4px;text-wrap:pretty}
   .say-short blockquote{font-size:30px;line-height:1.25;letter-spacing:-.9px}
+  .say-wide blockquote{font-size:21px;line-height:1.42;letter-spacing:-.4px}
 }
 </style>
 </head>
@@ -1097,9 +1105,12 @@ ul.paysteps{list-style:disc}
         <figcaption><b>Ilyos</b>Video creator</figcaption></figure></li>
       <li class="say rise d1"><figure>
         <blockquote>“I just bought the box yesterday and after a few back and forths <b>it’s been able to replicate my editing style</b> for a social media series I do. <b>Very pleased with the results so far.</b>”</blockquote>
-        <figcaption><b>Mario Rodriguez</b>Trading card shop owner</figcaption></figure></li>
+        <figcaption><b>Mario</b>Trading card shop owner</figcaption></figure></li>
       <li class="say say-short rise d1"><figure>
-        <blockquote>“First try. You have really outdone yourself.”</blockquote>
+        <blockquote>“What you made here is revolutionary, mate. I hope you continue to improve this.”</blockquote>
+        <figcaption><b>Syamir</b></figcaption></figure></li>
+      <li class="say say-short say-wide rise d1"><figure>
+        <blockquote><p>“First try. You have really outdone yourself.”</p><p>“Took a little bit of tweaking, but my word, <mark>my&nbsp;client was happy.</mark> 90% of this video was good from the first generation!”</p></blockquote>
         <figcaption><b>Emad</b>Building Shuttle</figcaption></figure></li>
     </ul>
   </div>
